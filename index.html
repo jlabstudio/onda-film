@@ -474,7 +474,7 @@
   .cam-tchip[aria-pressed="true"]{background:var(--cam-rim,#f0a05a);color:#1b1206;}
   .cam-cbtn{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
     width:40px;height:44px;flex:none;background:none;border:none;border-radius:11px;padding:0;color:#dcd3c6;}
-  .cam-cbtn:disabled{opacity:.4;}
+  .cam-cbtn:disabled,.cam-cbtn[aria-disabled="true"]{opacity:.4;}
   .cam-cbtn svg{width:19px;height:19px;display:block;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
   .cam-cbtn .cam-cbtn-state{font-family:"IBM Plex Mono",monospace;font-size:7.5px;font-weight:700;letter-spacing:.04em;line-height:1;}
   .cam-cbtn[aria-pressed="true"]{color:var(--cam-rim,#ffc790);background:rgba(255,255,255,.10);}
@@ -3378,7 +3378,7 @@
     var sc = $("stampCard"); if(sc) sc.classList.toggle("locked", !state.unlocked);
     var cam = $("cam"); if(cam) cam.classList.toggle("stamp-off", !on);
     var cb = $("camStampBtn");
-    if(cb){ cb.setAttribute("aria-pressed", on ? "true" : "false"); cb.disabled = !state.unlocked; }
+    if(cb){ cb.setAttribute("aria-pressed", on ? "true" : "false"); cb.setAttribute("aria-disabled", state.unlocked ? "false" : "true"); }
     placeOverlays();
   }
   /* one entry point: frame mode / ratio / stamp / lock changes all flow through here */

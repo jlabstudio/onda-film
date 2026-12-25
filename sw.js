@@ -1,4 +1,4 @@
-/* ONDA Film Service Worker — offline cache (ondafilm-v5)
+/* ONDA Film Service Worker — offline cache (ondafilm-v6)
  * v4: real CC0 1.0 microphone-recorded camera shutters — two MP3s (real analog SLR shutter for 7 bodies,
  *     real instant camera shutter + motor film eject for INST SQ) are base64-inlined in index.html and decoded
  *     once with AudioContext.decodeAudioData (data-URI <audio> fallback). No oscillator beeps, no network audio
@@ -12,7 +12,7 @@
  * - Offline: serves the cached app; page navigations fall back to ./index.html.
  * - Cross-origin font/CDN requests are left to the network (never cached).
  */
-const CACHE_NAME = "ondafilm-v5";
+const CACHE_NAME = "ondafilm-v6";
 const PRECACHE_URLS = [
   "./",
   "./index.html",

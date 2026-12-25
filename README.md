@@ -109,7 +109,7 @@ webapp/
 - `index.html`을 고치면 `sw.js`의 `CACHE_NAME`을 `ondafilm-v3`처럼 올려 주세요. 사용자 기기의 캐시가 새 버전으로 바뀝니다. (현재 `ondafilm-v2` — 2026-12-25: 서랍 드래그 60fps/플릭 스냅, 가죽 라이브 카메라 뷰파인더, 플래시·토치)
 - 미니앱(`miniapps/gamseong-camera/index.html`)과 `webapp/index.html`은 같은 본문 + PWA 헤드/서비스워커 등록 블록만 다릅니다. 빌드 스크립트: `work/onda-film/build.py` (템플릿 `part_html.html` + `part_js.js`).
 - 아이콘 재생성: `work/onda-film/make_icons.py` (PIL, AI 크레딧 0).
-- 자가 점검: `work/onda-film/verify.py`(구조·i18n 키 일치·ID·필수 토큰·8대 카메라·manifest orientation any), `work/onda-film/smoke_test.py`(QuickJS로 전 기능 512개 체크 — 스플래시·튜토리얼·8대 카메라 진열대·서랍 탭/드래그·가로모드·날짜 스탬프 회전·랜덤 감성·초기화·셀프 타이머·재실행 복원에 더해 다이어리 스탬프·밀착 인화지 6/12칸·즉석 프레임 손글씨 메모 5개 언어 검증 포함).
+- 자가 점검: `work/onda-film/verify.py`(구조·i18n 키 일치·ID·필수 토큰·8대 카메라·manifest orientation any), `work/onda-film/smoke_test.py`(QuickJS로 전 기능 543개 체크 — 스플래시·튜토리얼·8대 카메라 진열대·서랍 탭/드래그(rubber band·18% 거리·플릭 속도 스냅)·가로모드·날짜 스탬프 회전·랜덤 감성·초기화·셀프 타이머·재실행 복원에 더해 다이어리 스탬프·밀착 인화지 6/12칸·즉석 프레임 손글씨 메모·가죽 라이브 카메라 오버레이(카메라별 data-cam·덱 썸네일·필터 미리보기·격자/스탬프 토글·플래시/토치·화면 플래시) 5개 언어 검증 포함).
 
 ---
 

@@ -41,10 +41,10 @@
     -webkit-font-smoothing:antialiased;
   }
   button{font-family:inherit;cursor:pointer;color:inherit;}
-  .app{max-width:560px;margin:0 auto;padding:10px 12px calc(var(--drawer-h, 360px) + 20px);}
+  .app{max-width:560px;margin:0 auto;padding:6px 12px calc(var(--drawer-h, 360px) + 16px);}
 
   /* ---------- leather-body top chrome ---------- */
-  .topbar{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 8px;padding:2px 2px 10px;min-width:0;}
+  .topbar{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 8px;padding:2px 2px 6px;min-width:0;}
   .brand{display:flex;align-items:center;gap:7px;min-width:0;}
   .brand-mark{width:26px;height:26px;flex:none;border-radius:8px;display:block;box-shadow:0 4px 12px rgba(0,0,0,.45);}
   .brand-name{font-size:15.5px;font-weight:800;letter-spacing:.01em;white-space:nowrap;}
@@ -52,14 +52,14 @@
   @media(max-width:600px){.brand-tag{display:none;}}
   .top-right{display:flex;align-items:flex-start;gap:8px;justify-self:end;}
   .chrome-btn{display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:none;padding:0;min-width:42px;}
-  .chrome-btn .chrome-ico{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  .chrome-btn .chrome-ico{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;
     border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);backdrop-filter:blur(10px);
     box-shadow:inset 0 1px 0 rgba(255,255,255,.1), 0 5px 14px rgba(0,0,0,.42);color:#e9dfd0;font-style:normal;
     transition:transform .08s, border-color .15s, color .15s, opacity .15s;}
   .chrome-btn .chrome-ico svg{width:17px;height:17px;}
   .chrome-btn .chrome-lbl{font-size:9px;font-weight:700;color:var(--sub);letter-spacing:.02em;white-space:nowrap;line-height:1;}
   .chrome-btn:active .chrome-ico{transform:scale(.93);}
-  .help-btn{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);
+  .help-btn{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);
     color:var(--amber2);font-family:"IBM Plex Mono",monospace;font-size:15px;font-weight:700;line-height:1;
     display:flex;align-items:center;justify-content:center;padding:0;margin-top:0;flex:none;
     box-shadow:inset 0 1px 0 rgba(255,255,255,.1), 0 5px 14px rgba(0,0,0,.42);}
@@ -67,25 +67,27 @@
   .shelf-shuffle .chrome-ico{color:var(--amber2);border-color:rgba(240,160,90,.42);}
   .shelf-sfx[aria-pressed="true"] .chrome-ico{color:var(--amber2);border-color:rgba(240,160,90,.45);}
   .shelf-sfx[aria-pressed="false"] .chrome-ico{opacity:.5;}
-  .lang-pill{grid-column:1/-1;justify-self:center;display:flex;align-items:center;gap:2px;padding:3px;border-radius:999px;
+  .lang-pill{grid-column:1/-1;justify-self:center;display:flex;align-items:center;gap:2px;padding:2px;border-radius:999px;
     border:1px solid rgba(255,255,255,.1);background:rgba(18,15,13,.62);backdrop-filter:blur(10px);
     flex:0 0 auto;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
   .lang-pill::-webkit-scrollbar{display:none;}
-  .lang-pill button{min-height:28px;padding:0 9px;border-radius:999px;border:none;background:transparent;
+  .lang-pill button{min-height:26px;padding:0 9px;border-radius:999px;border:none;background:transparent;
     font-size:11px;font-weight:800;letter-spacing:.02em;color:var(--sub);white-space:nowrap;flex:none;}
   .lang-pill button[aria-pressed="true"]{background:var(--amber);color:var(--ink);}
 
   /* ---------- hero viewfinder ---------- */
-  .stage-col{display:flex;flex-direction:column;gap:12px;min-width:0;}
-  .stage-frame{border-radius:28px;padding:7px;
+  .stage-col{display:flex;flex-direction:column;gap:8px;min-width:0;}
+  .stage-frame{border-radius:28px;padding:5px;
     background:linear-gradient(150deg,#4b453e 0%,#221f1c 20%,#181614 52%,#2c2823 82%,#0e0d0c 100%);
     box-shadow:0 28px 60px rgba(0,0,0,.62), inset 0 1px 0 rgba(255,255,255,.14), inset 0 -1px 0 rgba(0,0,0,.7);}
   .stage{position:relative;border-radius:21px;overflow:hidden;background:#050505;display:flex;align-items:center;justify-content:center;padding:4px;
     box-shadow:inset 0 0 0 1px rgba(0,0,0,.9), inset 0 2px 14px rgba(0,0,0,.7);}
   /* v15: the preview is never sliced — fitStage() sizes it to CONTAIN the whole canvas, object-fit keeps edges intact */
-  .stage canvas{display:block;width:auto;height:auto;max-width:100%;max-height:none;border-radius:14px;object-fit:contain;margin:0 auto;background:#050505;
+  /* v16: the corner radius is scaled to the on-screen photo size by placePhotoOverlays() (≤5% of the short side) so a
+     top-corner date stamp keeps its 10% safe margin and is never clipped by the rounded corner on small previews */
+  .stage canvas{display:block;width:auto;height:auto;max-width:100%;max-height:none;border-radius:var(--pv-radius, 14px);object-fit:contain;margin:0 auto;background:#050505;
     touch-action:manipulation;user-select:none;-webkit-user-select:none;min-width:0;}
-  .guide{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:2;}
+  .guide{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:hidden;}
   .guide[hidden]{display:none;}
   .guide svg{width:100%;height:100%;display:block;}
   .stage-top{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:center;align-items:flex-start;pointer-events:none;z-index:3;}
@@ -100,12 +102,13 @@
     font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.06em;color:#fff;
     text-shadow:0 1px 3px rgba(0,0,0,.85);}
   /* caption strip BELOW the viewfinder: filter name, camera HUD and PRO hint never cover the date stamp */
-  .vf-caption{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;padding:0 4px;min-width:0;}
-  .vf-caption .vf-left{display:flex;flex-direction:column;gap:6px;align-items:flex-start;min-width:0;}
+  /* v16 QA#9: the PRO preview hint gets its own full-width row under the description instead of squeezing / covering it */
+  .vf-caption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:4px 8px;padding:0 4px;min-width:0;}
+  .vf-caption .vf-left{display:flex;flex-direction:column;gap:4px;align-items:flex-start;min-width:0;flex:1 1 100%;}
   .filter-name{font-size:15px;font-weight:800;letter-spacing:.01em;}
   .filter-name small{display:block;font-size:11px;font-weight:600;color:var(--sub);margin-top:2px;}
   .hold-hint{font-size:11px;font-weight:600;color:var(--amber2);background:rgba(240,160,90,.12);border:1px solid rgba(240,160,90,.32);
-    padding:5px 9px;border-radius:999px;text-align:right;flex:none;max-width:52%;}
+    padding:4px 10px;border-radius:999px;text-align:left;flex:0 0 auto;max-width:100%;white-space:normal;word-break:keep-all;overflow-wrap:break-word;}
   .hold-hint[hidden]{display:none;}
 
   /* ---------- viewfinder chrome tied to the selected camera body ---------- */
@@ -119,12 +122,14 @@
   .stage[data-cam="mono"]{--vf-tint:#e9e9e9;--vf-ring:rgba(233,233,233,.42);--vf-ink:#f4f4f4;}
   .stage[data-cam="pastel"]{--vf-tint:#ffb3cd;--vf-ring:rgba(255,179,205,.5);--vf-ink:#ffe0ea;}
   /* v15: frame corner marks hug the actual photo rectangle (positioned by placePhotoOverlays()), never the black letterbox */
-  .vf-marks{position:absolute;left:0;top:0;width:100%;height:100%;border-radius:14px;pointer-events:none;z-index:2;box-shadow:inset 0 0 0 1px var(--vf-ring);}
-  .vf-marks i{position:absolute;width:12px;height:12px;border:0 solid var(--vf-tint);opacity:.92;}
-  .vf-marks i:nth-child(1){top:-1px;left:-1px;border-top-width:3px;border-left-width:3px;border-top-left-radius:5px;}
-  .vf-marks i:nth-child(2){top:-1px;right:-1px;border-top-width:3px;border-right-width:3px;border-top-right-radius:5px;}
-  .vf-marks i:nth-child(3){bottom:-1px;left:-1px;border-bottom-width:3px;border-left-width:3px;border-bottom-left-radius:5px;}
-  .vf-marks i:nth-child(4){bottom:-1px;right:-1px;border-bottom-width:3px;border-right-width:3px;border-bottom-right-radius:5px;}
+  /* v16 QA#3: brackets clip inside the photo rect and scale their arm / stroke with the photo size (--vf-arm / --vf-bw / --vf-br) */
+  .vf-marks{position:absolute;left:0;top:0;width:100%;height:100%;border-radius:14px;pointer-events:none;z-index:2;overflow:hidden;box-shadow:inset 0 0 0 1px var(--vf-ring);}
+  .vf-marks[hidden]{display:none;}
+  .vf-marks i{position:absolute;width:var(--vf-arm,12px);height:var(--vf-arm,12px);border:0 solid var(--vf-tint);opacity:.92;}
+  .vf-marks i:nth-child(1){top:0;left:0;border-top-width:var(--vf-bw,3px);border-left-width:var(--vf-bw,3px);border-top-left-radius:var(--vf-br,5px);}
+  .vf-marks i:nth-child(2){top:0;right:0;border-top-width:var(--vf-bw,3px);border-right-width:var(--vf-bw,3px);border-top-right-radius:var(--vf-br,5px);}
+  .vf-marks i:nth-child(3){bottom:0;left:0;border-bottom-width:var(--vf-bw,3px);border-left-width:var(--vf-bw,3px);border-bottom-left-radius:var(--vf-br,5px);}
+  .vf-marks i:nth-child(4){bottom:0;right:0;border-bottom-width:var(--vf-bw,3px);border-right-width:var(--vf-bw,3px);border-bottom-right-radius:var(--vf-br,5px);}
   .vf-left{display:flex;flex-direction:column;gap:6px;align-items:flex-start;min-width:0;}
   .vf-hud{display:flex;align-items:center;gap:5px;}
   .vf-rec{display:none;width:8px;height:8px;border-radius:50%;background:#e0352b;box-shadow:0 0 8px rgba(224,53,43,.9);}
@@ -158,23 +163,26 @@
   .drawer.dragging{transition:none;will-change:transform;}
   .drawer::before{content:"";position:absolute;left:22px;right:22px;top:0;height:1px;pointer-events:none;
     background:linear-gradient(90deg,transparent,rgba(255,224,190,.34),transparent);}
-  .drawer-head{flex:none;display:flex;align-items:stretch;justify-content:center;width:100%;padding:4px 0 0;
+  .drawer-head{flex:none;display:flex;align-items:stretch;justify-content:center;width:100%;padding:2px 0 0;
     touch-action:none;overscroll-behavior:contain;user-select:none;-webkit-user-select:none;cursor:grab;}
-  .drawer-handle{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:100%;min-height:44px;padding:8px 0 8px;
+  .drawer-handle{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%;min-height:38px;padding:4px 0 5px;
     background:none;border:none;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;}
   .drawer.dragging .drawer-head,.drawer.dragging .drawer-handle{cursor:grabbing;}
   .handle-pill{display:block;width:42px;height:5px;border-radius:99px;background:rgba(255,255,255,.3);box-shadow:0 1px 0 rgba(0,0,0,.55);transition:background .15s, transform .15s;}
   .drawer.dragging .handle-pill{background:rgba(255,210,154,.75);transform:scaleX(1.15);}
   .handle-hint{display:flex;align-items:center;justify-content:center;gap:4px;font-size:11px;font-weight:800;letter-spacing:.02em;color:var(--amber2);line-height:1.1;white-space:nowrap;}
   .handle-caret{width:13px;height:13px;flex:none;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s ease;}
-  .drawer.collapsed .handle-hint-open{display:none;}
-  .drawer:not(.collapsed) .handle-hint-close{display:none;}
+  /* v16 QA#2: hint text follows the real state — collapsed shows "탭해서 펼치기" (open), expanded shows "탭해서 접기" (close) */
+  .drawer.collapsed .handle-hint-close{display:none;}
+  .drawer:not(.collapsed) .handle-hint-open{display:none;}
   .drawer:not(.collapsed) .handle-caret{transform:rotate(180deg);}
-  .drawer.collapsed .shelf,.drawer.collapsed .drawer-tabs,.drawer.collapsed .drawer-panes{display:none;}
+  /* v16 QA#2: the tab bar stays visible while collapsed; tapping a tab expands the sheet straight onto that pane */
+  .drawer.collapsed .shelf,.drawer.collapsed .drawer-panes{display:none;}
   .drawer.collapsed .drawer-head{padding:2px 0 0;}
-  .drawer.collapsed .drawer-handle{padding:8px 0 6px;min-height:44px;}
-  .drawer.collapsed .drawer-body{padding-bottom:6px;}
-  .drawer-body{flex:1 1 auto;min-height:0;padding:2px 12px 8px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:none;display:flex;flex-direction:column;gap:7px;-webkit-overflow-scrolling:touch;}
+  .drawer.collapsed .drawer-handle{padding:4px 0 4px;min-height:38px;}
+  .drawer.collapsed .drawer-body{padding-bottom:4px;}
+  /* v16 QA#2: bottom padding = tab bar height + safe area + slack so the last filter label / option / link is never covered by the tab bar */
+  .drawer-body{flex:1 1 auto;min-height:0;padding:2px 12px calc(16px + env(safe-area-inset-bottom,0px));overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:none;display:flex;flex-direction:column;gap:6px;-webkit-overflow-scrolling:touch;}
   .drawer-body::-webkit-scrollbar{display:none;}
   /* v15: shelf / quickbar / panes never shrink inside the scroll area, so the first shelf row and the '스페셜' label stay intact */
   .drawer-body > *{flex:0 0 auto;}
@@ -222,6 +230,9 @@
   .qbtn .qbtn-ico svg{width:20px;height:20px;}
   .qbtn .qbtn-lbl{font-size:9.5px;font-weight:700;color:var(--sub);letter-spacing:.01em;white-space:nowrap;line-height:1.15;}
   .qbtn:active .qbtn-ico{transform:scale(.93);}
+  /* v16 QA#9: no sticky focus ring / highlight left on a quick-action button after save · share */
+  .qbtn:focus{outline:none;}
+  .qbtn:focus-visible{outline:2px solid var(--amber2);outline-offset:2px;}
   .qbtn[aria-pressed="true"] .qbtn-ico{background:linear-gradient(180deg,#3e2e1d,#2a2016);border-color:rgba(240,160,90,.78);color:var(--amber2);}
   .qbtn-save .qbtn-ico{width:50px;height:50px;margin-top:-3px;border:none;color:var(--ink);
     background:linear-gradient(180deg,#ffd29a,#f09a48);box-shadow:0 8px 20px rgba(240,150,70,.4), inset 0 1px 0 rgba(255,255,255,.55);}
@@ -230,10 +241,15 @@
 
   /* ---------- drawer tabs + panes ---------- */
   /* v15: the tab bar is a flex-fixed (flex-shrink:0) footer of the drawer — always visible, never scrolled away */
-  .drawer-tabs{flex:0 0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:0 12px 10px;padding:4px;border-radius:16px;
+  .drawer-tabs{flex:0 0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:0 12px 5px;padding:3px;border-radius:15px;
     background:rgba(0,0,0,.34);border:1px solid rgba(255,255,255,.06);box-shadow:0 -8px 18px rgba(0,0,0,.3);}
-  .dtab{display:flex;align-items:center;justify-content:center;gap:4px;min-height:36px;min-width:0;padding:0 2px;border-radius:12px;
+  .dtab{display:flex;align-items:center;justify-content:center;gap:4px;min-height:34px;min-width:0;padding:0 2px;border-radius:12px;
     border:none;background:transparent;color:var(--sub);font-size:11.5px;font-weight:700;white-space:nowrap;}
+  /* v16 QA#2: the privacy-policy link lives in the drawer (under the tab bar, visible in collapsed + expanded) so the fixed sheet never cuts it off */
+  .drawer-legal{margin:0 12px 0;padding:0 0 5px;text-align:center;font-size:11px;line-height:1.35;}
+  .drawer-legal:empty{display:none;}
+  .drawer-legal a{color:var(--sub);font-weight:700;text-decoration:underline;text-underline-offset:2px;}
+  .drawer.collapsed .drawer-legal{padding-bottom:6px;}
   .dtab i{display:flex;align-items:center;justify-content:center;font-style:normal;width:15px;height:15px;flex:none;}
   .dtab i svg{width:15px;height:15px;}
   .dtab[aria-selected="true"]{background:linear-gradient(180deg,rgba(240,160,90,.24),rgba(240,160,90,.09));color:var(--amber2);
@@ -296,10 +312,13 @@
   .frame-bar{display:flex;flex-direction:column;gap:9px;min-width:0;}
   .frame-head{display:flex;align-items:center;justify-content:space-between;gap:8px;}
   .frame-title{font-size:12px;font-weight:800;letter-spacing:.03em;color:var(--sub);}
-  .frame-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;min-width:0;}
-  .frame-row .pchip{min-height:40px;padding:5px 3px;font-size:11.5px;line-height:1.15;white-space:normal;word-break:keep-all;overflow-wrap:break-word;text-align:center;display:flex;align-items:center;justify-content:center;}
+  /* v16 QA#7: the 5 frame chips never break a label in half — '9:16 스토리' stays on one line; a row wraps as a whole when the screen is too narrow */
+  .frame-row{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;min-width:0;}
+  .frame-row .pchip{flex:0 0 auto;min-height:40px;padding:5px 4px;font-size:11px;line-height:1.15;white-space:nowrap;word-break:keep-all;overflow-wrap:normal;letter-spacing:-.01em;text-align:center;display:inline-flex;align-items:center;justify-content:center;}
 
   /* v15 QA #7: Korean UI text wraps between words, never mid-syllable ('9:16 스토리', '구독이 아니에요') */
+  /* v16 QA#7: .nw keeps a short phrase ('구독이 아니에요.') on one line instead of leaving its tail alone on the next line */
+  .nw{white-space:nowrap;}
   .pchip,.btn,.dtab,.qbtn-lbl,.chrome-lbl,.handle-hint,.cam-name,.preset-slots .btn{word-break:keep-all;}
   html[lang="ko"] .card h2,html[lang="ko"] .pro-card p,html[lang="ko"] .sheet .price,html[lang="ko"] .sheet .fine,
   html[lang="ko"] .sheet li,html[lang="ko"] .save-note,html[lang="ko"] .tut-body,html[lang="ko"] .tut-head,
@@ -315,6 +334,8 @@
   .note-row{display:flex;gap:7px;align-items:center;}
   .note-row .note-input{flex:1;min-width:0;}
   .note-clear{flex:none;min-height:40px;padding:6px 12px;}
+  /* v16 QA#6: the two memos (date stamp note vs. instant-frame handwriting) each carry a one-line explanation of where it lands */
+  .note-hint{margin:5px 0 0;font-size:11px;line-height:1.4;color:var(--sub);word-break:keep-all;overflow-wrap:break-word;}
   .note-chips{margin-top:7px;gap:6px;}
   .note-chips .pchip{min-height:32px;padding:5px 11px;font-size:11.5px;letter-spacing:.03em;font-family:"IBM Plex Mono",monospace;font-weight:700;}
   .pol-note-row{flex-wrap:nowrap;gap:8px;align-items:center;}
@@ -404,9 +425,9 @@
   .sheet .btn{width:100%;margin-top:12px;}
   .sheet .fine{margin:12px 0 0;font-size:12px;color:var(--sub);text-align:center;line-height:1.5;}
 
-  /* ---------- compact consumer footer (privacy link only — no store copy / checklist) ---------- */
-  .app-foot{margin:16px 2px 0;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;}
-  .app-foot .foot-note{margin:0;font-size:11.5px;line-height:1.5;color:var(--sub);}
+  /* ---------- compact consumer footer (privacy link moved into the drawer — no store copy / checklist) ---------- */
+  .app-foot{margin:12px 2px 0;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;}
+  .app-foot .foot-note{margin:0;font-size:11.5px;line-height:1.5;color:var(--sub);word-break:keep-all;overflow-wrap:break-word;}
   .app-foot .app-privacy{margin:0;font-size:12.5px;}
   .app-foot .app-privacy:empty{display:none;}
   .app-foot .app-privacy a{color:var(--amber2);font-weight:700;text-decoration:none;}
@@ -559,9 +580,11 @@
   @keyframes splashGleam{0%{opacity:.9;transform:scale(.72)}70%{opacity:.25}100%{opacity:0;transform:scale(1.45)}}
   @keyframes splashUp{0%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:translateY(0)}}
 
+  /* v16 QA#7: toast wraps only between words — '노을빛' / '로즈 핑크' are never split mid-word */
   .toast{position:fixed;left:50%;bottom:calc(var(--drawer-h, 360px) + 16px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
-    transform:translate(-50%,16px);background:#f5efe6;color:#1c1712;font-size:14px;font-weight:700;
-    padding:12px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:10001;max-width:88vw;text-align:center;
+    transform:translate(-50%,16px);background:#f5efe6;color:#1c1712;font-size:14px;font-weight:700;line-height:1.35;
+    padding:12px 20px;border-radius:22px;opacity:0;pointer-events:none;transition:.25s;z-index:10001;max-width:min(88vw, 420px);text-align:center;
+    word-break:keep-all;overflow-wrap:break-word;
     box-shadow:0 14px 34px rgba(0,0,0,.45);}
   .toast.show{opacity:1;transform:translate(-50%,0);}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);}
@@ -709,7 +732,7 @@
       <button type="button" class="drawer-handle" id="drawerHandle" aria-expanded="true" aria-controls="drawerBody" aria-label="조절 서랍 접기 펼치기" data-i18n-aria="drawerHandleAria">
         <span class="handle-pill" aria-hidden="true"></span>
         <span class="handle-hint" aria-hidden="true">
-          <span class="handle-hint-open" data-i18n="drawerHintOpen">탭해서 카메라 · 필터 펼치기</span>
+          <span class="handle-hint-open" data-i18n="drawerHintOpen">탭해서 펼치기</span>
           <span class="handle-hint-close" data-i18n="drawerHintClose">탭해서 접기</span>
           <svg class="handle-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>
         </span>
@@ -1002,7 +1025,7 @@
             <p data-i18n-html="proBody">기본 필터 <b>9종은 무료</b>예요. 프리미엄 필터 2종(빈티지·카페 브라운), 날짜 스탬프, 구도 가이드는 <b>3,300원 한 번 결제</b>로 평생 열려요. 구독이 아니에요.</p>
             <div class="pro-row">
               <button type="button" class="btn save" id="openPaywallBtn" data-i18n="openPaywallBtn">PRO 팩 보기 · ₩3,300</button>
-              <button type="button" class="btn" id="previewUnlockBtn" aria-pressed="false">샘플에서 열어보기</button>
+              <button type="button" class="btn" id="previewUnlockBtn" aria-pressed="false">PRO 미리 써보기</button>
             </div>
           </section>
         </section>
@@ -1046,9 +1069,10 @@
                 <button type="button" class="pchip" id="polaroidDateBtn" aria-pressed="true" data-i18n="optPolaroidDate">날짜 넣기</button>
               </div>
               <div class="opt-row pol-note-row">
-                <span class="opt-label" data-i18n="polNoteLbl">손글씨 메모</span>
+                <span class="opt-label" data-i18n="polNoteLbl">즉석 프레임 손글씨</span>
                 <input type="text" class="note-input" id="polNote" maxlength="36" placeholder="2026.12.25 · 크리스마스 🎄" data-i18n-ph="polNotePh" aria-label="즉석 프레임 손글씨 메모" data-i18n-aria="polNoteAria" autocomplete="off" />
               </div>
+              <p class="note-hint" id="polNoteHint" data-i18n="polNoteHint">즉석 프레임 아래 여백에 손글씨로 적혀요. 날짜 스탬프 메모와 따로 저장돼요.</p>
             </div>
             <div class="frame-opts" id="optStrip">
               <div class="opt-row">
@@ -1121,11 +1145,12 @@
                 </div>
               </div>
               <div class="stamp-note">
-                <p class="sub-label" data-i18n="stampNoteLbl">다이어리 메모</p>
+                <p class="sub-label" data-i18n="stampNoteLbl">날짜 옆 메모</p>
                 <div class="note-row">
-                  <input type="text" class="note-input" id="stampNote" maxlength="24" placeholder="-1°C · SEOUL" data-i18n-ph="stampNotePh" aria-label="다이어리 메모 입력" data-i18n-aria="stampNoteAria" autocomplete="off" />
+                  <input type="text" class="note-input" id="stampNote" maxlength="24" placeholder="-1°C · SEOUL" data-i18n-ph="stampNotePh" aria-label="날짜 옆 메모 입력" data-i18n-aria="stampNoteAria" autocomplete="off" />
                   <button type="button" class="pchip note-clear" id="stampNoteClear" data-i18n="stampClear">지우기</button>
                 </div>
+                <p class="note-hint" id="stampNoteHint" data-i18n="stampNoteHint">사진 날짜 뒤에 '·'로 이어 붙는 짧은 메모예요. 비우면 날짜만 찍혀요.</p>
                 <div class="chips note-chips" id="stampNoteChips" role="group" aria-label="빠른 메모" data-i18n-aria="stampNoteChipsAria">
                   <button type="button" class="pchip" data-note="SEOUL" aria-pressed="false">SEOUL</button>
                   <button type="button" class="pchip" data-note="TOKYO" aria-pressed="false">TOKYO</button>
@@ -1190,11 +1215,11 @@
         <span data-i18n="tabRatio">비율</span>
       </button>
     </div>
+    <p class="drawer-legal" id="drawerLegal"><a href="./privacy-policy.html" data-i18n="privacyLink">개인정보처리방침</a></p>
   </section>
 
   <footer class="app-foot" id="appFoot">
     <p class="foot-note" id="footNote" data-i18n="footNote">사진은 기기 안에서만 처리되고 서버로 전송되지 않아요 · 광고 없음</p>
-    <p class="app-privacy"><a href="./privacy-policy.html" data-i18n="privacyLink">개인정보처리방침</a></p>
   </footer>
 </div>
 
@@ -1214,9 +1239,9 @@
         <span><span data-i18n="pwLi4Title">광고 없음, 고화질 저장 그대로</span><small data-i18n="pwLi4Sub">무료 필터 9종은 결제 없이 계속 써요</small></span></li>
     </ul>
     <button type="button" class="btn save" id="buyBtn" data-i18n="buyBtn">₩3,300에 PRO 팩 열기</button>
-    <button type="button" class="btn" id="paywallPreviewBtn" data-i18n="paywallPreviewBtn">샘플에서 미리 열어보기</button>
+    <button type="button" class="btn" id="paywallPreviewBtn" data-i18n="paywallPreviewBtn">미리 써보기</button>
     <button type="button" class="btn" id="paywallCloseBtn" data-i18n="paywallCloseBtn">나중에</button>
-    <p class="fine" data-i18n="pwFine">실제 앱에서는 구글 플레이 결제로 연결되고, 구매 복원도 지원해요.</p>
+    <p class="fine" data-i18n="pwFine">한 번 결제하면 평생 이용할 수 있어요. 정기 결제는 없어요.</p>
   </div>
 </div>
 
@@ -1366,10 +1391,10 @@
       optContactCount:"칸 수", layout6:"6칸", layout12:"12칸",
       contactPick:"인화지 사진 고르기", contactUseCurrent:"현재 사진으로 채우기",
       contactStatusCurrent:"현재 사진으로 {n}칸을 채워요", contactStatusCount:"사진 {n}/12장 선택됨",
-      polNoteLbl:"손글씨 메모", polNotePh:"2026.12.25 · 크리스마스 🎄", polNoteAria:"즉석 프레임 손글씨 메모",
-      proPackTag:"PRO 팩", proStatusLocked:"잠겨 있어요", proStatusUnlocked:"열려 있어요 (샘플)",
-      proBody:"기본 필터 <b>9종은 무료</b>예요. 프리미엄 필터 2종(빈티지·카페 브라운), 날짜 스탬프, 구도 가이드는 <b>3,300원 한 번 결제</b>로 평생 열려요. 구독이 아니에요.",
-      openPaywallBtn:"PRO 팩 보기 · ₩3,300", previewUnlockOn:"샘플에서 열어보기", previewUnlockOff:"다시 잠그기",
+      polNoteLbl:"즉석 프레임 손글씨", polNotePh:"2026.12.25 · 크리스마스 🎄", polNoteAria:"즉석 프레임 손글씨 메모", polNoteHint:"즉석 프레임 아래 여백에 손글씨로 적혀요. 날짜 스탬프 메모와 따로 저장돼요.",
+      proPackTag:"PRO 팩", proStatusLocked:"잠겨 있어요", proStatusUnlocked:"열려 있어요",
+      proBody:"기본 필터 <b>9종은 무료</b>예요. 프리미엄 필터 2종(빈티지·카페 브라운), 날짜 스탬프, 구도 가이드는 <b>3,300원 한 번 결제</b>로 평생 열려요. <span class=\"nw\">구독이 아니에요.</span>",
+      openPaywallBtn:"PRO 팩 보기 · ₩3,300", previewUnlockOn:"PRO 미리 써보기", previewUnlockOff:"다시 잠그기",
       proCardAria:"PRO 팩 안내",
       presetsTitle:"내 프리셋", presetsSub:"자주 쓰는 조합 1초 적용", presetsAria:"내 스타일 프리셋",
       slot:"슬롯 {n}", slotEmpty:"비어 있음", presetSaveBtn:"현재 조합 저장 (빈 칸)",
@@ -1387,23 +1412,23 @@
       stampTitle:"날짜 스탬프", stampAria:"날짜 스탬프", stampSwitchAria:"날짜 스탬프 켜기 끄기",
       stampStyleLbl:"스타일", styleOrange:"오렌지 필름", styleWhite:"흰색", stampDateLbl:"날짜", stampPosLbl:"위치",
       posTL:"왼쪽 위", posTR:"오른쪽 위", posBL:"왼쪽 아래", posBR:"오른쪽 아래",
-      stampNoteLbl:"다이어리 메모", stampNotePh:"-1°C · SEOUL", stampNoteAria:"다이어리 메모 입력", stampNoteChipsAria:"빠른 메모 칩", stampClear:"지우기",
+      stampNoteLbl:"날짜 옆 메모", stampNotePh:"-1°C · SEOUL", stampNoteAria:"날짜 옆 메모 입력", stampNoteChipsAria:"빠른 메모 칩", stampClear:"지우기", stampNoteHint:"사진 날짜 뒤에 '·'로 이어 붙는 짧은 메모예요. 비우면 날짜만 찍혀요.",
       lockCover:"PRO 팩에서 열려요", stampLockAria:"날짜 스탬프는 PRO 팩에서 열려요", guideLockAria:"구도 가이드는 PRO 팩에서 열려요",
       ratioTitle:"비율 · 구도", ratioAria:"비율과 구도 가이드", ratioLbl:"사진 비율", ratioOrig:"원본", guideLbl:"구도 가이드",
       guideOff:"끄기", guideThirds:"3분할", guideGolden:"황금비", guideDiag:"대각선", guideCenter:"중앙",
       holdHint:"길게 누르면 원본",
       footNote:"사진은 기기 안에서만 처리되고 서버로 전송되지 않아요 · 광고 없음",
-      drawerHintOpen:"탭해서 카메라 · 필터 펼치기",
+      drawerHintOpen:"탭해서 펼치기",
       drawerHintClose:"탭해서 접기",
       privacyLink:"개인정보처리방침",
       paywallAria:"PRO 팩 구매 안내",
-      pwPrice:"<b>₩3,300</b> · 한 번 결제하면 평생 써요. 구독이 아니에요.",
+      pwPrice:"<b>₩3,300</b> · 한 번 결제하면 평생 써요. <span class=\"nw\">구독이 아니에요.</span>",
       pwLi1Title:"프리미엄 필터 2종", pwLi1Sub:"빈티지 · 카페 브라운",
       pwLi2Title:"날짜 스탬프", pwLi2Sub:"오렌지 필름 날짜를 원하는 위치에 새겨요",
       pwLi3Title:"구도 가이드", pwLi3Sub:"3분할 · 황금비 · 대각선 · 중앙",
       pwLi4Title:"광고 없음, 고화질 저장 그대로", pwLi4Sub:"무료 필터 9종은 결제 없이 계속 써요",
-      buyBtn:"₩3,300에 PRO 팩 열기", paywallPreviewBtn:"샘플에서 미리 열어보기", paywallCloseBtn:"나중에",
-      pwFine:"실제 앱에서는 구글 플레이 결제로 연결되고, 구매 복원도 지원해요.",
+      buyBtn:"₩3,300에 PRO 팩 열기", paywallPreviewBtn:"미리 써보기", paywallCloseBtn:"나중에",
+      pwFine:"한 번 결제하면 평생 이용할 수 있어요. 정기 결제는 없어요.",
       camAria:"카메라", camClose:"닫기", camFlip:"전환", camShootAria:"사진 찍기",
       camFlashAria:"플래시 켜기 끄기", camGridAria:"구도 격자선 켜기 끄기", camStampAria:"실시간 날짜 스탬프 켜기 끄기", camDeckAria:"촬영 화면 닫고 카메라 바꾸기",
       toastLoaded:"사진을 불러왔어요. 필터를 골라 보세요.", toastLoadFail:"이 사진은 불러올 수 없어요.",
@@ -1416,7 +1441,7 @@
       shareTitle:"ONDA Film 사진",
       toastUnlocked:"PRO 팩을 열었어요. 필터·스탬프·가이드를 다 써보세요.",
       toastRelocked:"다시 잠갔어요. 무료 필터 9종은 그대로 써요.",
-      toastBuy:"실제 앱에서는 구글 플레이 결제로 연결돼요. 샘플에서는 아래 버튼으로 열어보세요.",
+      toastBuy:"지금은 'PRO 미리 써보기'로 모든 PRO 기능을 먼저 써볼 수 있어요.",
       toastStampLocked:"날짜 스탬프는 PRO 팩에서 열려요. PRO 팩을 열면 카메라 화면에도 날짜가 표시돼요.",
       toastCamWait:"카메라 화면을 준비하는 중이에요. 잠깐 뒤 다시 눌러 주세요.",
       toastCutsMax:"4컷 사진은 최대 4장까지예요.", toastCutsLoaded:"4컷 사진 {n}장을 불러왔어요.",
@@ -1457,9 +1482,9 @@
       optContactCount:"Slots", layout6:"6 frames", layout12:"12 frames",
       contactPick:"Pick contact photos", contactUseCurrent:"Use current photo",
       contactStatusCurrent:"The current photo fills all {n} frames", contactStatusCount:"{n}/12 photos selected",
-      polNoteLbl:"Handwritten note", polNotePh:"2026.12.25 · Merry Christmas 🎄", polNoteAria:"Instant Frame handwritten note",
-      proPackTag:"PRO PACK", proStatusLocked:"Locked", proStatusUnlocked:"Unlocked (sample)",
-      proBody:"Basic <b>9 filters are free</b>. 2 premium filters (Vintage, Cafe Brown), the date stamp, and composition grids unlock forever with a <b>one-time ₩3,300 purchase</b>. Not a subscription.",
+      polNoteLbl:"Instant frame handwriting", polNotePh:"2026.12.25 · Merry Christmas 🎄", polNoteAria:"Instant Frame handwritten note", polNoteHint:"Written by hand on the cream margin under the Instant Frame. Saved separately from the date stamp note.",
+      proPackTag:"PRO PACK", proStatusLocked:"Locked", proStatusUnlocked:"Unlocked",
+      proBody:"Basic <b>9 filters are free</b>. 2 premium filters (Vintage, Cafe Brown), the date stamp, and composition grids unlock forever with a <b>one-time ₩3,300 purchase</b>. <span class=\"nw\">Not a subscription.</span>",
       openPaywallBtn:"See PRO Pack · ₩3,300", previewUnlockOn:"Try in sample", previewUnlockOff:"Lock again",
       proCardAria:"PRO Pack",
       presetsTitle:"My Presets", presetsSub:"Apply favorite combos in a second", presetsAria:"My style presets",
@@ -1478,23 +1503,23 @@
       stampTitle:"Date stamp", stampAria:"Date stamp", stampSwitchAria:"Turn date stamp on or off",
       stampStyleLbl:"Style", styleOrange:"Orange film", styleWhite:"White", stampDateLbl:"Date", stampPosLbl:"Position",
       posTL:"Top left", posTR:"Top right", posBL:"Bottom left", posBR:"Bottom right",
-      stampNoteLbl:"Diary note", stampNotePh:"-1°C · SEOUL", stampNoteAria:"Diary note text", stampNoteChipsAria:"Quick note chips", stampClear:"Clear",
+      stampNoteLbl:"Note beside the date", stampNotePh:"-1°C · SEOUL", stampNoteAria:"Note beside the date text", stampNoteChipsAria:"Quick note chips", stampClear:"Clear", stampNoteHint:"A short note that follows the photo date after a '·'. Leave it empty for the date only.",
       lockCover:"Unlocks in PRO Pack", stampLockAria:"Date stamp unlocks in the PRO Pack", guideLockAria:"Composition grids unlock in the PRO Pack",
       ratioTitle:"Ratio · Grid", ratioAria:"Aspect ratio and composition grid", ratioLbl:"Aspect ratio", ratioOrig:"Original", guideLbl:"Composition grid",
       guideOff:"Off", guideThirds:"Thirds", guideGolden:"Golden", guideDiag:"Diagonal", guideCenter:"Center",
       holdHint:"hold to compare",
       footNote:"Photos stay on your device — never sent to a server · No ads",
-      drawerHintOpen:"Tap to open camera · filters",
+      drawerHintOpen:"Tap to expand",
       drawerHintClose:"Tap to collapse",
       privacyLink:"Privacy Policy",
       paywallAria:"PRO Pack purchase info",
-      pwPrice:"<b>₩3,300</b> · Pay once, use forever. Not a subscription.",
+      pwPrice:"<b>₩3,300</b> · Pay once, use forever. <span class=\"nw\">Not a subscription.</span>",
       pwLi1Title:"2 premium filters", pwLi1Sub:"Vintage · Cafe Brown",
       pwLi2Title:"Date stamp", pwLi2Sub:"Stamp the orange film date wherever you like",
       pwLi3Title:"Composition grid", pwLi3Sub:"Thirds · Golden · Diagonal · Center",
       pwLi4Title:"No ads, high-quality saving stays", pwLi4Sub:"The 9 free filters stay free without paying",
-      buyBtn:"Unlock PRO Pack for ₩3,300", paywallPreviewBtn:"Preview in sample", paywallCloseBtn:"Later",
-      pwFine:"In the real app this opens Google Play billing, with purchase restore supported.",
+      buyBtn:"Unlock PRO Pack for ₩3,300", paywallPreviewBtn:"Try it free", paywallCloseBtn:"Later",
+      pwFine:"One payment and it's yours for good. No recurring charges.",
       camAria:"Camera", camClose:"Close", camFlip:"Flip", camShootAria:"Take photo",
       camFlashAria:"Toggle flash", camGridAria:"Toggle grid lines", camStampAria:"Toggle live date stamp", camDeckAria:"Close camera and switch body",
       toastLoaded:"Photo loaded. Pick a filter.", toastLoadFail:"Couldn't load this photo.",
@@ -1507,7 +1532,7 @@
       shareTitle:"ONDA Film photo",
       toastUnlocked:"PRO Pack unlocked. Try every filter, stamp, and grid.",
       toastRelocked:"Locked again. The 9 free filters still work.",
-      toastBuy:"In the real app this opens Google Play billing. In the sample, use the button below to try it.",
+      toastBuy:"For now, tap Try PRO to open every PRO feature.",
       toastStampLocked:"The date stamp unlocks in the PRO Pack — open it to show the date in the live viewfinder too.",
       toastCamWait:"The camera view is still getting ready. Try again in a moment.",
       toastCutsMax:"Up to 4 photos for the 4-cut strip.", toastCutsLoaded:"Loaded {n} photo(s) for the strip.",
@@ -1548,9 +1573,9 @@
       optContactCount:"コマ数", layout6:"6コマ", layout12:"12コマ",
       contactPick:"ベタ焼きの写真を選ぶ", contactUseCurrent:"今の写真で埋める",
       contactStatusCurrent:"今の写真を{n}コマすべてに使用", contactStatusCount:"写真 {n}/12枚を選択中",
-      polNoteLbl:"手書きメモ", polNotePh:"2026.12.25 · クリスマス 🎄", polNoteAria:"インスタントの手書きメモ",
-      proPackTag:"PRO パック", proStatusLocked:"ロック中", proStatusUnlocked:"解放中（サンプル）",
-      proBody:"基本フィルター<b>9種は無料</b>。プレミアムフィルター2種（ヴィンテージ・カフェブラウン）・日付スタンプ・構図ガイドは<b>₩3,300の一回払い</b>でずっと使えます。サブスクではありません。",
+      polNoteLbl:"インスタント手書き", polNotePh:"2026.12.25 · クリスマス 🎄", polNoteAria:"インスタントの手書きメモ", polNoteHint:"インスタントフレーム下の余白に手書きで入ります。日付スタンプのメモとは別に保存されます。",
+      proPackTag:"PRO パック", proStatusLocked:"ロック中", proStatusUnlocked:"解放中",
+      proBody:"基本フィルター<b>9種は無料</b>。プレミアムフィルター2種（ヴィンテージ・カフェブラウン）・日付スタンプ・構図ガイドは<b>₩3,300の一回払い</b>でずっと使えます。<span class=\"nw\">サブスクではありません。</span>",
       openPaywallBtn:"PROパックを見る · ₩3,300", previewUnlockOn:"サンプルで試す", previewUnlockOff:"もう一度ロック",
       proCardAria:"PROパックのご案内",
       presetsTitle:"マイプリセット", presetsSub:"よく使う組み合わせを1秒で適用", presetsAria:"マイスタイルプリセット",
@@ -1569,23 +1594,23 @@
       stampTitle:"日付スタンプ", stampAria:"日付スタンプ", stampSwitchAria:"日付スタンプのオン・オフ",
       stampStyleLbl:"スタイル", styleOrange:"オレンジフィルム", styleWhite:"ホワイト", stampDateLbl:"日付", stampPosLbl:"位置",
       posTL:"左上", posTR:"右上", posBL:"左下", posBR:"右下",
-      stampNoteLbl:"ダイアリーメモ", stampNotePh:"3°C · TOKYO", stampNoteAria:"ダイアリーメモを入力", stampNoteChipsAria:"クイックメモ", stampClear:"クリア",
+      stampNoteLbl:"日付の横メモ", stampNotePh:"3°C · TOKYO", stampNoteAria:"日付の横メモを入力", stampNoteChipsAria:"クイックメモ", stampClear:"クリア", stampNoteHint:"写真の日付の後ろに「·」で続く短いメモです。空にすると日付だけになります。",
       lockCover:"PROパックで解放", stampLockAria:"日付スタンプはPROパックで解放", guideLockAria:"構図ガイドはPROパックで解放",
       ratioTitle:"比率・グリッド", ratioAria:"比率と構図ガイド", ratioLbl:"写真の比率", ratioOrig:"オリジナル", guideLbl:"構図ガイド",
       guideOff:"オフ", guideThirds:"3分割", guideGolden:"黄金比", guideDiag:"対角線", guideCenter:"中央",
       holdHint:"長押しで元画像",
       footNote:"写真は端末内だけで処理され、サーバーには送信されません · 広告なし",
-      drawerHintOpen:"タップしてカメラ・フィルターを開く",
+      drawerHintOpen:"タップして開く",
       drawerHintClose:"タップして閉じる",
       privacyLink:"プライバシーポリシー",
       paywallAria:"PROパックの購入案内",
-      pwPrice:"<b>₩3,300</b> · 一度の購入でずっと使えます。サブスクではありません。",
+      pwPrice:"<b>₩3,300</b> · 一度の購入でずっと使えます。<span class=\"nw\">サブスクではありません。</span>",
       pwLi1Title:"プレミアムフィルター2種", pwLi1Sub:"ヴィンテージ・カフェブラウン",
       pwLi2Title:"日付スタンプ", pwLi2Sub:"オレンジのフィルム日付を好きな位置に",
       pwLi3Title:"構図ガイド", pwLi3Sub:"3分割・黄金比・対角線・中央",
       pwLi4Title:"広告なし・高画質保存そのまま", pwLi4Sub:"無料フィルター9種はずっと無料",
-      buyBtn:"₩3,300でPROパックを解放", paywallPreviewBtn:"サンプルで試す", paywallCloseBtn:"あとで",
-      pwFine:"アプリ版ではGoogle Play決済につながり、購入の復元にも対応します。",
+      buyBtn:"₩3,300でPROパックを解放", paywallPreviewBtn:"試してみる", paywallCloseBtn:"あとで",
+      pwFine:"一度の購入でずっと使えます。定期課金はありません。",
       camAria:"カメラ", camClose:"閉じる", camFlip:"切替", camShootAria:"写真を撮る",
       camFlashAria:"フラッシュの切替", camGridAria:"グリッド線の切替", camStampAria:"ライブ日付スタンプの切替", camDeckAria:"撮影画面を閉じてカメラを変更",
       toastLoaded:"写真を読み込みました。フィルターを選んでください。", toastLoadFail:"この写真を読み込めません。",
@@ -1598,7 +1623,7 @@
       shareTitle:"ONDA Film の写真",
       toastUnlocked:"PROパックを解放しました。フィルター・スタンプ・ガイドを試してください。",
       toastRelocked:"再ロックしました。無料フィルター9種はそのまま使えます。",
-      toastBuy:"アプリ版ではGoogle Play決済につながります。サンプルでは下のボタンで試せます。",
+      toastBuy:"今は「PROを試す」から全PRO機能を試せます。",
       toastStampLocked:"日付スタンプはPROパックで解放されます。PROパックを開くとライブ画面にも日付が表示されます。",
       toastCamWait:"カメラの画面を準備中です。少し待ってからもう一度押してください。",
       toastCutsMax:"4コマ写真は最大4枚までです。", toastCutsLoaded:"4コマ用の写真を{n}枚読み込みました。",
@@ -1639,9 +1664,9 @@
       optContactCount:"格數", layout6:"6 格", layout12:"12 格",
       contactPick:"挑選印樣照片", contactUseCurrent:"用目前照片填滿",
       contactStatusCurrent:"目前照片填滿 {n} 格", contactStatusCount:"已選 {n}/12 張照片",
-      polNoteLbl:"手寫備忘", polNotePh:"2026.12.25 · 聖誕快樂 🎄", polNoteAria:"即影即有框手寫備忘",
-      proPackTag:"PRO 套組", proStatusLocked:"未解鎖", proStatusUnlocked:"已解鎖（範例）",
-      proBody:"基本濾鏡<b>9 款免費</b>。2 款進階濾鏡（復古、咖啡棕）、日期戳記與構圖格線，<b>一次付清 ₩3,300</b> 終身解鎖。不是訂閱制。",
+      polNoteLbl:"即影即有手寫", polNotePh:"2026.12.25 · 聖誕快樂 🎄", polNoteAria:"即影即有框手寫備忘", polNoteHint:"手寫在即影即有框下方的留白。與日期戳記備忘分開儲存。",
+      proPackTag:"PRO 套組", proStatusLocked:"未解鎖", proStatusUnlocked:"已解鎖",
+      proBody:"基本濾鏡<b>9 款免費</b>。2 款進階濾鏡（復古、咖啡棕）、日期戳記與構圖格線，<b>一次付清 ₩3,300</b> 終身解鎖。<span class=\"nw\">不是訂閱制。</span>",
       openPaywallBtn:"查看 PRO 套組 · ₩3,300", previewUnlockOn:"用範例試用", previewUnlockOff:"重新鎖定",
       proCardAria:"PRO 套組說明",
       presetsTitle:"我的預設", presetsSub:"常用組合一秒套用", presetsAria:"我的風格預設",
@@ -1660,23 +1685,23 @@
       stampTitle:"日期戳記", stampAria:"日期戳記", stampSwitchAria:"開啟或關閉日期戳記",
       stampStyleLbl:"樣式", styleOrange:"橘色底片", styleWhite:"白色", stampDateLbl:"日期", stampPosLbl:"位置",
       posTL:"左上", posTR:"右上", posBL:"左下", posBR:"右下",
-      stampNoteLbl:"日記備忘", stampNotePh:"18°C · TAIPEI", stampNoteAria:"輸入日記備忘", stampNoteChipsAria:"快速備忘", stampClear:"清除",
+      stampNoteLbl:"日期旁備忘", stampNotePh:"18°C · TAIPEI", stampNoteAria:"輸入日期旁備忘", stampNoteChipsAria:"快速備忘", stampClear:"清除", stampNoteHint:"接在照片日期後面的短備忘（以「·」分隔）。留空就只顯示日期。",
       lockCover:"在 PRO 套組解鎖", stampLockAria:"日期戳記在 PRO 套組解鎖", guideLockAria:"構圖格線在 PRO 套組解鎖",
       ratioTitle:"比例 · 構圖", ratioAria:"照片比例與構圖格線", ratioLbl:"照片比例", ratioOrig:"原圖", guideLbl:"構圖格線",
       guideOff:"關閉", guideThirds:"三分法", guideGolden:"黃金比例", guideDiag:"對角線", guideCenter:"中央",
       holdHint:"長按看原圖",
       footNote:"照片只在裝置內處理，不會傳送到伺服器 · 無廣告",
-      drawerHintOpen:"輕點展開相機・濾鏡",
-      drawerHintClose:"輕點收合",
+      drawerHintOpen:"點擊展開",
+      drawerHintClose:"點擊收合",
       privacyLink:"隱私權政策",
       paywallAria:"PRO 套組購買說明",
-      pwPrice:"<b>₩3,300</b> · 一次付清，終身使用。不是訂閱制。",
+      pwPrice:"<b>₩3,300</b> · 一次付清，終身使用。<span class=\"nw\">不是訂閱制。</span>",
       pwLi1Title:"2 款進階濾鏡", pwLi1Sub:"復古 · 咖啡棕",
       pwLi2Title:"日期戳記", pwLi2Sub:"把橘色底片日期印在想要的位置",
       pwLi3Title:"構圖格線", pwLi3Sub:"三分法 · 黃金比例 · 對角線 · 中央",
       pwLi4Title:"無廣告、高畫質儲存不變", pwLi4Sub:"9 款免費濾鏡不用付費也能一直用",
-      buyBtn:"以 ₩3,300 解鎖 PRO 套組", paywallPreviewBtn:"用範例預覽", paywallCloseBtn:"稍後",
-      pwFine:"實際應用程式會連接 Google Play 付款，並支援恢復購買。",
+      buyBtn:"以 ₩3,300 解鎖 PRO 套組", paywallPreviewBtn:"免費試用", paywallCloseBtn:"稍後",
+      pwFine:"一次付清，終身使用。沒有定期扣款。",
       camAria:"相機", camClose:"關閉", camFlip:"切換", camShootAria:"拍照",
       camFlashAria:"開關閃光燈", camGridAria:"開關構圖格線", camStampAria:"開關即時日期戳記", camDeckAria:"關閉拍攝畫面並更換相機",
       toastLoaded:"照片已載入，選個濾鏡試試。", toastLoadFail:"無法載入這張照片。",
@@ -1689,7 +1714,7 @@
       shareTitle:"ONDA Film 照片",
       toastUnlocked:"已解鎖 PRO 套組，濾鏡、戳記、格線都可以用了。",
       toastRelocked:"已重新鎖定，9 款免費濾鏡照常使用。",
-      toastBuy:"實際應用程式會連接 Google Play 付款；範例請用下方按鈕試用。",
+      toastBuy:"目前可按「試用 PRO」開啟所有 PRO 功能。",
       toastStampLocked:"日期戳記在 PRO 套組解鎖。開啟後即時取景畫面也會顯示日期。",
       toastCamWait:"相機畫面還在準備中，請稍候再按一次。",
       toastCutsMax:"四格照片最多 4 張。", toastCutsLoaded:"已載入 {n} 張四格照片。",
@@ -1730,9 +1755,9 @@
       optContactCount:"Casillas", layout6:"6 fotogramas", layout12:"12 fotogramas",
       contactPick:"Elegir fotos de la hoja", contactUseCurrent:"Usar la foto actual",
       contactStatusCurrent:"La foto actual llena los {n} fotogramas", contactStatusCount:"{n}/12 fotos elegidas",
-      polNoteLbl:"Nota manuscrita", polNotePh:"2026.12.25 · Feliz Navidad 🎄", polNoteAria:"Nota manuscrita de la Instantánea",
-      proPackTag:"PACK PRO", proStatusLocked:"Bloqueado", proStatusUnlocked:"Desbloqueado (ejemplo)",
-      proBody:"Los <b>9 filtros básicos son gratis</b>. 2 filtros premium (Vintage, Café Marrón), el sello de fecha y las cuadrículas de composición se desbloquean para siempre con <b>un pago único de ₩3,300</b>. No es una suscripción.",
+      polNoteLbl:"Escritura de la Instantánea", polNotePh:"2026.12.25 · Feliz Navidad 🎄", polNoteAria:"Nota manuscrita de la Instantánea", polNoteHint:"Se escribe a mano en el margen crema bajo la Instantánea. Se guarda aparte de la nota del sello de fecha.",
+      proPackTag:"PACK PRO", proStatusLocked:"Bloqueado", proStatusUnlocked:"Desbloqueado",
+      proBody:"Los <b>9 filtros básicos son gratis</b>. 2 filtros premium (Vintage, Café Marrón), el sello de fecha y las cuadrículas de composición se desbloquean para siempre con <b>un pago único de ₩3,300</b>. <span class=\"nw\">No es una suscripción.</span>",
       openPaywallBtn:"Ver Pack PRO · ₩3,300", previewUnlockOn:"Probar en ejemplo", previewUnlockOff:"Bloquear otra vez",
       proCardAria:"Pack PRO",
       presetsTitle:"Mis preajustes", presetsSub:"Aplica tus combinaciones en 1 segundo", presetsAria:"Preajustes de mi estilo",
@@ -1751,23 +1776,23 @@
       stampTitle:"Sello de fecha", stampAria:"Sello de fecha", stampSwitchAria:"Activar o desactivar el sello de fecha",
       stampStyleLbl:"Estilo", styleOrange:"Película naranja", styleWhite:"Blanco", stampDateLbl:"Fecha", stampPosLbl:"Posición",
       posTL:"Arriba izquierda", posTR:"Arriba derecha", posBL:"Abajo izquierda", posBR:"Abajo derecha",
-      stampNoteLbl:"Nota del diario", stampNotePh:"12°C · MADRID", stampNoteAria:"Texto de la nota del diario", stampNoteChipsAria:"Notas rápidas", stampClear:"Borrar",
+      stampNoteLbl:"Nota junto a la fecha", stampNotePh:"12°C · MADRID", stampNoteAria:"Texto de la nota junto a la fecha", stampNoteChipsAria:"Notas rápidas", stampClear:"Borrar", stampNoteHint:"Una nota corta que sigue a la fecha de la foto tras un '·'. Déjala vacía para ver solo la fecha.",
       lockCover:"Se desbloquea en el Pack PRO", stampLockAria:"El sello de fecha se desbloquea en el Pack PRO", guideLockAria:"Las cuadrículas se desbloquean en el Pack PRO",
       ratioTitle:"Proporción · Cuadrícula", ratioAria:"Proporción y cuadrícula de composición", ratioLbl:"Proporción", ratioOrig:"Original", guideLbl:"Cuadrícula de composición",
       guideOff:"Apagada", guideThirds:"Tercios", guideGolden:"Áurea", guideDiag:"Diagonal", guideCenter:"Centro",
       holdHint:"mantén para ver el original",
       footNote:"Las fotos se procesan solo en tu dispositivo y nunca se envían a un servidor · Sin anuncios",
-      drawerHintOpen:"Toca para abrir cámara · filtros",
+      drawerHintOpen:"Toca para abrir",
       drawerHintClose:"Toca para cerrar",
       privacyLink:"Política de privacidad",
       paywallAria:"Información de compra del Pack PRO",
-      pwPrice:"<b>₩3,300</b> · Paga una vez y úsalo para siempre. No es una suscripción.",
+      pwPrice:"<b>₩3,300</b> · Paga una vez y úsalo para siempre. <span class=\"nw\">No es una suscripción.</span>",
       pwLi1Title:"2 filtros premium", pwLi1Sub:"Vintage · Café Marrón",
       pwLi2Title:"Sello de fecha", pwLi2Sub:"Imprime la fecha naranja de película donde quieras",
       pwLi3Title:"Cuadrícula de composición", pwLi3Sub:"Tercios · Áurea · Diagonal · Centro",
       pwLi4Title:"Sin anuncios, guardado en alta calidad", pwLi4Sub:"Los 9 filtros gratis siguen gratis sin pagar",
-      buyBtn:"Desbloquear Pack PRO por ₩3,300", paywallPreviewBtn:"Ver en el ejemplo", paywallCloseBtn:"Más tarde",
-      pwFine:"En la app real esto abre el pago de Google Play y admite restaurar compras.",
+      buyBtn:"Desbloquear Pack PRO por ₩3,300", paywallPreviewBtn:"Probar gratis", paywallCloseBtn:"Más tarde",
+      pwFine:"Un solo pago y es tuyo para siempre. Sin cargos recurrentes.",
       camAria:"Cámara", camClose:"Cerrar", camFlip:"Cambiar", camShootAria:"Tomar foto",
       camFlashAria:"Activar o desactivar el flash", camGridAria:"Activar o desactivar la cuadrícula", camStampAria:"Activar o desactivar el sello de fecha en vivo", camDeckAria:"Cerrar la cámara y cambiar de cuerpo",
       toastLoaded:"Foto cargada. Elige un filtro.", toastLoadFail:"No pude cargar esta foto.",
@@ -1780,7 +1805,7 @@
       shareTitle:"Foto de ONDA Film",
       toastUnlocked:"Pack PRO desbloqueado. Prueba todos los filtros, el sello y las cuadrículas.",
       toastRelocked:"Bloqueado otra vez. Los 9 filtros gratis siguen funcionando.",
-      toastBuy:"En la app real esto abre el pago de Google Play. En el ejemplo usa el botón de abajo.",
+      toastBuy:"Por ahora pulsa Probar PRO para abrir todas las funciones PRO.",
       toastStampLocked:"El sello de fecha se desbloquea en el Pack PRO: ábrelo para ver la fecha también en el visor en vivo.",
       toastCamWait:"La vista de la cámara aún se está preparando. Inténtalo de nuevo en un momento.",
       toastCutsMax:"Máximo 4 fotos para la tira.", toastCutsLoaded:"Cargué {n} foto(s) para la tira.",
@@ -2000,8 +2025,9 @@
     var vW=swapped?H:W, vH=swapped?W:H;
     var shortSide=Math.min(W,H);
     var size=Math.max(15, shortSide*0.05);
-    /* v15: generous safe margin — text ink + soft glow stay at least 9% of the short side from every canvas edge */
-    var margin=Math.max(shortSide*0.09, 22);
+    /* v16: generous safe margin — text ink + soft glow stay at least 10% of the short side from every canvas edge
+       (the displayed canvas corner radius is scaled below this in placePhotoOverlays(), so top stamps are never clipped) */
+    var margin=Math.max(shortSide*0.10, 24);
     /* landscape photos always sit bottom-right, right-side up; portrait photos honour the chosen corner */
     var right=landscapePhoto ? true : state.stampPos.indexOf("r")>0;
     var bottom=landscapePhoto ? true : state.stampPos.indexOf("b")===0;
@@ -2110,20 +2136,21 @@
 
   var POL_NOTE_FONT = "\"Nanum Pen Script\", \"Gaegu\", \"Brush Script MT\", cursive";
   function drawPolNote(ctx, note, W, bottomTop, bottomH){
-    var maxW=W*0.82, size=W*0.074;
+    /* v16 QA#9: handwritten memo is the hero of the cream margin — 42% larger than v15 and never hidden under the wordmark */
+    var maxW=W*0.84, size=W*0.105;
     ctx.save();
     ctx.textAlign="center"; ctx.textBaseline="middle";
     ctx.font="400 "+Math.round(size)+"px "+POL_NOTE_FONT;
     if(ctx.measureText){
       var guard=0;
-      while(size>W*0.04 && guard<16 && ctx.measureText(note).width>maxW){
+      while(size>W*0.055 && guard<16 && ctx.measureText(note).width>maxW){
         size*=0.92; guard++;
         ctx.font="400 "+Math.round(size)+"px "+POL_NOTE_FONT;
       }
     }
     /* warm sepia marker ink on the cream margin */
     ctx.fillStyle="#3b2a1e";
-    ctx.fillText(note, W/2, bottomTop + bottomH*0.58);
+    ctx.fillText(note, W/2, bottomTop + bottomH*0.57);
     ctx.restore();
   }
 
@@ -2154,29 +2181,29 @@
       /* handwritten memo + orange date share the cream margin, wordmark stays bottom-right */
       if(state.polaroidDate){
         ctx.save();
-        ctx.font=monoFont(W*0.044);
-        try{ ctx.letterSpacing=Math.round(W*0.008)+"px"; }catch(e){}
+        ctx.font=monoFont(W*0.058);
+        try{ ctx.letterSpacing=Math.round(W*0.009)+"px"; }catch(e){}
         ctx.textAlign="center"; ctx.textBaseline="middle";
         ctx.fillStyle="#e2651d";
-        ctx.fillText(stampMonoText(), W/2, bottomTop + bottomH*0.27);
+        ctx.fillText(stampMonoText(), W/2, bottomTop + bottomH*0.19);
         ctx.restore();
       }
       drawPolNote(ctx, note, W, bottomTop, bottomH);
     }else if(state.polaroidDate){
       ctx.save();
-      ctx.font=monoFont(W*0.060);
-      try{ ctx.letterSpacing=Math.round(W*0.010)+"px"; }catch(e){}
+      ctx.font=monoFont(W*0.066);
+      try{ ctx.letterSpacing=Math.round(W*0.011)+"px"; }catch(e){}
       ctx.textAlign="center"; ctx.textBaseline="middle";
       ctx.fillStyle="#e2651d";
       ctx.fillText(stampMonoText(), W/2, bottomTop + bottomH*0.50);
       ctx.restore();
     }
     ctx.save();
-    ctx.font=monoFont(W*0.019);
+    ctx.font=monoFont(W*0.018);
     try{ ctx.letterSpacing=Math.round(W*0.004)+"px"; }catch(e){}
     ctx.textAlign="right"; ctx.textBaseline="alphabetic";
     ctx.fillStyle="rgba(70,54,38,.42)";
-    ctx.fillText("ONDA FILM", W-pad, H-pad*0.55);
+    ctx.fillText("ONDA FILM", W-pad, H-pad*0.40);
     ctx.restore();
   }
 
@@ -2190,10 +2217,11 @@
     ctx.fillStyle=ctx.createPattern(noise,"repeat"); ctx.fillRect(0,0,W,H); ctx.restore();
 
     /* v15: slots + footer band are solved from the canvas height so nothing overlaps and the footer stamp keeps a wide bottom margin */
+    /* v16 QA#1: the 1×4 footer gets a taller band so the date stamp can be printed at 2×2-legible size */
     var pad=u*(isStrip?26:44);
     var gap=u*(isStrip?12:18);
     var topPad=u*(isStrip?26:44);
-    var footerH=u*(isStrip?104:116);
+    var footerH=u*(isStrip?148:116);
     var bottomPad=u*(isStrip?40:46);
     var gridH=H-topPad-footerH-bottomPad;
     var slotW, slotH;
@@ -2220,28 +2248,46 @@
     }
     var footerTop=H-bottomPad-footerH;
     ctx.fillStyle=dark?"rgba(255,255,255,.14)":"rgba(30,24,18,.14)";
-    ctx.fillRect(W*0.5 - W*0.26, footerTop + footerH*0.16, W*0.52, Math.max(1,u*1.4));
-    /* footer stamp: auto-fit inside the safe width, centred in its own band with bottomPad clearance */
-    var label="ONDA FILM · "+stampMonoText();
-    var fsize=u*(isStrip?25:30);
+    ctx.fillRect(W*0.5 - W*0.26, footerTop + footerH*(isStrip?0.10:0.16), W*0.52, Math.max(1,u*1.4));
     var marginX=Math.max(W*0.085, u*40);
     var maxLabelW=W-marginX*2;
-    function applyLabelFont(sz){
+    var fg=dark?"rgba(244,238,228,.92)":"rgba(28,24,20,.88)";
+    function applyLabelFont(sz, ls){
       ctx.font=monoFont(sz);
-      try{ ctx.letterSpacing=Math.round(u*(isStrip?4:7))+"px"; }catch(e){}
+      try{ ctx.letterSpacing=Math.round(ls)+"px"; }catch(e){}
     }
-    function labelWidth(sz){
+    function labelWidth(str, sz){
       var w=0;
-      try{ if(ctx.measureText) w=ctx.measureText(label).width; }catch(e){ w=0; }
-      if(!w) w=label.length*sz*0.66;
+      try{ if(ctx.measureText) w=ctx.measureText(str).width; }catch(e){ w=0; }
+      if(!w) w=str.length*sz*0.66;
       return w+sz*0.2;
     }
-    applyLabelFont(fsize);
+    if(isStrip){
+      /* v16 QA#1: 1×4 strip — tiny brand line, then the date stamp at ~2× the 2×2 font (auto-fit to the narrow strip width) */
+      ctx.save();
+      ctx.textAlign="center"; ctx.textBaseline="middle";
+      ctx.fillStyle=dark?"rgba(244,238,228,.60)":"rgba(28,24,20,.56)";
+      applyLabelFont(u*22, u*6);
+      ctx.fillText("ONDA FILM", W/2, footerTop + footerH*0.30);
+      var sLabel=stampMonoText();
+      var sSize=u*64;
+      applyLabelFont(sSize, u*5);
+      var sguard=0;
+      while(sSize>u*30 && sguard<24 && labelWidth(sLabel, sSize)>maxLabelW){ sSize*=0.94; sguard++; applyLabelFont(sSize, u*5); }
+      ctx.fillStyle=fg;
+      ctx.fillText(sLabel, W/2, footerTop + footerH*0.67);
+      ctx.restore();
+      return;
+    }
+    /* 2×2 footer stamp: auto-fit inside the safe width, centred in its own band with bottomPad clearance */
+    var label="ONDA FILM · "+stampMonoText();
+    var fsize=u*30;
+    applyLabelFont(fsize, u*7);
     var lguard=0;
-    while(fsize>u*14 && lguard<20 && labelWidth(fsize)>maxLabelW){ fsize*=0.93; lguard++; applyLabelFont(fsize); }
+    while(fsize>u*14 && lguard<20 && labelWidth(label, fsize)>maxLabelW){ fsize*=0.93; lguard++; applyLabelFont(fsize, u*7); }
     ctx.save();
     ctx.textAlign="center"; ctx.textBaseline="middle";
-    ctx.fillStyle=dark?"rgba(244,238,228,.92)":"rgba(28,24,20,.88)";
+    ctx.fillStyle=fg;
     ctx.fillText(label, W/2, footerTop + footerH*0.58);
     ctx.restore();
   }
@@ -2338,8 +2384,9 @@
       canvas.width=W; canvas.height=H;
       var ctx=canvas.getContext("2d");
       var ph=document.createElement("canvas");
-      /* the story photo itself is cropped to a true 9:16 (0.5625) so frame + photo ratio match */
-      renderPhoto(ph, {maxDim: isPreview?1100:1920, ratio: 9/16});
+      /* the story photo itself is cropped to a true 9:16 (0.5625) so frame + photo ratio match.
+         v16 QA#9: the story frame already prints its own date line — never double-stamp the inner photo. */
+      renderPhoto(ph, {maxDim: isPreview?1100:1920, ratio: 9/16, noStamp: true});
       drawStory(ctx, ph, W, H);
       return;
     }
@@ -2348,7 +2395,8 @@
       canvas.width=W2; canvas.height=H2;
       var ctx2=canvas.getContext("2d");
       var ph2=document.createElement("canvas");
-      renderPhoto(ph2, {maxDim: isPreview?900:1500, ratio: 1});
+      /* v16 QA#9: the Instant Frame has its own cream-margin date + memo — the PRO stamp must not double-print on the photo */
+      renderPhoto(ph2, {maxDim: isPreview?900:1500, ratio: 1, noStamp: true});
       drawPolaroid(ctx2, ph2, W2, H2);
       return;
     }
@@ -2424,7 +2472,15 @@
       renderPhoto(b.querySelector("canvas"),{filter:f,intensity:1,grain:f.grain,leak:f.leak,ratio:0.75,maxDim:200,thumb:true});
     });
   }
+  /* v16 QA#4: MONO 400 only pairs with monochrome film — a colour filter is never combined with the mono body */
+  function isMonoFilter(f){ return !!(f && (f.id === "mono" || /grayscale\(/.test(f.css || ""))); }
   function selectFilter(f){
+    if(f && f.id !== "orig" && state.cam === "mono" && !isMonoFilter(f)){
+      /* a colour filter leaves the mono body: move to the default ONDA M1 body so the combination rule always holds */
+      state.cam = "m1";
+      try{ localStorage.setItem("onda_last_cam", "m1"); }catch(e){}
+      syncCamUI();
+    }
     state.filter=f;
     Array.prototype.forEach.call(filtersEl.children,function(b){
       b.setAttribute("aria-pressed", b.dataset.id===f.id?"true":"false");
@@ -2466,7 +2522,7 @@
   chipGroup("ratios","ratio",function(v){ state.ratio=(v==="orig"?null:parseFloat(v)); syncFrameState(); refresh(); });
   chipGroup("stampStyles","style",function(v){ state.stampStyle=v; refresh(); });
   chipGroup("stampPos","pos",function(v){ state.stampPos=v; syncFrameState(); refresh(); });
-  chipGroup("guides","guide",function(v){ state.guide=v; drawGuide(); });
+  chipGroup("guides","guide",function(v){ state.guide=v; drawGuide(); placeOverlays(); });
 
   /* ---------- guide overlay ---------- */
   function drawGuide(){
@@ -2941,6 +2997,28 @@
     if(state.mode==="original") return "";
     return (state.mode==="polaroid" ? "instant" : state.mode) + "-";
   }
+  /* v16 QA#9: after a save/share the tapped quick-action button must not keep a focus / hover / pressed highlight
+     (mobile browsers leave :hover/:focus stuck until the next touch) — blur it and drop any transient highlight. */
+  function clearQuickTap(){
+    try{
+      var ae = document.activeElement;
+      if(ae && ae !== document.body && typeof ae.blur === "function") ae.blur();
+    }catch(e){}
+    try{
+      var qb = $("quickBar");
+      if(qb){
+        var kids = qb.querySelectorAll ? qb.querySelectorAll("button") : [];
+        for(var i = 0; i < kids.length; i++){
+          if(kids[i].classList){ kids[i].classList.remove("is-pressed"); kids[i].classList.remove("pulse"); }
+          if(kids[i].dataset && (kids[i].dataset.press === "1")) kids[i].dataset.press = "";
+        }
+        /* a one-frame pointer-events pause forces touch browsers to release a sticky :hover/:active state */
+        qb.style.pointerEvents = "none";
+        if(typeof requestAnimationFrame === "function") requestAnimationFrame(function(){ try{ qb.style.pointerEvents = ""; }catch(e){} });
+        else setTimeout(function(){ try{ qb.style.pointerEvents = ""; }catch(e){} }, 30);
+      }
+    }catch(e){}
+  }
   $("saveBtn").addEventListener("click",function(){
     if(!state.src){ toast(t("toastNeedSrc")); return; }
     if(isLockedFilter(state.filter)){ openPaywall(); return; }
@@ -2958,6 +3036,7 @@
       setTimeout(function(){ URL.revokeObjectURL(a.href); },4000);
       toast(t("toastSaved",{w:out.width,h:out.height}));
       bumpFrame();
+      clearQuickTap();
     },"image/jpeg",q);
   });
 
@@ -2975,13 +3054,18 @@
       var file=null;
       try{ file=new File([blob],fname,{type:"image/jpeg"}); }catch(e){}
       if(file && navigator.canShare && navigator.canShare({files:[file]}) && navigator.share){
-        navigator.share({files:[file],title:t("shareTitle")}).catch(function(){});
+        try{
+          var pr = navigator.share({files:[file],title:t("shareTitle")});
+          if(pr && pr.then){ pr.then(function(){ clearQuickTap(); }, function(){ clearQuickTap(); }); }
+          else clearQuickTap();
+        }catch(e){ clearQuickTap(); }
       }else{
         var a=document.createElement("a");
         a.href=URL.createObjectURL(blob); a.download=fname;
         document.body.appendChild(a); a.click(); a.remove();
         setTimeout(function(){ URL.revokeObjectURL(a.href); },4000);
         toast(t("toastShareFallback"));
+        clearQuickTap();
       }
     },"image/jpeg",0.92);
   });
@@ -3163,7 +3247,8 @@
     night:  {free:["night","mono","film","sea"],    pro:[]},
     inst:   {free:["cream","wedding","rose"],        pro:[]},
     booth:  {free:["wedding","film","cream","rose"],pro:[]},
-    mono:   {free:["mono","old","night"],            pro:[]},
+    /* v16 QA#4: the MONO 400 body only draws monochrome film (never colour pools like old/night) */
+    mono:   {free:["mono"],                           pro:[]},
     pastel: {free:["rose","wedding","sunset","cream"],pro:[]}
   };
   var CAM_TWEAK = {
@@ -3352,9 +3437,23 @@
     el.setAttribute("aria-label", t("frameCounterAria"));
     var cc = $("camFrameCount"); if(cc) cc.textContent = pad2(state.frame) + "/36";
   }
+  /* v16 QA#4: the 36-frame roll counter is a real film counter — it only advances on an actual capture/save and is
+     kept in localStorage + sessionStorage, so switching body, random vibe or re-opening the app never resets it to 01. */
+  function saveFrameCounter(){
+    try{ localStorage.setItem("onda_frame", String(state.frame)); }catch(e){}
+    try{ sessionStorage.setItem("onda_frame", String(state.frame)); }catch(e){}
+  }
+  function readFrameCounter(){
+    var v = 0;
+    try{ v = parseInt(localStorage.getItem("onda_frame"), 10); }catch(e){ v = 0; }
+    if(!(v >= 1 && v <= 36)){
+      try{ v = parseInt(sessionStorage.getItem("onda_frame"), 10); }catch(e){ v = 0; }
+    }
+    return (v >= 1 && v <= 36) ? v : 0;
+  }
   function bumpFrame(){
     state.frame = (state.frame % 36) + 1;
-    try{ localStorage.setItem("onda_frame", String(state.frame)); }catch(e){}
+    saveFrameCounter();
     syncFrameCounter();
   }
   function setStamp(on){
@@ -3401,6 +3500,8 @@
     var pool = CAM_POOLS[id];
     var ids = state.unlocked ? pool.free.concat(pool.pro) : pool.free;
     var f = filterById(ids[rndInt(0, ids.length - 1)]);
+    /* v16 QA#4: MONO 400 always lands on a monochrome filter, whatever the pool says */
+    if(id === "mono" && !isMonoFilter(f)) f = filterById("mono");
     if(f) selectFilter(f);
     var tw = CAM_TWEAK[id];
     var iv = rndInt(tw.ins[0], tw.ins[1]), gv = rndInt(tw.gr[0], tw.gr[1]), lv = rndInt(tw.lk[0], tw.lk[1]);
@@ -3443,7 +3544,7 @@
 
   /* ---------- v15 layer: preview contain-fit + photo-rect overlays (guide / corner marks) ---------- */
   var stageEl = $("stage"), stageBottomEl = $("stageBottom");
-  var STAGE_PAD = 4, STAGE_MIN_H = 130, STAGE_GAP = 26;
+  var STAGE_PAD = 4, STAGE_MIN_H = 120, STAGE_GAP = 22;   /* v16: gap = stage-frame padding ×2 + caption gap + slack (caption never slips under the drawer) */
   /* pure contain-fit math (exported for geometry tests): returns the largest box that fits availW x availH without slicing */
   function containFit(cw, ch, availW, availH){
     if(!(cw > 0) || !(ch > 0)) return [1, 1];
@@ -3462,6 +3563,14 @@
       var pr = preview.getBoundingClientRect(), sr = stageEl.getBoundingClientRect();
       if(!(pr.width > 0) || !(pr.height > 0)) return;
       var x = pr.left - sr.left, y = pr.top - sr.top, w = pr.width, h = pr.height;
+      /* v16 QA#1/#3: the rounded corner, the corner brackets and their stroke scale with the on-screen photo size so a
+         10% safe-margin stamp is never clipped by the canvas radius and brackets never stick out of a narrow 1×4 / 9:16 canvas */
+      var shortPx = Math.min(w, h);
+      var rad = Math.max(2, Math.min(14, Math.round(shortPx * 0.05)));
+      var arm = Math.max(3, Math.min(12, Math.round(shortPx * 0.10)));
+      var bw = arm >= 10 ? 3 : (arm >= 7 ? 2 : 1.5);
+      var br = Math.max(2, Math.min(5, Math.round(arm * 0.42)));
+      if(preview.style) preview.style.borderRadius = rad + "px";
       var items = [[g, 0], [m, 2]];   /* vf-marks sit 2px inside the photo edge */
       for(var i = 0; i < items.length; i++){
         var el = items[i][0], ins = items[i][1];
@@ -3472,8 +3581,15 @@
         el.style.height = Math.max(0, h - ins * 2) + "px";
         el.style.right = "auto";
         el.style.bottom = "auto";
+        el.style.borderRadius = Math.max(0, rad - ins) + "px";
+        if(el.style.setProperty){
+          el.style.setProperty("--vf-arm", arm + "px");
+          el.style.setProperty("--vf-bw", bw + "px");
+          el.style.setProperty("--vf-br", br + "px");
+        }
       }
       preview.__photoRect = [Math.round(x), Math.round(y), Math.round(w), Math.round(h)];
+      preview.__overlayScale = [rad, arm, bw];
     }catch(e){}
   }
   /* size #preview so the ENTIRE canvas (photo / strip / contact sheet) is contained between the topbar and the drawer;
@@ -3499,7 +3615,8 @@
         }else{
           /* the drawer never grows so tall that the preview + caption cannot stay above it */
           var room = vh - top - capH - STAGE_GAP - STAGE_PAD * 2 - STAGE_MIN_H;
-          var mh = Math.max(220, Math.min(520, Math.round(vh * 0.58), room));
+          /* v16 QA#9: slimmer expanded drawer (≤47% of the viewport, cap 430) so portrait previews grow noticeably */
+          var mh = Math.max(220, Math.min(430, Math.round(vh * 0.47), room));
           try{ drawerEl.style.maxHeight = mh + "px"; }catch(e){}
           drawerH = drawerEl.offsetHeight || 0;
         }
@@ -3574,10 +3691,14 @@
     var inOrig = state.mode === "original";
     var top = inOrig && stampActive() && state.stampPos.charAt(0) === "t";
     $("stageTop").style.top = top ? "54px" : "12px";
-    var g = $("guide");
+    var g = $("guide"), m = $("vfMarks");
     /* v15: hide the guide in framed modes AND while 원본 보기 (compare) is on; it hugs the photo rect via placePhotoOverlays() */
-    var showGuide = inOrig && !state.compare;
+    /* v16 QA#3: 가이드 끄기 also hides the guide box together with the corner brackets */
+    var showGuide = inOrig && !state.compare && state.guide !== "off";
     if(g){ g.style.display = showGuide ? "" : "none"; g.hidden = !showGuide; }
+    /* v16 QA#3: the viewfinder corner brackets belong to the guide — hidden with 가이드 끄기, 원본 보기 and framed modes */
+    var showMarks = showGuide && state.guide !== "off";
+    if(m){ m.style.display = showMarks ? "" : "none"; m.hidden = !showMarks; }
     placePhotoOverlays();
   }
   function syncStampUI(){
@@ -3677,7 +3798,9 @@
     try{ drawerEl.style.transition = ""; }catch(e){}
   }
   function setDrawerTab(name){
-    var next = (drawerTab === name) ? "" : name;
+    var wasCollapsed = !!(drawerEl && drawerEl.classList.contains("collapsed"));
+    /* v16 QA#2: the tab bar stays visible while collapsed — tapping a tab (even the selected one) expands the sheet onto it */
+    var next = (!wasCollapsed && drawerTab === name) ? "" : name;
     drawerTab = next;
     if(drawerTabs){
       Array.prototype.forEach.call(drawerTabs.querySelectorAll(".dtab"), function(b){
@@ -4178,19 +4301,55 @@
     b.addEventListener("click",function(){ applyLang(b.getAttribute("data-lang")); });
   });
 
+  /* ---------- v16 migrations (legacy data written by older builds) ---------- */
+  /* v16 QA#6: v14 and earlier wrote the literal "CLEAR" into onda_stamp_note when the CLEAR chip was tapped.
+     Treat that legacy value as "no note" and repair the stored value so the memo field never opens with CLEAR. */
+  function migrateLegacyStampNote(){
+    try{
+      var sn = localStorage.getItem("onda_stamp_note");
+      if(sn == null) return "";
+      var v = cleanNote(sn, 24);
+      if(/^clear$/i.test(v)){ try{ localStorage.setItem("onda_stamp_note", ""); }catch(e){} return ""; }
+      return v;
+    }catch(e){ return ""; }
+  }
+  /* v16 QA#5: "내 프리셋" has no default/sample seeding in code — a fresh install always starts with three empty slots.
+     Older v0 builds saved the current filter whenever an EMPTY slot was tapped, which left identical duplicate slots
+     (slot 1 == slot 3). Remove exact duplicates once (keep the first slot, back the removed slot up), never touch a
+     unique user preset and never migrate again after the first run. */
+  function presetSignature(p){
+    return [p.filterId || p.filterName || "", presetPct(p.intensity), Math.round(Number(p.grain)||0), Math.round(Number(p.leak)||0)].join("|");
+  }
+  function migratePresetDuplicates(){
+    try{
+      if(localStorage.getItem("onda_preset_dedupe_v16") === "1") return;
+      var seen = {};
+      for(var i = 0; i < 3; i++){
+        var p = readPreset(i);
+        if(!p || !(p.filterId || p.filterName)) continue;
+        var sig = presetSignature(p);
+        if(seen[sig] != null){
+          try{ localStorage.setItem(PRESET_KEYS[i] + "_dedupe_backup", JSON.stringify(p)); }catch(e){}
+          try{ localStorage.removeItem(PRESET_KEYS[i]); }catch(e){}
+        }else{ seen[sig] = i; }
+      }
+      try{ localStorage.setItem("onda_preset_dedupe_v16", "1"); }catch(e){}
+    }catch(e){}
+  }
+
   /* ---------- startup: restore last camera + frame counter, then splash / tutorial ---------- */
   (function startup(){
     try{
       if(localStorage.getItem("onda_sfx") === "0") state.sfx = false;
       $("sfxBtn").setAttribute("aria-pressed", state.sfx ? "true" : "false");
-      var sf = parseInt(localStorage.getItem("onda_frame"), 10);
+      var sf = readFrameCounter();
       if(sf >= 1 && sf <= 36) state.frame = sf;
       var lc = localStorage.getItem("onda_last_cam");
       if(lc && CAMERAS[lc]) applyCamera(lc, true);
-      var sn = localStorage.getItem("onda_stamp_note");
-      if(sn){ state.stampNote = cleanNote(sn, 24); }
+      state.stampNote = migrateLegacyStampNote();
       var pn = localStorage.getItem("onda_pol_note");
       if(pn){ state.polNote = cleanNote(pn, 36); }
+      migratePresetDuplicates();
       var cc = parseInt(localStorage.getItem("onda_contact_count"), 10);
       if(cc === 6 || cc === 12) state.contactCount = cc;
       if($("stampNote")) $("stampNote").value = state.stampNote;

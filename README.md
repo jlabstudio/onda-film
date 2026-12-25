@@ -8,7 +8,7 @@ webapp/
   index.html            ONDA Film 앱 (필터 12종 · 8대 카메라 진열대(2×4) · 하단 서랍 UI · 프레임 5모드(+밀착 인화지) · 5개 언어 · 실시간 카메라 · 셀프 타이머 · 가로모드 · 스플래시·3단계 튜토리얼 · 시그니처 3종(다이어리 스탬프·밀착 인화지·즉석 프레임 손글씨) · 실제 CC0 녹음 셔터음 2종(7대 아날로그 SLR + INST SQ 즉석 모터) · PWA 등록 포함)
   privacy-policy.html   개인정보처리방침 (한국어·English·日本語·繁體中文·Español, "← ONDA Film" 링크 포함)
   manifest.json         앱 이름·색·아이콘 선언 (name/short_name "ONDA Film", theme #0f0f11, orientation any(가로·세로), standalone)
-  sw.js                 오프라인 캐시 서비스 워커 (CACHE_NAME = "ondafilm-v15", 7개 URL 프리캐시)
+  sw.js                 오프라인 캐시 서비스 워커 (CACHE_NAME = "ondafilm-v16", 7개 URL 프리캐시)
   icons/
     icon-192.png        192×192 (앱 아이콘)
     icon-512.png        512×512 (앱 아이콘·스플래시)
@@ -94,7 +94,7 @@ webapp/
 | 프레임 5모드(원본 · 9:16 스토리 · 즉석 프레임 · 4컷 스트립 2×2/1×4 · 밀착 인화지 6/12칸) | 가능 | 가능 |
 | 시그니처 3종: 다이어리 스탬프(스탬프 탭 메모+도시/기분 칩) · 밀착 인화지(최대 12장 업로드) · 즉석 프레임 손글씨 메모 | 가능 | 가능 |
 | 사진 저장 · 공유 | 가능 (blob 다운로드 / 공유 시트) | 가능 (Web Share API) |
-| 오프라인 · 홈 화면 설치 · 홈 화면 아이콘 | 해당 없음 | 가능 (서비스 워커 `ondafilm-v15`) |
+| 오프라인 · 홈 화면 설치 · 홈 화면 아이콘 | 해당 없음 | 가능 (서비스 워커 `ondafilm-v16`) |
 
 - 미니앱은 **네트워크가 막혀 있어** 외부 글꼴 CDN(jsDelivr·Google Fonts)이 로드되지 않습니다. 그래서 미니앱에서는 날짜 스탬프 글꼴이 기기 기본 모노스페이스로 보입니다(동작에는 영향 없음). PWA·Play 앱은 글꼴이 로드됩니다.
 - 미니앱에서 저장한 값(언어 `onda_lang`, 프리셋 `hf_preset_1~3`)은 예전 하루필름 미니앱의 키와 같아서 **기존 프리셋이 그대로 유지**됩니다.
@@ -107,10 +107,10 @@ webapp/
 
 ## 4. 수정할 때 (캐시 갱신)
 
-- `index.html`을 고치면 `sw.js`의 `CACHE_NAME`을 `ondafilm-v16`처럼 올려 주세요. 사용자 기기의 캐시가 새 버전으로 바뀝니다. (현재 `ondafilm-v15` — 2026-12-26: v14 검수 7건 수정 — 스탬프 안전 여백·contain-fit 미리보기·서랍 탭바 고정/그립 탭 수정·가이드/모서리 마크 사진 사각형 정렬·원본 보기 시 가이드 숨김·랜덤 감성 비율 배지 동기화·프리셋 덮어쓰기 확인/버튼 라벨·CLEAR 칩 지우기·한글 keep-all 줄바꿈. 이전 `ondafilm-v14`: 소비자 화면에서 개발자 문구 분리·스탬프 잠금 통일·프레임-비율 동기화. `ondafilm-v4` — 2026-12-25: 합성 폴리 셔터를 **실제 CC0 1.0 녹음 셔터 MP3 2종**(booth 7대 · inst INST SQ) base64 내장으로 교체, `decodeAudioData` 1회 캐시 + data-URI `Audio` 폴백, 오실레이터 0. 이전 `ondafilm-v3`: 물리 폴리 AudioBuffer · `ondafilm-v2`: 서랍 드래그 60fps/플릭 스냅, 가죽 라이브 카메라 뷰파인더, 플래시·토치)
+- `index.html`을 고치면 `sw.js`의 `CACHE_NAME`을 `ondafilm-v16`처럼 올려 주세요. 사용자 기기의 캐시가 새 버전으로 바뀝니다. (현재 `ondafilm-v16` — 2026-12-26: v15 검수 9건 수정 — 스탬프 10% 안전 여백·표시 크기에 맞춘 모서리 반경/꺾쇠 클램프, 1×4 스트립 하단 날짜 스탬프 2×2 이상 확대, 서랍 접힘에도 탭바 유지·하단 패딩·핸들 문구(탭해서 펼치기/탭해서 접기)·개인정보처리방침 링크를 서랍 하단으로, 가이드 끄기/원본 보기에서 꺾쇠 숨김, MONO 400 흑백 전용 풀·카운터 저장 보강, 프리셋 중복 1회 정리, CLEAR 잔존값 마이그레이션·메모 라벨 구분, 9:16 스토리 칩 한 줄·keep-all 토스트, 개발/샘플 문구 제거·'가이드는 3,300원', 서랍 펼침 미리보기 확대·즉석 프레임 이중 스탬프 제거·메모 확대·공유 후 강조 해제·PRO 배지 별도 줄. 이전 `ondafilm-v15`: v14 검수 7건 수정 — 스탬프 안전 여백·contain-fit 미리보기·서랍 탭바 고정/그립 탭 수정·가이드/모서리 마크 사진 사각형 정렬·원본 보기 시 가이드 숨김·랜덤 감성 비율 배지 동기화·프리셋 덮어쓰기 확인/버튼 라벨·CLEAR 칩 지우기·한글 keep-all 줄바꿈. 이전 `ondafilm-v14`: 소비자 화면에서 개발자 문구 분리·스탬프 잠금 통일·프레임-비율 동기화. `ondafilm-v4` — 2026-12-25: 합성 폴리 셔터를 **실제 CC0 1.0 녹음 셔터 MP3 2종**(booth 7대 · inst INST SQ) base64 내장으로 교체, `decodeAudioData` 1회 캐시 + data-URI `Audio` 폴백, 오실레이터 0. 이전 `ondafilm-v3`: 물리 폴리 AudioBuffer · `ondafilm-v2`: 서랍 드래그 60fps/플릭 스냅, 가죽 라이브 카메라 뷰파인더, 플래시·토치)
 - 미니앱(`miniapps/gamseong-camera/index.html`)과 `webapp/index.html`은 같은 본문 + PWA 헤드/서비스워커 등록 블록만 다릅니다. 빌드 스크립트: `work/onda-film/build.py` (템플릿 `part_html.html` + `part_js.js`).
 - 아이콘 재생성: `work/onda-film/make_icons.py` (PIL, AI 크레딧 0).
-- 자가 점검: `work/onda-film/verify.py`(구조·i18n 키 일치·ID·필수 토큰·8대 카메라·manifest orientation any·`ondafilm-v15`·내장 booth/inst MP3 base64가 원본 파일과 바이트 단위 일치·`createOscillator` 0), `work/onda-film/smoke_test.py`(QuickJS로 전 기능 572개 체크 — 스플래시·튜토리얼·8대 카메라 진열대·서랍 탭/드래그(rubber band·18% 거리·플릭 속도 스냅)·가로모드·날짜 스탬프 회전·랜덤 감성·초기화·셀프 타이머·재실행 복원에 더해 다이어리 스탬프·밀착 인화지 6/12칸·즉석 프레임 손글씨 메모·가죽 라이브 카메라 오버레이(카메라별 data-cam·덱 썸네일·필터 미리보기·격자/스탬프 토글·플래시/토치·화면 플래시), 그리고 v4 실제 셔터음(8대 라우팅: INST SQ만 inst.mp3·나머지 7대 booth.mp3, MP3 바이트 길이·디코딩 샘플 수, 디코딩 1회 캐시, 비동기 디코딩 대기 재생, 음소거 시 차단, `decodeAudioData` 실패·AudioContext 없음 시 data-URI `Audio` 폴백, 오실레이터 0회, 다이얼 40ms·타이머 36ms 마이크로 클릭) 5개 언어 검증 포함).
+- 자가 점검: `work/onda-film/verify.py`(구조·i18n 키 일치·ID·필수 토큰·8대 카메라·manifest orientation any·`ondafilm-v16`·내장 booth/inst MP3 base64가 원본 파일과 바이트 단위 일치·`createOscillator` 0), `work/onda-film/smoke_test.py`(QuickJS로 전 기능 572개 체크 — 스플래시·튜토리얼·8대 카메라 진열대·서랍 탭/드래그(rubber band·18% 거리·플릭 속도 스냅)·가로모드·날짜 스탬프 회전·랜덤 감성·초기화·셀프 타이머·재실행 복원에 더해 다이어리 스탬프·밀착 인화지 6/12칸·즉석 프레임 손글씨 메모·가죽 라이브 카메라 오버레이(카메라별 data-cam·덱 썸네일·필터 미리보기·격자/스탬프 토글·플래시/토치·화면 플래시), 그리고 v4 실제 셔터음(8대 라우팅: INST SQ만 inst.mp3·나머지 7대 booth.mp3, MP3 바이트 길이·디코딩 샘플 수, 디코딩 1회 캐시, 비동기 디코딩 대기 재생, 음소거 시 차단, `decodeAudioData` 실패·AudioContext 없음 시 data-URI `Audio` 폴백, 오실레이터 0회, 다이얼 40ms·타이머 36ms 마이크로 클릭) 5개 언어 검증 포함).
 
 ---
 

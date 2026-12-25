@@ -1,10 +1,13 @@
-/* ONDA Film Service Worker — offline cache (ondafilm-v1)
+/* ONDA Film Service Worker — offline cache (ondafilm-v2)
+ * v2: smooth GPU drawer drag + flick snap, leather live-camera viewfinder, flash/torch.
  * - Only handles same-origin GET requests (GitHub Pages).
  * - Cache-first with background refresh (stale-while-revalidate).
+ * - Clean activation: skipWaiting + delete every older cache (ondafilm-v1 …) + clients.claim
+ *   so returning Chrome users get the v2 app on the very next load.
  * - Offline: serves the cached app; page navigations fall back to ./index.html.
  * - Cross-origin font/CDN requests are left to the network (never cached).
  */
-const CACHE_NAME = "ondafilm-v1";
+const CACHE_NAME = "ondafilm-v2";
 const PRECACHE_URLS = [
   "./",
   "./index.html",

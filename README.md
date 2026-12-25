@@ -8,7 +8,7 @@ webapp/
   index.html            ONDA Film 앱 (필터 12종 · 8대 카메라 진열대(2×4) · 하단 서랍 UI · 프레임 5모드(+밀착 인화지) · 5개 언어 · 실시간 카메라 · 셀프 타이머 · 가로모드 · 스플래시·3단계 튜토리얼 · 시그니처 3종(다이어리 스탬프·밀착 인화지·즉석 프레임 손글씨) · PWA 등록 포함)
   privacy-policy.html   개인정보처리방침 (한국어·English·日本語·繁體中文·Español, "← ONDA Film" 링크 포함)
   manifest.json         앱 이름·색·아이콘 선언 (name/short_name "ONDA Film", theme #0f0f11, orientation any(가로·세로), standalone)
-  sw.js                 오프라인 캐시 서비스 워커 (CACHE_NAME = "ondafilm-v1", 7개 URL 프리캐시)
+  sw.js                 오프라인 캐시 서비스 워커 (CACHE_NAME = "ondafilm-v2", 7개 URL 프리캐시)
   icons/
     icon-192.png        192×192 (앱 아이콘)
     icon-512.png        512×512 (앱 아이콘·스플래시)
@@ -93,7 +93,7 @@ webapp/
 | 프레임 5모드(원본 · 9:16 스토리 · 즉석 프레임 · 4컷 스트립 2×2/1×4 · 밀착 인화지 6/12칸) | 가능 | 가능 |
 | 시그니처 3종: 다이어리 스탬프(스탬프 탭 메모+도시/기분 칩) · 밀착 인화지(최대 12장 업로드) · 즉석 프레임 손글씨 메모 | 가능 | 가능 |
 | 사진 저장 · 공유 | 가능 (blob 다운로드 / 공유 시트) | 가능 (Web Share API) |
-| 오프라인 · 홈 화면 설치 · 홈 화면 아이콘 | 해당 없음 | 가능 (서비스 워커 `ondafilm-v1`) |
+| 오프라인 · 홈 화면 설치 · 홈 화면 아이콘 | 해당 없음 | 가능 (서비스 워커 `ondafilm-v2`) |
 
 - 미니앱은 **네트워크가 막혀 있어** 외부 글꼴 CDN(jsDelivr·Google Fonts)이 로드되지 않습니다. 그래서 미니앱에서는 날짜 스탬프 글꼴이 기기 기본 모노스페이스로 보입니다(동작에는 영향 없음). PWA·Play 앱은 글꼴이 로드됩니다.
 - 미니앱에서 저장한 값(언어 `onda_lang`, 프리셋 `hf_preset_1~3`)은 예전 하루필름 미니앱의 키와 같아서 **기존 프리셋이 그대로 유지**됩니다.
@@ -106,7 +106,7 @@ webapp/
 
 ## 4. 수정할 때 (캐시 갱신)
 
-- `index.html`을 고치면 `sw.js`의 `CACHE_NAME`을 `ondafilm-v2`처럼 올려 주세요. 사용자 기기의 캐시가 새 버전으로 바뀝니다.
+- `index.html`을 고치면 `sw.js`의 `CACHE_NAME`을 `ondafilm-v3`처럼 올려 주세요. 사용자 기기의 캐시가 새 버전으로 바뀝니다. (현재 `ondafilm-v2` — 2026-12-25: 서랍 드래그 60fps/플릭 스냅, 가죽 라이브 카메라 뷰파인더, 플래시·토치)
 - 미니앱(`miniapps/gamseong-camera/index.html`)과 `webapp/index.html`은 같은 본문 + PWA 헤드/서비스워커 등록 블록만 다릅니다. 빌드 스크립트: `work/onda-film/build.py` (템플릿 `part_html.html` + `part_js.js`).
 - 아이콘 재생성: `work/onda-film/make_icons.py` (PIL, AI 크레딧 0).
 - 자가 점검: `work/onda-film/verify.py`(구조·i18n 키 일치·ID·필수 토큰·8대 카메라·manifest orientation any), `work/onda-film/smoke_test.py`(QuickJS로 전 기능 512개 체크 — 스플래시·튜토리얼·8대 카메라 진열대·서랍 탭/드래그·가로모드·날짜 스탬프 회전·랜덤 감성·초기화·셀프 타이머·재실행 복원에 더해 다이어리 스탬프·밀착 인화지 6/12칸·즉석 프레임 손글씨 메모 5개 언어 검증 포함).

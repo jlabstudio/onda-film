@@ -143,22 +143,29 @@
     color:var(--vf-ink);backdrop-filter:blur(6px);}
 
   /* ---------- bottom-sheet control drawer ---------- */
-  .drawer{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:560px;z-index:40;
+  .drawer{position:fixed;left:0;right:0;bottom:0;margin:0 auto;width:100%;max-width:560px;z-index:40;
     display:flex;flex-direction:column;max-height:80dvh;
     background:linear-gradient(180deg, rgba(38,34,31,.975) 0%, rgba(28,26,24,.985) 42%, rgba(19,17,16,.992) 100%);
     border:1px solid rgba(255,255,255,.08);border-bottom:none;border-radius:26px 26px 0 0;
     box-shadow:inset 0 1px 0 rgba(255,228,196,.16), 0 -2px 0 rgba(0,0,0,.35), 0 -20px 48px rgba(0,0,0,.58);
     padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
-    backdrop-filter:blur(14px);transition:transform .24s cubic-bezier(.2,.8,.2,1);}
-  .drawer.dragging{transition:none;transform:translate(-50%, var(--drag-y, 0px));}
+    overscroll-behavior:contain;
+    backdrop-filter:blur(14px);
+    transition:transform .28s cubic-bezier(.22,1,.36,1);
+    will-change:transform;transform:translate3d(0,0,0);}
+  .drawer.dragging{transition:none;will-change:transform;}
   .drawer::before{content:"";position:absolute;left:22px;right:22px;top:0;height:1px;pointer-events:none;
     background:linear-gradient(90deg,transparent,rgba(255,224,190,.34),transparent);}
-  .drawer-handle{display:flex;align-items:center;justify-content:center;width:100%;min-height:30px;padding:12px 0 7px;
+  .drawer-head{flex:none;display:flex;align-items:stretch;justify-content:center;width:100%;padding:4px 0 0;
+    touch-action:none;overscroll-behavior:contain;user-select:none;-webkit-user-select:none;cursor:grab;}
+  .drawer-handle{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;padding:12px 0 10px;
     background:none;border:none;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;}
-  .drawer.dragging .drawer-handle{cursor:grabbing;}
-  .handle-pill{display:block;width:38px;height:4px;border-radius:99px;background:rgba(255,255,255,.26);box-shadow:0 1px 0 rgba(0,0,0,.55);}
+  .drawer.dragging .drawer-head,.drawer.dragging .drawer-handle{cursor:grabbing;}
+  .handle-pill{display:block;width:42px;height:5px;border-radius:99px;background:rgba(255,255,255,.3);box-shadow:0 1px 0 rgba(0,0,0,.55);transition:background .15s, transform .15s;}
+  .drawer.dragging .handle-pill{background:rgba(255,210,154,.75);transform:scaleX(1.15);}
   .drawer.collapsed .shelf,.drawer.collapsed .drawer-tabs,.drawer.collapsed .drawer-panes{display:none;}
-  .drawer.collapsed .drawer-handle{padding:12px 0 2px;}
+  .drawer.collapsed .drawer-head{padding:2px 0 0;}
+  .drawer.collapsed .drawer-handle{padding:10px 0 8px;min-height:44px;}
   .drawer.collapsed .drawer-body{padding-bottom:6px;}
   .drawer-body{padding:0 12px 10px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;display:flex;flex-direction:column;gap:7px;}
   .drawer-body::-webkit-scrollbar{display:none;}
@@ -398,31 +405,113 @@
   .store-privacy:empty{display:none;}
   .store-privacy a{color:var(--amber2);font-weight:700;text-decoration:none;}
 
-  /* ---------- camera overlay ---------- */
-  .cam{position:fixed;inset:0;background:#000;z-index:50;display:none;flex-direction:column;}
+  /* ---------- live camera overlay: pebbled-leather body + framed viewfinder + retro deck ---------- */
+  .cam{position:fixed;inset:0;z-index:50;display:none;flex-direction:column;
+    --cam-tint:rgba(255,166,88,.13); --cam-rim:#f0a05a; --cam-rim2:rgba(240,160,90,.5);
+    --cam-led:#6ee06a; --cam-shutter-ring:#f0a05a; --cam-shutter-glow:rgba(240,160,90,.5);
+    --cam-ar:0.75;
+    color:#f3ece1;background-color:#131110;
+    background-image:
+      radial-gradient(120% 56% at 50% -8%, var(--cam-tint), transparent 58%),
+      radial-gradient(105% 62% at 50% 112%, rgba(0,0,0,.78), transparent 70%),
+      radial-gradient(circle at 2px 2px, rgba(255,255,255,.05) 0 1px, transparent 1.8px),
+      radial-gradient(circle at 6.5px 6.5px, rgba(0,0,0,.55) 0 1.2px, transparent 2px),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='cp'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .92 0 0 0 0 .86 0 0 0 0 .78 0 0 0 .32 -.1'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23cp)'/%3E%3C/svg%3E");
+    background-size:auto, auto, 9px 9px, 9px 9px, 160px 160px;
+  }
   .cam.open{display:flex;}
-  .cam video{flex:1;width:100%;height:100%;object-fit:contain;background:#000;min-height:0;}
-  .cam.cam-landscape .cam-top{top:8px;}
-  .cam.cam-landscape .cam-bar{padding:8px 20px calc(8px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));}
-  .cam-top{position:absolute;top:14px;left:14px;right:14px;display:flex;justify-content:center;pointer-events:none;}
-  .cam-timer-row{pointer-events:auto;display:flex;gap:4px;padding:4px;border-radius:999px;
-    background:rgba(10,8,6,.55);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18);}
-  .cam-tchip{min-height:34px;padding:0 13px;border-radius:999px;border:none;background:transparent;
-    color:rgba(255,255,255,.82);font-size:12.5px;font-weight:800;letter-spacing:.02em;}
-  .cam-tchip[aria-pressed="true"]{background:var(--amber);color:var(--ink);}
-  .cam-timer{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.8);
+  /* per-camera body tint, bezel rim, LED and shutter ring (8 bodies) */
+  .cam[data-cam="m1"]{--cam-tint:rgba(255,166,88,.14); --cam-rim:#f0a05a; --cam-rim2:rgba(240,160,90,.55); --cam-led:#74e06a; --cam-shutter-ring:#f0a05a; --cam-shutter-glow:rgba(240,160,90,.55);}
+  .cam[data-cam="ccd"]{--cam-tint:rgba(127,214,232,.13); --cam-rim:#8fe3f5; --cam-rim2:rgba(127,214,232,.55); --cam-led:#5fe3ff; --cam-shutter-ring:#a9d9e6; --cam-shutter-glow:rgba(127,214,232,.55);}
+  .cam[data-cam="gold"]{--cam-tint:rgba(242,193,78,.14); --cam-rim:#f2c14e; --cam-rim2:rgba(242,193,78,.55); --cam-led:#ffd766; --cam-shutter-ring:#d24a3a; --cam-shutter-glow:rgba(242,193,78,.5);}
+  .cam[data-cam="night"]{--cam-tint:rgba(90,150,255,.17); --cam-rim:#7fb6ff; --cam-rim2:rgba(127,182,255,.55); --cam-led:#57e6ff; --cam-shutter-ring:#59c8ff; --cam-shutter-glow:rgba(90,170,255,.6);}
+  .cam[data-cam="inst"]{--cam-tint:rgba(244,228,200,.10); --cam-rim:#f4e4c8; --cam-rim2:rgba(244,228,200,.5); --cam-led:#8ef08a; --cam-shutter-ring:#f4e4c8; --cam-shutter-glow:rgba(255,236,200,.5);}
+  .cam[data-cam="booth"]{--cam-tint:rgba(232,115,127,.15); --cam-rim:#e8737f; --cam-rim2:rgba(232,115,127,.55); --cam-led:#ff7d8a; --cam-shutter-ring:#e8737f; --cam-shutter-glow:rgba(232,115,127,.55);}
+  .cam[data-cam="mono"]{--cam-tint:rgba(233,233,233,.06); --cam-rim:#e9e9e9; --cam-rim2:rgba(233,233,233,.4); --cam-led:#ff4b3e; --cam-shutter-ring:#d93b2f; --cam-shutter-glow:rgba(233,233,233,.35);}
+  .cam[data-cam="pastel"]{--cam-tint:rgba(255,179,205,.14); --cam-rim:#ffb3cd; --cam-rim2:rgba(255,179,205,.55); --cam-led:#ff9fc4; --cam-shutter-ring:#ff9fc4; --cam-shutter-glow:rgba(255,179,205,.6);}
+  .cam-body{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+    padding:calc(12px + env(safe-area-inset-top,0px)) 14px 8px;}
+  .cam-vf-wrap{flex:1 1 auto;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;}
+  .cam-vf{position:relative;display:flex;width:min(100%, calc(56dvh * var(--cam-ar, .75)));aspect-ratio:var(--cam-ar, .75);
+    padding:6px;border-radius:24px;background:linear-gradient(145deg,#3b3530 0%,#191614 34%,#24201d 60%,#0d0b0a 100%);
+    box-shadow:0 0 0 1px rgba(255,255,255,.06), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -1px 0 rgba(0,0,0,.75), 0 22px 46px rgba(0,0,0,.62);}
+  .cam-vf::after{content:"";position:absolute;inset:2px;border-radius:22px;pointer-events:none;box-shadow:inset 0 0 0 1px var(--cam-rim2);opacity:.8;}
+  .cam-screen{position:relative;flex:1 1 auto;min-width:0;min-height:0;border-radius:18px;overflow:hidden;background:#050505;
+    box-shadow:inset 0 0 0 1px rgba(0,0,0,.9), inset 0 2px 14px rgba(0,0,0,.7);}
+  .cam-screen video{display:block;width:100%;height:100%;object-fit:cover;background:#000;}
+  .cam-leak{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:.2;transition:opacity .2s ease;
+    background:radial-gradient(78% 58% at 100% 8%, rgba(255,186,120,.95), transparent 62%),
+               radial-gradient(62% 48% at 0% 100%, rgba(255,100,60,.6), transparent 66%);}
+  .cam-rules{position:absolute;inset:0;pointer-events:none;opacity:.8;transition:opacity .15s;
+    background:
+      linear-gradient(to right, transparent calc(33.333% - .5px), rgba(255,255,255,.34) calc(33.333% - .5px), rgba(255,255,255,.34) calc(33.333% + .5px), transparent calc(33.333% + .5px)),
+      linear-gradient(to right, transparent calc(66.667% - .5px), rgba(255,255,255,.34) calc(66.667% - .5px), rgba(255,255,255,.34) calc(66.667% + .5px), transparent calc(66.667% + .5px)),
+      linear-gradient(to bottom, transparent calc(33.333% - .5px), rgba(255,255,255,.34) calc(33.333% - .5px), rgba(255,255,255,.34) calc(33.333% + .5px), transparent calc(33.333% + .5px)),
+      linear-gradient(to bottom, transparent calc(66.667% - .5px), rgba(255,255,255,.34) calc(66.667% - .5px), rgba(255,255,255,.34) calc(66.667% + .5px), transparent calc(66.667% + .5px));}
+  .cam.grid-off .cam-rules{opacity:0;}
+  .cam-vig{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 44px 8px rgba(0,0,0,.55);}
+  .cam-vf-top{position:absolute;left:10px;right:10px;top:9px;display:flex;align-items:center;justify-content:center;pointer-events:none;}
+  .cam-model{position:absolute;left:0;top:0;font-family:"IBM Plex Mono",monospace;font-size:10px;font-weight:700;letter-spacing:.06em;
+    padding:3px 7px;border-radius:5px;background:rgba(8,7,6,.58);border:1px solid var(--cam-rim2);color:var(--cam-rim);backdrop-filter:blur(4px);}
+  .cam-aspect{display:inline-flex;align-items:center;justify-content:center;min-width:40px;padding:2px 8px;border-radius:5px;
+    border:1.5px solid rgba(255,255,255,.82);background:rgba(8,7,6,.32);backdrop-filter:blur(4px);
+    font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.05em;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.85);}
+  .cam-stamp{position:absolute;right:12px;bottom:10px;pointer-events:none;white-space:nowrap;
+    font-family:"IBM Plex Mono","Courier New",monospace;font-size:14px;font-weight:700;letter-spacing:.04em;
+    color:#ff9a36;text-shadow:0 0 9px rgba(255,140,40,.8), 0 1px 2px rgba(0,0,0,.85);transition:opacity .15s;}
+  .cam.stamp-off .cam-stamp{opacity:0;}
+  .cam-timer{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.8);z-index:3;
     font-family:"IBM Plex Mono",monospace;font-size:96px;font-weight:700;color:#fff;
     text-shadow:0 6px 30px rgba(0,0,0,.65);opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;}
   .cam-timer.show{opacity:1;transform:translate(-50%,-50%) scale(1);}
-  .cam-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;}
+  .cam-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:4;}
   .cam-flash.go{animation:camFlash .38s ease-out;}
   @keyframes camFlash{0%{opacity:.95}100%{opacity:0}}
-  .cam-round:active,.shutter:active{transform:scale(.94);}
-  .cam-bar{display:flex;align-items:center;justify-content:space-between;padding:18px 26px calc(20px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));}
-  .cam-round{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font-size:13px;font-weight:700;}
-  .shutter{width:74px;height:74px;border-radius:50%;border:4px solid #fff;background:transparent;padding:5px;}
-  .shutter::after{content:"";display:block;width:100%;height:100%;border-radius:50%;background:#fff;}
-  .shutter:active::after{background:var(--amber);}
+  .cam-screenflash{position:fixed;inset:0;pointer-events:none;opacity:0;z-index:6;
+    background:radial-gradient(80% 70% at 50% 45%, #fffaf0 0%, #fff3dc 55%, rgba(255,240,214,.96) 100%);}
+  .cam-screenflash.go{animation:camScreenFlash .18s ease-out;}
+  @keyframes camScreenFlash{0%{opacity:0}12%{opacity:.97}70%{opacity:.9}100%{opacity:0}}
+  /* black retro control strip right under the viewfinder */
+  .cam-ctrl{flex:none;display:flex;align-items:center;justify-content:space-between;gap:3px;width:100%;max-width:448px;
+    padding:5px 7px;border-radius:14px;background:linear-gradient(180deg,#0e0d0c 0%,#060606 55%,#0b0a09 100%);
+    border:1px solid rgba(255,255,255,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.09), 0 8px 18px rgba(0,0,0,.5);}
+  .cam-timer-row{flex:none;display:flex;gap:2px;padding:2px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);}
+  .cam-tchip{min-height:30px;padding:0 8px;border-radius:999px;border:none;background:transparent;
+    color:rgba(255,255,255,.8);font-size:11px;font-weight:800;letter-spacing:.02em;line-height:1;}
+  .cam-tchip[aria-pressed="true"]{background:var(--cam-rim,#f0a05a);color:#1b1206;}
+  .cam-cbtn{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+    width:40px;height:42px;flex:none;background:none;border:none;border-radius:10px;padding:0;color:#dcd3c6;}
+  .cam-cbtn svg{width:20px;height:20px;display:block;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+  .cam-cbtn .cam-cbtn-state{font-family:"IBM Plex Mono",monospace;font-size:8px;font-weight:700;letter-spacing:.05em;line-height:1;}
+  .cam-cbtn[aria-pressed="true"]{color:var(--cam-rim,#ffc790);box-shadow:inset 0 -2px 0 var(--cam-rim,#ffc790);}
+  .cam-cbtn:active{transform:scale(.92);}
+  .cam-count{flex:none;min-width:46px;text-align:right;padding-right:2px;font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:700;letter-spacing:.03em;color:#d7ccbd;white-space:nowrap;}
+  /* bottom physical deck on the leather */
+  .cam-deck{flex:none;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;width:100%;max-width:448px;margin:0 auto;
+    padding:6px 12px calc(14px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));}
+  .cam-deck-cam{justify-self:start;display:flex;align-items:center;gap:8px;background:none;border:none;padding:4px 4px 4px 0;color:inherit;text-align:left;min-width:0;}
+  .cam-deck-art{display:block;width:64px;height:46px;flex:none;}
+  .cam-deck-art .deck-svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 5px 7px rgba(0,0,0,.62)) saturate(.96) brightness(.96);}
+  .cam-deck-meta{display:flex;flex-direction:column;gap:3px;min-width:0;}
+  .cam-led{display:block;width:7px;height:7px;border-radius:50%;background:var(--cam-led,#6ee06a);box-shadow:0 0 8px var(--cam-led,#6ee06a);}
+  .cam-deck-name{font-family:"IBM Plex Mono",monospace;font-size:10px;font-weight:700;letter-spacing:.09em;color:#d9cebe;white-space:nowrap;}
+  .shutter{position:relative;justify-self:center;width:84px;height:84px;border-radius:50%;border:none;padding:0;background:transparent;flex:none;
+    box-shadow:0 10px 22px rgba(0,0,0,.6);transition:transform .08s ease;}
+  .shutter::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 46%, #1c1917 0 58%, #0b0a09 72%);
+    box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.13), inset 0 -3px 6px rgba(0,0,0,.7), inset 0 2px 4px rgba(255,255,255,.1);}
+  .shutter-core{position:absolute;inset:9px;border-radius:50%;
+    background:conic-gradient(from 215deg,#7a746c 0deg,#ebe5dc 38deg,#6b665f 82deg,#f7f3ec 126deg,#45403b 178deg,#cfc9c0 226deg,#544f4a 274deg,#ede8e0 318deg,#7a746c 360deg);
+    box-shadow:inset 0 2px 3px rgba(255,255,255,.6), inset 0 -4px 8px rgba(0,0,0,.55), 0 0 0 2px var(--cam-shutter-ring,#f0a05a), 0 0 16px var(--cam-shutter-glow,rgba(240,160,90,.5));
+    transition:transform .08s ease, box-shadow .12s ease;}
+  .shutter::after{content:"";position:absolute;inset:22px;border-radius:50%;pointer-events:none;
+    background:radial-gradient(circle at 36% 30%, rgba(255,255,255,.6), rgba(255,255,255,0) 58%);}
+  .shutter:active{transform:scale(.95);}
+  .shutter:active .shutter-core{box-shadow:inset 0 3px 6px rgba(0,0,0,.55), 0 0 0 2px var(--cam-shutter-ring,#f0a05a), 0 0 22px var(--cam-shutter-glow,rgba(240,160,90,.75));}
+  .cam-close-sq{justify-self:end;width:56px;height:56px;border-radius:16px;border:1px solid rgba(255,255,255,.12);flex:none;padding:0;
+    display:flex;align-items:center;justify-content:center;color:#e9dfd0;background:linear-gradient(180deg,#23201d 0%,#131110 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.14), inset 0 -2px 5px rgba(0,0,0,.65), 0 8px 16px rgba(0,0,0,.45);transition:transform .08s;}
+  .cam-close-sq svg{width:22px;height:22px;display:block;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+  .cam-close-sq:active{transform:scale(.93);}
 
   /* ---------- 3-step first-time tutorial ---------- */
   .tut{position:fixed;inset:0;z-index:75;display:none;align-items:center;justify-content:center;padding:20px;
@@ -492,13 +581,15 @@
     .filter-name{font-size:12.5px;}
     .filter-name small{font-size:10px;}
     .store{display:none;}
-    .drawer{left:auto;right:0;top:0;bottom:0;transform:none;width:40%;min-width:215px;max-width:360px;max-height:none;height:100dvh;
+    .drawer{left:auto;right:0;top:0;bottom:0;margin:0;transform:none;width:40%;min-width:215px;max-width:360px;max-height:none;height:100dvh;
       border-radius:22px 0 0 22px;border-bottom:1px solid rgba(255,255,255,.08);border-right:none;padding-bottom:0;
-      box-shadow:inset 1px 0 0 rgba(255,228,196,.14), -16px 0 40px rgba(0,0,0,.5);transition:transform .22s ease;}
-    .drawer.dragging{transform:translate(var(--drag-x, 0px), 0);}
+      box-shadow:inset 1px 0 0 rgba(255,228,196,.14), -16px 0 40px rgba(0,0,0,.5);
+      transition:transform .28s cubic-bezier(.22,1,.36,1);}
+    .drawer.dragging{transition:none;}
     .drawer.collapsed{height:auto;top:auto;border-radius:22px 0 0 0;}
     .drawer-body{padding:0 9px 8px;gap:5px;}
-    .drawer-handle{padding:7px 0 4px;min-height:20px;}
+    .drawer-head{padding:2px 0 0;}
+    .drawer-handle{padding:8px 0 8px;min-height:40px;}
     .cam-grid{gap:3px 2px;}
     .cam-art{max-width:56px;}
     .cam-name{font-size:9px;}
@@ -518,9 +609,23 @@
     .toast{left:30%;bottom:10px;max-width:54vw;}
     .sheet-wrap{align-items:center;padding:12px;}
     .sheet{border-radius:22px;border-bottom:1px solid var(--line);max-height:94dvh;}
-    .cam video{object-fit:contain;}
-    .cam-bar{padding:10px 22px;}
-    .cam-timer{font-size:72px;}
+    .cam.open{flex-direction:row;align-items:stretch;}
+    .cam-body{flex-direction:column;justify-content:center;gap:7px;padding:6px 2px 6px 10px;}
+    .cam-vf-wrap{flex:1 1 auto;min-height:0;}
+    .cam-vf{height:100%;width:auto;max-width:100%;aspect-ratio:var(--cam-ar,1.3333);padding:5px;border-radius:18px;}
+    .cam-vf::after{border-radius:16px;}
+    .cam-screen{border-radius:13px;}
+    .cam-timer{font-size:64px;}
+    .cam-ctrl{padding:4px 6px;gap:1px;}
+    .cam-tchip{min-height:26px;padding:0 7px;font-size:10px;}
+    .cam-cbtn{height:36px;width:36px;}
+    .cam-cbtn svg{width:17px;height:17px;}
+    .cam-deck{flex:none;width:112px;grid-template-columns:1fr;grid-template-rows:auto auto auto;justify-items:center;align-items:center;gap:10px;
+      padding:8px calc(8px + env(safe-area-inset-right,0px)) 8px 0;}
+    .cam-deck-cam{justify-self:center;flex-direction:column;gap:4px;text-align:center;}
+    .cam-deck-art{width:58px;height:40px;}
+    .shutter{width:66px;height:66px;}
+    .cam-close-sq{justify-self:center;width:46px;height:46px;border-radius:13px;}
   }
 </style>
 </head>
@@ -588,9 +693,11 @@
   </div>
 
   <section class="drawer" id="bottomDrawer" aria-label="카메라 조절 서랍" data-i18n-aria="drawerAria">
-    <button type="button" class="drawer-handle" id="drawerHandle" aria-expanded="true" aria-controls="drawerBody" aria-label="조절 서랍 접기 펼치기" data-i18n-aria="drawerHandleAria">
-      <span class="handle-pill" aria-hidden="true"></span>
-    </button>
+    <div class="drawer-head" id="drawerHead">
+      <button type="button" class="drawer-handle" id="drawerHandle" aria-expanded="true" aria-controls="drawerBody" aria-label="조절 서랍 접기 펼치기" data-i18n-aria="drawerHandleAria">
+        <span class="handle-pill" aria-hidden="true"></span>
+      </button>
+    </div>
     <div class="drawer-body" id="drawerBody">
       <section class="shelf" id="camShelf" aria-label="카메라 8대 진열대" data-i18n-aria="shelfAria">
         <div class="shelf-intro sr">
@@ -1181,21 +1288,57 @@ ONDA Film은 복잡한 보정 없이, 필터 하나로 그날의 분위기를 �
   </div>
 </div>
 
-<div class="cam" id="cam" role="dialog" aria-label="카메라" data-i18n-aria="camAria">
-  <video id="camVideo" playsinline muted autoplay></video>
-  <span class="cam-flash" id="camFlash" aria-hidden="true"></span>
-  <div class="cam-top">
-    <div class="cam-timer-row" id="camTimerOpts" role="group" aria-label="셀프 타이머" data-i18n-aria="timerAria">
-      <button type="button" class="cam-tchip" data-timer="0" aria-pressed="true" data-i18n="timerOff">끄기</button>
-      <button type="button" class="cam-tchip" data-timer="3" aria-pressed="false">3s</button>
-      <button type="button" class="cam-tchip" data-timer="10" aria-pressed="false">10s</button>
+<div class="cam" id="cam" role="dialog" aria-label="카메라" data-i18n-aria="camAria" data-cam="m1">
+  <div class="cam-body">
+    <div class="cam-vf-wrap">
+      <div class="cam-vf" id="camVf">
+        <div class="cam-screen">
+          <video id="camVideo" playsinline muted autoplay></video>
+          <span class="cam-leak" id="camLeak" aria-hidden="true"></span>
+          <span class="cam-rules" aria-hidden="true"></span>
+          <span class="cam-vig" aria-hidden="true"></span>
+          <div class="cam-vf-top">
+            <span class="cam-model" id="camModelPill">M1</span>
+            <span class="cam-aspect" id="camAspectPill">3:4</span>
+          </div>
+          <div class="cam-stamp" id="camStamp" aria-hidden="true">'26 12 25</div>
+          <div class="cam-timer" id="camTimer" aria-live="assertive"></div>
+          <span class="cam-flash" id="camFlash" aria-hidden="true"></span>
+        </div>
+      </div>
+    </div>
+    <div class="cam-ctrl" role="group" aria-label="카메라 조작">
+      <div class="cam-timer-row" id="camTimerOpts" role="group" aria-label="셀프 타이머" data-i18n-aria="timerAria">
+        <button type="button" class="cam-tchip" data-timer="0" aria-pressed="true" data-i18n="timerOff">끄기</button>
+        <button type="button" class="cam-tchip" data-timer="3" aria-pressed="false">3s</button>
+        <button type="button" class="cam-tchip" data-timer="10" aria-pressed="false">10s</button>
+      </div>
+      <button type="button" class="cam-cbtn" id="camFlashBtn" aria-pressed="false" aria-label="플래시 켜기 끄기" data-i18n-aria="camFlashAria">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg>
+        <span class="cam-cbtn-state" id="camFlashState">OFF</span>
+      </button>
+      <button type="button" class="cam-cbtn" id="camFlip" aria-label="전환" data-i18n-aria="camFlip">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg>
+      </button>
+      <button type="button" class="cam-cbtn" id="camGridBtn" aria-pressed="true" aria-label="구도 격자선 켜기 끄기" data-i18n-aria="camGridAria">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><path d="M9.17 4.5v15M14.83 4.5v15M3.5 9.5h17M3.5 14.5h17"/></svg>
+      </button>
+      <button type="button" class="cam-cbtn" id="camStampBtn" aria-pressed="true" aria-label="날짜 스탬프 표시 켜기 끄기" data-i18n-aria="camStampAria">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="14" rx="2.5"/><path d="M7.5 10h9M7.5 14h5.5"/></svg>
+      </button>
+      <span class="cam-count" id="camFrameCount" aria-label="필름 프레임 카운터" data-i18n-aria="frameCounterAria">01/36</span>
     </div>
   </div>
-  <div class="cam-timer" id="camTimer" aria-live="assertive"></div>
-  <div class="cam-bar">
-    <button type="button" class="cam-round" id="camClose" data-i18n="camClose">닫기</button>
-    <button type="button" class="shutter" id="camShoot" aria-label="사진 찍기" data-i18n-aria="camShootAria"></button>
-    <button type="button" class="cam-round" id="camFlip" data-i18n="camFlip">전환</button>
+  <span class="cam-screenflash" id="camScreenFlash" aria-hidden="true"></span>
+  <div class="cam-deck">
+    <button type="button" class="cam-deck-cam" id="camDeckBtn" aria-label="촬영 화면 닫고 카메라 고르기" data-i18n-aria="camDeckAria">
+      <span class="cam-deck-art" id="camDeckArt" aria-hidden="true"></span>
+      <span class="cam-deck-meta"><i class="cam-led" aria-hidden="true"></i><span class="cam-deck-name" id="camDeckName">ONDA M1</span></span>
+    </button>
+    <button type="button" class="shutter" id="camShoot" aria-label="사진 찍기" data-i18n-aria="camShootAria"><span class="shutter-core" aria-hidden="true"></span></button>
+    <button type="button" class="cam-close-sq" id="camClose" aria-label="닫기" data-i18n-aria="camClose">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
   </div>
 </div>
 <div class="toast" id="toast" role="status"></div>
@@ -1359,6 +1502,7 @@ ONDA Film은 복잡한 보정 없이, 필터 하나로 그날의 분위기를 �
       buyBtn:"₩3,300에 PRO 팩 열기", paywallPreviewBtn:"샘플에서 미리 열어보기", paywallCloseBtn:"나중에",
       pwFine:"실제 앱에서는 구글 플레이 결제로 연결되고, 구매 복원도 지원해요.",
       camAria:"카메라", camClose:"닫기", camFlip:"전환", camShootAria:"사진 찍기",
+      camFlashAria:"플래시 켜기 끄기", camGridAria:"구도 격자선 켜기 끄기", camStampAria:"실시간 날짜 스탬프 켜기 끄기", camDeckAria:"촬영 화면 닫고 카메라 바꾸기",
       toastLoaded:"사진을 불러왔어요. 필터를 골라 보세요.", toastLoadFail:"이 사진은 불러올 수 없어요.",
       toastNoCam:"이 브라우저에서는 실시간 카메라를 쓸 수 없어 기기 카메라로 찍기로 전환할게요.",
       toastCamPerm:"카메라 권한이 없어 기기 카메라로 찍기로 전환할게요. 권한을 허용하거나 사진 올리기를 이용해 주세요.",
@@ -1461,6 +1605,7 @@ ONDA Film은 복잡한 보정 없이, 필터 하나로 그날의 분위기를 �
       buyBtn:"Unlock PRO Pack for ₩3,300", paywallPreviewBtn:"Preview in sample", paywallCloseBtn:"Later",
       pwFine:"In the real app this opens Google Play billing, with purchase restore supported.",
       camAria:"Camera", camClose:"Close", camFlip:"Flip", camShootAria:"Take photo",
+      camFlashAria:"Toggle flash", camGridAria:"Toggle grid lines", camStampAria:"Toggle live date stamp", camDeckAria:"Close camera and switch body",
       toastLoaded:"Photo loaded. Pick a filter.", toastLoadFail:"Couldn't load this photo.",
       toastNoCam:"Live camera isn't available here, so switching to the device camera.",
       toastCamPerm:"Camera permission is off, so switching to the device camera. Allow it or use Upload photo.",
@@ -1563,6 +1708,7 @@ ONDA Film은 복잡한 보정 없이, 필터 하나로 그날의 분위기를 �
       buyBtn:"₩3,300でPROパックを解放", paywallPreviewBtn:"サンプルで試す", paywallCloseBtn:"あとで",
       pwFine:"アプリ版ではGoogle Play決済につながり、購入の復元にも対応します。",
       camAria:"カメラ", camClose:"閉じる", camFlip:"切替", camShootAria:"写真を撮る",
+      camFlashAria:"フラッシュの切替", camGridAria:"グリッド線の切替", camStampAria:"ライブ日付スタンプの切替", camDeckAria:"撮影画面を閉じてカメラを変更",
       toastLoaded:"写真を読み込みました。フィルターを選んでください。", toastLoadFail:"この写真を読み込めません。",
       toastNoCam:"ここではライブカメラを使えないので、端末のカメラ撮影に切り替えます。",
       toastCamPerm:"カメラの許可がないので、端末のカメラ撮影に切り替えます。許可するか写真アップロードを使ってください。",
@@ -1665,6 +1811,7 @@ ONDA Film은 복잡한 보정 없이, 필터 하나로 그날의 분위기를 �
       buyBtn:"以 ₩3,300 解鎖 PRO 套組", paywallPreviewBtn:"用範例預覽", paywallCloseBtn:"稍後",
       pwFine:"實際應用程式會連接 Google Play 付款，並支援恢復購買。",
       camAria:"相機", camClose:"關閉", camFlip:"切換", camShootAria:"拍照",
+      camFlashAria:"開關閃光燈", camGridAria:"開關構圖格線", camStampAria:"開關即時日期戳記", camDeckAria:"關閉拍攝畫面並更換相機",
       toastLoaded:"照片已載入，選個濾鏡試試。", toastLoadFail:"無法載入這張照片。",
       toastNoCam:"這裡無法使用即時相機，改用裝置相機拍攝。",
       toastCamPerm:"沒有相機權限，改用裝置相機拍攝。請允許權限或改用上傳照片。",
@@ -1767,6 +1914,7 @@ ONDA Film은 복잡한 보정 없이, 필터 하나로 그날의 분위기를 �
       buyBtn:"Desbloquear Pack PRO por ₩3,300", paywallPreviewBtn:"Ver en el ejemplo", paywallCloseBtn:"Más tarde",
       pwFine:"En la app real esto abre el pago de Google Play y admite restaurar compras.",
       camAria:"Cámara", camClose:"Cerrar", camFlip:"Cambiar", camShootAria:"Tomar foto",
+      camFlashAria:"Activar o desactivar el flash", camGridAria:"Activar o desactivar la cuadrícula", camStampAria:"Activar o desactivar el sello de fecha en vivo", camDeckAria:"Cerrar la cámara y cambiar de cuerpo",
       toastLoaded:"Foto cargada. Elige un filtro.", toastLoadFail:"No pude cargar esta foto.",
       toastNoCam:"La cámara en vivo no está disponible aquí; cambio a la cámara del dispositivo.",
       toastCamPerm:"No hay permiso de cámara; cambio a la cámara del dispositivo. Permítelo o usa Subir foto.",
@@ -2340,6 +2488,7 @@ ONDA Film은 복잡한 보정 없이, 필터 하나로 그날의 분위기를 �
   function paint(){
     if(!state.src) return;
     compose(preview, true);
+    syncCamOverlay();
   }
   var rafPending=false;
   function refresh(){
@@ -2672,6 +2821,8 @@ ONDA Film은 복잡한 보정 없이, 필터 하나로 그날의 분위기를 �
   var stream=null, facing="environment", liveCamBlocked=false, shooting=false;
   function stopCam(){
     clearTimerCount();
+    torchOn = false;
+    try{ setTorch(false); }catch(e){}
     if(stream){ try{ stream.getTracks().forEach(function(tr){ tr.stop(); }); }catch(e){} stream=null; }
     var cv=$("camVideo"); if(cv){ try{ cv.pause(); }catch(e){} cv.srcObject=null; }
     $("cam").classList.remove("open");
@@ -2701,7 +2852,10 @@ ONDA Film은 복잡한 보정 없이, 필터 하나로 그날의 분위기를 �
       cv.addEventListener("resize", syncCamAspect);
     }
     $("cam").classList.add("open");
+    torchOn = false;
+    if(camFlashOn) torchOn = setTorch(true);
     syncCamAspect();
+    syncCamOverlay();
   }
   function startCam(){
     if(liveCamBlocked || !canLiveCam()){
@@ -2738,6 +2892,106 @@ ONDA Film은 복잡한 보정 없이, 필터 하나로 그날의 분위기를 �
     fireShutter();
   });
   document.addEventListener("visibilitychange",function(){ if(document.hidden && stream) stopCam(); });
+
+  /* ---------- live camera overlay: leather viewfinder, per-camera deck, grid / stamp / flash ---------- */
+  var camGridOn = true, camStampOn = true, camFlashOn = false, torchOn = false;
+  function camTrack(){
+    try{ if(stream && stream.getVideoTracks) return stream.getVideoTracks()[0] || null; }catch(e){}
+    return null;
+  }
+  function setTorch(on){
+    var tr = camTrack();
+    if(!tr) return false;
+    try{
+      if(!tr.getCapabilities || !tr.applyConstraints) return false;
+      var caps = tr.getCapabilities();
+      if(!caps || !caps.torch) return false;
+      var p = tr.applyConstraints({advanced:[{torch: !!on}]});
+      if(p && p.catch) p.catch(function(){});
+      return true;
+    }catch(e){ return false; }
+  }
+  function syncFlashUI(){
+    var b = $("camFlashBtn"), s = $("camFlashState");
+    if(b) b.setAttribute("aria-pressed", camFlashOn ? "true" : "false");
+    if(s) s.textContent = camFlashOn ? "ON" : "OFF";
+  }
+  function camDateText(){
+    var s = stampMonoText();
+    var nt = diaryNote();
+    if(nt) s += " · " + nt;
+    return s;
+  }
+  function scaledCssFilter(css, k){
+    if(!css || css === "none" || !(k > 0.02)) return "none";
+    if(k > 1) k = 1;
+    return css.replace(/([a-zA-Z-]+)\(([-0-9.]+)(deg)?\)/g, function(m, name, num, deg){
+      var v = parseFloat(num), base = 1;
+      if(name === "sepia" || name === "grayscale" || name === "hue-rotate" || name === "blur") base = 0;
+      var out = base + (v - base) * k;
+      return name + "(" + (Math.round(out * 100) / 100) + (deg ? "deg" : "") + ")";
+    });
+  }
+  function syncCamDeck(){
+    var host = $("camDeckArt"); if(!host) return;
+    var src = null;
+    try{ src = document.querySelector('#camShelf .cam-card[data-cam="' + state.cam + '"] .cam-art'); }catch(e){ src = null; }
+    if(!src) return;
+    var clone = null;
+    try{ if(src.cloneNode) clone = src.cloneNode(true); }catch(e){ clone = null; }
+    if(!clone) return;
+    try{
+      clone.setAttribute("class", "deck-svg");
+      clone.setAttribute("aria-hidden", "true");
+      clone.removeAttribute("id");
+      host.innerHTML = "";
+      host.appendChild(clone);
+    }catch(e){}
+  }
+  function syncCamOverlay(){
+    try{
+      var el = $("cam"); if(!el) return;
+      el.setAttribute("data-cam", state.cam);
+      var c = CAMERAS[state.cam] || CAMERAS.m1;
+      var f = state.filter || filterById(c.filterId) || FILTERS[0];
+      var mp = $("camModelPill"); if(mp) mp.textContent = c.pill;
+      var dn = $("camDeckName"); if(dn) dn.textContent = c.name;
+      var stp = $("camStamp"); if(stp) stp.textContent = camDateText();
+      var cv = $("camVideo"); if(cv){ try{ cv.style.filter = scaledCssFilter(f.css, state.intensity); }catch(e){} }
+      var lk = $("camLeak"); if(lk){ try{ lk.style.opacity = String(Math.max(0, Math.min(1, (state.leak / 100) * 0.9))); }catch(e){} }
+      var ap = $("camAspectPill");
+      if(ap) ap.textContent = ($("aspectBadge") && $("aspectBadge").textContent) || "3:4";
+      var ar = 0.75;
+      if(state.mode === "story") ar = 0.5625;
+      else if(state.mode === "polaroid") ar = 1;
+      else if(state.mode === "contact") ar = 1.5;
+      else if(state.mode === "strip") ar = 0.75;
+      else if(state.ratio != null) ar = state.ratio;
+      if(isLandscapeView()) ar = 1.3333;
+      try{ el.style.setProperty("--cam-ar", String(ar)); }catch(e){}
+      syncCamDeck();
+    }catch(e){}
+  }
+  (function initCamOverlay(){
+    var gridBtn = $("camGridBtn"), stampBtn = $("camStampBtn"), deckBtn = $("camDeckBtn"), flashBtn = $("camFlashBtn");
+    if(gridBtn) gridBtn.addEventListener("click", function(){
+      camGridOn = !camGridOn;
+      gridBtn.setAttribute("aria-pressed", camGridOn ? "true" : "false");
+      if($("cam")) $("cam").classList.toggle("grid-off", !camGridOn);
+    });
+    if(stampBtn) stampBtn.addEventListener("click", function(){
+      camStampOn = !camStampOn;
+      stampBtn.setAttribute("aria-pressed", camStampOn ? "true" : "false");
+      if($("cam")) $("cam").classList.toggle("stamp-off", !camStampOn);
+    });
+    if(deckBtn) deckBtn.addEventListener("click", function(){ stopCam(); });
+    if(flashBtn) flashBtn.addEventListener("click", function(){
+      camFlashOn = !camFlashOn;
+      syncFlashUI();
+      if(camFlashOn){ torchOn = setTorch(true); }
+      else { torchOn = false; setTorch(false); }
+    });
+  })();
 
   /* ---------- save ---------- */
   function pad2(n){ return String(n).padStart(2,"0"); }
@@ -3029,6 +3283,7 @@ ONDA Film은 복잡한 보정 없이, 필터 하나로 그날의 분위기를 �
     var el = $("frameCounter"); if(!el) return;
     el.textContent = pad2(state.frame) + " / 36";
     el.setAttribute("aria-label", t("frameCounterAria"));
+    var cc = $("camFrameCount"); if(cc) cc.textContent = pad2(state.frame) + "/36";
   }
   function bumpFrame(){
     state.frame = (state.frame % 36) + 1;
@@ -3053,6 +3308,7 @@ ONDA Film은 복잡한 보정 없이, 필터 하나로 그날의 분위기를 �
     var c = CAMERAS[state.cam] || CAMERAS.m1;
     $("camPill").textContent = c.pill;
     syncFrameCounter();
+    syncCamOverlay();
   }
   function applyCamera(id, silent){
     var c = CAMERAS[id]; if(!c) return;
@@ -3112,7 +3368,7 @@ ONDA Film은 복잡한 보정 없이, 필터 하나로 그날의 분위기를 �
   $("resetAdjBtn").addEventListener("click", resetAdjust);
 
   /* ---------- bottom-sheet drawer: collapse handle, tabs, viewfinder aspect badge ---------- */
-  var drawerEl = $("bottomDrawer"), drawerHandle = $("drawerHandle"), drawerTabs = $("drawerTabs"), drawerPanes = $("drawerPanes");
+  var drawerEl = $("bottomDrawer"), drawerHead = $("drawerHead"), drawerHandle = $("drawerHandle"), drawerTabs = $("drawerTabs"), drawerPanes = $("drawerPanes");
   var drawerTab = "";
   function syncDrawerH(){
     try{
@@ -3134,13 +3390,78 @@ ONDA Film은 복잡한 보정 없이, 필터 하나로 그날의 분위기를 �
       label = (r === 1 ? "1:1" : (r === 0.8 ? "4:5" : (r === 0.5625 ? "9:16" : "3:4")));
     }
     el.textContent = label;
+    var cp = $("camAspectPill"); if(cp) cp.textContent = label;
   }
-  function setDrawerCollapsed(c){
+  /* ---------- drawer sheet: state + GPU spring snap (transform only, no layout thrash) ---------- */
+  var drawerSnap = null;
+  var drawerFullH = 0;
+  var DRAWER_SNAP_MS = 320;          /* transitionend fallback (CSS transform .28s) */
+  var DRAWER_FLICK_V = 0.35;         /* px/ms — a quick short flick snaps all the way */
+  var DRAWER_CLOSE_FRAC = 0.18;      /* drag past 18% of drawer height snaps all the way */
+  var DRAWER_RUBBER = 30;            /* max rubber-band overscroll px past an edge */
+  var DRAWER_FALLBACK_H = 360, DRAWER_FALLBACK_PEEK = 120;
+
+  function drawerTransform(off, land){
+    var v = Math.round(off * 10) / 10;
+    return land ? ("translate3d(" + v + "px,0,0)") : ("translate3d(0," + v + "px,0)");
+  }
+  function drawerRubber(d, max){
+    if(d <= 0) return 0;
+    return max * (1 - 1 / (d * 0.55 / max + 1));
+  }
+  function drawerMeasure(){
+    var h = 0;
+    try{ h = (drawerEl && drawerEl.offsetHeight) || 0; }catch(e){ h = 0; }
+    if(h > 0){
+      if(drawerEl.classList.contains("collapsed")){
+        return { total: Math.max(drawerFullH || DRAWER_FALLBACK_H, h), peek: h };
+      }
+      drawerFullH = h;
+      var qb = $("quickBar");
+      var peek = ((drawerHead && drawerHead.offsetHeight) || 0) + ((qb && qb.offsetHeight) || 0) + 8;
+      if(peek <= 0 || peek >= h) peek = Math.min(h, DRAWER_FALLBACK_PEEK);
+      return { total: h, peek: peek };
+    }
+    return { total: drawerFullH || DRAWER_FALLBACK_H, peek: DRAWER_FALLBACK_PEEK };
+  }
+  function clearDrawerSnap(){
+    if(drawerSnap && drawerSnap.timer){ try{ clearTimeout(drawerSnap.timer); }catch(e){} }
+    drawerSnap = null;
+  }
+  function finishDrawerSnap(){
+    if(!drawerSnap || !drawerEl) return;
+    var target = drawerSnap.target;
+    clearDrawerSnap();
+    try{
+      drawerEl.style.transition = "none";
+      if(target === true || target === false) applyDrawerState(target);
+      drawerEl.style.transform = "";
+      void drawerEl.offsetHeight;
+      drawerEl.style.transition = "";
+    }catch(e){}
+  }
+  function armDrawerSnap(target){
+    clearDrawerSnap();
+    drawerSnap = { target: target, timer: setTimeout(finishDrawerSnap, DRAWER_SNAP_MS) };
+  }
+  function applyDrawerState(c){
     if(!drawerEl) return;
     drawerEl.classList.toggle("collapsed", !!c);
     if(drawerHandle) drawerHandle.setAttribute("aria-expanded", c ? "false" : "true");
     document.body.classList.toggle("drawer-collapsed", !!c);
     syncDrawerH();
+  }
+  function setDrawerCollapsed(c){
+    if(!drawerEl) return;
+    finishDrawerSnap();
+    try{
+      drawerEl.classList.remove("dragging");
+      drawerEl.style.transition = "none";
+      drawerEl.style.transform = "";
+      void drawerEl.offsetHeight;
+    }catch(e){}
+    applyDrawerState(c);
+    try{ drawerEl.style.transition = ""; }catch(e){}
   }
   function setDrawerTab(name){
     var next = (drawerTab === name) ? "" : name;
@@ -3202,6 +3523,7 @@ ONDA Film은 복잡한 보정 없이, 필터 하나로 그날의 분위기를 �
     syncCamAspect();
     if(state.src) refresh();
     syncDrawerH();
+    syncCamOverlay();
     return land;
   }
   function onViewportChange(){ syncOrientation(); }
@@ -3215,7 +3537,15 @@ ONDA Film은 복잡한 보정 없이, 필터 하나로 그날의 분위기를 �
   }
   if(typeof requestAnimationFrame === "function"){ try{ requestAnimationFrame(syncDrawerH); }catch(e){} }
 
-  /* ---------- drawer handle: tap toggles, pointer drag opens (up / toward the viewfinder) or collapses (down / toward the edge) ---------- */
+  /* ---------- drawer handle: tap toggles; 60fps pointer drag with flick velocity + spring snap ---------- */
+  if(drawerEl){
+    drawerEl.addEventListener("transitionend", function(e){
+      if(!drawerSnap) return;
+      if(e && e.target && e.target !== drawerEl) return;
+      if(e && e.propertyName && e.propertyName !== "transform") return;
+      finishDrawerSnap();
+    });
+  }
   var dragState = null, suppressHandleClick = false;
   function pointerXY(e){
     return {
@@ -3223,62 +3553,193 @@ ONDA Film은 복잡한 보정 없이, 필터 하나로 그날의 분위기를 �
       y: (e && typeof e.clientY === "number") ? e.clientY : 0
     };
   }
+  function pointerTime(e){
+    if(e && typeof e.timeStamp === "number" && e.timeStamp > 0) return e.timeStamp;
+    return Date.now();
+  }
+  function dragSample(st, pos, t){
+    if(st.sT == null){ st.sT = t; st.sP = pos; return; }
+    var dt = t - st.sT;
+    if(dt <= 0) return;
+    var v = (pos - st.sP) / dt;
+    st.v = (st.v == null) ? v : (st.v * 0.3 + v * 0.7);
+    st.sT = t; st.sP = pos;
+  }
+  function drawerOffsetFor(st, raw){
+    var travel = st.travel;
+    if(st.wasCollapsed){
+      if(raw < 0){
+        var d = -raw;
+        if(d <= travel) return -d;
+        return -travel - drawerRubber(d - travel, DRAWER_RUBBER);
+      }
+      return drawerRubber(raw, DRAWER_RUBBER);
+    }
+    if(raw > 0){
+      if(raw <= travel) return raw;
+      return travel + drawerRubber(raw - travel, DRAWER_RUBBER);
+    }
+    return -drawerRubber(-raw, DRAWER_RUBBER);
+  }
+  function drawerDragOrigin(t, e){
+    if(!drawerEl || !t) return false;
+    try{
+      if(t === drawerHead || t === drawerHandle) return true;
+      if(t.closest && t.closest("#drawerHead")) return true;
+      if(t.closest && t.closest("button,a,input,select,textarea,label,canvas,[role=tab],[role=button]")) return false;
+      if(t.closest && t.closest("#drawerTabs,#drawerPanes,#quickBar")) return false;
+      if(drawerEl.getBoundingClientRect && e && typeof e.clientY === "number"){
+        var rect = drawerEl.getBoundingClientRect();
+        if(rect && rect.height){
+          var off = e.clientY - rect.top;
+          if(off >= -4 && off <= Math.min(96, rect.height * 0.35)) return true;
+        }
+      }
+    }catch(err){}
+    return false;
+  }
+  function endDrawerDrag(e){
+    var st = dragState;
+    dragState = null;
+    if(!st || !drawerEl) return;
+    var p = pointerXY(e);
+    var raw = st.land ? (p.x - st.x0) : (p.y - st.y0);
+    var v = (st.v == null) ? 0 : st.v;
+    if(st.sT != null && (pointerTime(e) - st.sT) > 140) v = 0;   /* finger rested before lifting: not a flick */
+    try{ drawerEl.classList.remove("dragging"); }catch(err){}
+    if(!st.moved){
+      try{ drawerEl.style.transition = ""; }catch(err){}
+      return;   /* plain tap -> the handle click handler toggles */
+    }
+    suppressHandleClick = true;
+    setTimeout(function(){ suppressHandleClick = false; }, 350);
+
+    var m = st.measure, cur = st.offset, land = st.land;
+    var T = Math.max(0, m.total - m.peek);
+    var threshold = Math.max(24, m.total * DRAWER_CLOSE_FRAC);
+    var toward = st.wasCollapsed ? -raw : raw;
+    var vToward = st.wasCollapsed ? -v : v;
+    var toggle = (toward > 6) && (toward > threshold || vToward > DRAWER_FLICK_V);
+
+    if(land){
+      /* side-docked layout: swap state at once and spring the drag offset back to rest */
+      if(toggle) applyDrawerState(!st.wasCollapsed);
+      try{
+        drawerEl.style.transition = "none";
+        drawerEl.style.transform = drawerTransform(cur, true);
+        void drawerEl.offsetHeight;
+        drawerEl.style.transition = "";
+        drawerEl.style.transform = drawerTransform(0, true);
+      }catch(err){}
+      armDrawerSnap(null);
+      return;
+    }
+    if(!toggle){
+      /* spring back to the current rest position */
+      try{
+        drawerEl.style.transition = "none";
+        drawerEl.style.transform = drawerTransform(cur, false);
+        void drawerEl.offsetHeight;
+        drawerEl.style.transition = "";
+        drawerEl.style.transform = drawerTransform(0, false);
+      }catch(err){}
+      armDrawerSnap(null);
+      return;
+    }
+    if(!st.wasCollapsed){
+      /* expanded -> collapsed: glide the whole sheet down to the peek rest, then swap layout at the end */
+      try{
+        drawerEl.style.transition = "none";
+        drawerEl.style.transform = drawerTransform(cur, false);
+        void drawerEl.offsetHeight;
+        drawerEl.style.transition = "";
+        drawerEl.style.transform = drawerTransform(T, false);
+      }catch(err){}
+      armDrawerSnap(true);
+      return;
+    }
+    /* collapsed -> expanded: switch to the expanded layout, start from the same on-screen spot, spring up */
+    applyDrawerState(false);
+    var start = T + cur;
+    if(start < 0) start = 0;
+    try{
+      drawerEl.style.transition = "none";
+      drawerEl.style.transform = drawerTransform(start, false);
+      void drawerEl.offsetHeight;
+      drawerEl.style.transition = "";
+      drawerEl.style.transform = drawerTransform(0, false);
+    }catch(err){}
+    armDrawerSnap(null);
+  }
+  function cancelDrawerDrag(){
+    if(!dragState || !drawerEl) return;
+    var st = dragState;
+    dragState = null;
+    try{ drawerEl.classList.remove("dragging"); }catch(err){}
+    try{
+      drawerEl.style.transition = "";
+      drawerEl.style.transform = drawerTransform(0, st.land);
+    }catch(err){}
+    armDrawerSnap(null);
+  }
   if(drawerHandle){
     drawerHandle.addEventListener("click", function(){
       if(suppressHandleClick){ suppressHandleClick = false; return; }
       setDrawerCollapsed(!(drawerEl && drawerEl.classList.contains("collapsed")));
     });
-    drawerHandle.addEventListener("pointerdown", function(e){
-      if(e && typeof e.button === "number" && e.button !== 0) return;
-      var p = pointerXY(e);
-      dragState = {x0:p.x, y0:p.y, x:p.x, y:p.y, moved:false, land:isLandscapeView(), wasCollapsed: !!(drawerEl && drawerEl.classList.contains("collapsed"))};
-      try{ if(e && e.pointerId != null && drawerHandle.setPointerCapture) drawerHandle.setPointerCapture(e.pointerId); }catch(err){}
-      if(drawerEl) drawerEl.classList.add("dragging");
+  }
+  if(drawerEl){
+    /* a click that lands somewhere else in the sheet never leaves the tap toggle swallowed */
+    drawerEl.addEventListener("click", function(e){
+      var tg = e && e.target;
+      if(tg && tg.closest && tg.closest("#drawerHandle")) return;
+      suppressHandleClick = false;
     });
-    drawerHandle.addEventListener("pointermove", function(e){
-      if(!dragState) return;
+  }
+  if(drawerEl){
+    drawerEl.addEventListener("pointerdown", function(e){
+      if(!e || dragState) return;
+      if(typeof e.button === "number" && e.button !== 0) return;
+      if(e.isPrimary === false) return;
+      if(!drawerDragOrigin(e.target || drawerEl, e)) return;
+      finishDrawerSnap();   /* settle any in-flight spring so the drag starts from a known state */
+      var p = pointerXY(e);
+      var land = isLandscapeView();
+      var m = drawerMeasure();
+      dragState = {
+        x0: p.x, y0: p.y, x: p.x, y: p.y, land: land,
+        wasCollapsed: !!(drawerEl.classList.contains("collapsed")),
+        measure: m, travel: Math.max(0, m.total - m.peek),
+        offset: 0, moved: false, sT: pointerTime(e), sP: (land ? p.x : p.y), v: null,
+        pointerId: (e.pointerId != null ? e.pointerId : null)
+      };
+      try{ if(dragState.pointerId != null && drawerEl.setPointerCapture) drawerEl.setPointerCapture(dragState.pointerId); }catch(err){}
+      try{ drawerEl.style.transition = "none"; }catch(err){}
+      drawerEl.classList.add("dragging");
+    }, {passive:true});
+    drawerEl.addEventListener("pointermove", function(e){
+      if(!dragState || !e) return;
+      if(dragState.pointerId != null && e.pointerId != null && e.pointerId !== dragState.pointerId) return;
       var p = pointerXY(e);
       dragState.x = p.x; dragState.y = p.y;
       var dx = p.x - dragState.x0, dy = p.y - dragState.y0;
       if(Math.abs(dx) > 6 || Math.abs(dy) > 6) dragState.moved = true;
-      try{
-        if(drawerEl){
-          if(dragState.land){
-            var ox = dragState.wasCollapsed ? Math.max(-70, Math.min(0, dx)) : Math.max(0, dx);
-            drawerEl.style.setProperty("--drag-x", Math.min(90, Math.max(-70, ox)) + "px");
-          }else{
-            var oy = dragState.wasCollapsed ? Math.max(-70, Math.min(0, dy)) : Math.max(0, dy);
-            drawerEl.style.setProperty("--drag-y", Math.min(90, Math.max(-70, oy)) + "px");
-          }
-        }
-      }catch(err){}
+      if(!dragState.moved) return;
+      dragSample(dragState, dragState.land ? p.x : p.y, pointerTime(e));
+      var off = drawerOffsetFor(dragState, dragState.land ? dx : dy);
+      dragState.offset = off;
+      try{ drawerEl.style.transform = drawerTransform(off, dragState.land); }catch(err){}
+      if(e.cancelable && e.preventDefault){ try{ e.preventDefault(); }catch(err){} }
+    }, {passive:false});
+    drawerEl.addEventListener("pointerup", function(e){
+      if(!dragState || !e) return;
+      if(dragState.pointerId != null && e.pointerId != null && e.pointerId !== dragState.pointerId) return;
+      endDrawerDrag(e);
     });
-    var dragEnd = function(e){
+    drawerEl.addEventListener("pointercancel", function(e){
       if(!dragState) return;
-      var p = pointerXY(e);
-      var dx = p.x - dragState.x0, dy = p.y - dragState.y0;
-      var moved = dragState.moved || Math.abs(dx) > 6 || Math.abs(dy) > 6;
-      var land = dragState.land;
-      dragState = null;
-      if(drawerEl){
-        drawerEl.classList.remove("dragging");
-        try{ drawerEl.style.setProperty("--drag-x", "0px"); drawerEl.style.setProperty("--drag-y", "0px"); }catch(err){}
-      }
-      if(!moved) return;
-      suppressHandleClick = true;
-      setTimeout(function(){ suppressHandleClick = false; }, 80);
-      if(land){
-        if(dx > 40) setDrawerCollapsed(true);
-        else if(dx < -40) setDrawerCollapsed(false);
-      }else{
-        if(dy < -40) setDrawerCollapsed(false);
-        else if(dy > 40) setDrawerCollapsed(true);
-      }
-    };
-    drawerHandle.addEventListener("pointerup", dragEnd);
-    drawerHandle.addEventListener("pointercancel", function(){
-      dragState = null;
-      if(drawerEl){ drawerEl.classList.remove("dragging"); try{ drawerEl.style.setProperty("--drag-x", "0px"); drawerEl.style.setProperty("--drag-y", "0px"); }catch(err){} }
+      if(e && dragState.pointerId != null && e.pointerId != null && e.pointerId !== dragState.pointerId) return;
+      cancelDrawerDrag();
     });
   }
 
@@ -3301,7 +3762,20 @@ ONDA Film은 복잡한 보정 없이, 필터 하나로 그날의 분위기를 �
       sfx("tick");
     }, 1000);
   }
-  function fireShutter(){
+  function fireShutter(skipScreenFlash){
+    if(shooting) return;
+    var v = $("camVideo"); if(!v.videoWidth) return;
+    if(camFlashOn && !torchOn && !skipScreenFlash){
+      /* no LED torch on this lens/device: light the scene with a warm screen flash, then capture */
+      shooting = true;
+      var sf = $("camScreenFlash");
+      if(sf){ try{ sf.classList.remove("go"); void sf.offsetWidth; sf.classList.add("go"); }catch(e){} }
+      setTimeout(function(){ shooting = false; fireShutter(true); }, 180);
+      return;
+    }
+    shootFrame();
+  }
+  function shootFrame(){
     if(shooting) return;
     var v = $("camVideo"); if(!v.videoWidth) return;
     shooting = true;

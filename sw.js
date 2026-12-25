@@ -1,18 +1,12 @@
-/* ONDA Film Service Worker — offline cache (ondafilm-v6)
- * v4: real CC0 1.0 microphone-recorded camera shutters — two MP3s (real analog SLR shutter for 7 bodies,
- *     real instant camera shutter + motor film eject for INST SQ) are base64-inlined in index.html and decoded
- *     once with AudioContext.decodeAudioData (data-URI <audio> fallback). No oscillator beeps, no network audio
- *     fetches. Tiny dial detent (40 ms) and self-timer watch-tick (36 ms) stay as quiet micro clicks.
- * v3: physical mechanical camera foley buffers (superseded by v4 real recordings).
- * v2: smooth GPU drawer drag + flick snap, leather live-camera viewfinder, flash/torch.
+/* ONDA Film Service Worker — offline cache (ondafilm-v7)
+ * v7: Network-first for HTML/navigation (so updates appear IMMEDIATELY, never stuck on stale cache).
+ *     Removes ignoreSearch:true so cache-busting query strings always fetch fresh.
  * - Only handles same-origin GET requests (GitHub Pages).
- * - Cache-first with background refresh (stale-while-revalidate).
- * - Clean activation: skipWaiting + delete every older cache (ondafilm-v1, v2, v3 …) + clients.claim
- *   so returning Chrome users get the v4 app on the very next load.
- * - Offline: serves the cached app; page navigations fall back to ./index.html.
+ * - Clean activation: skipWaiting + delete every older cache + clients.claim.
+ * - Offline: serves the cached app when network fails.
  * - Cross-origin font/CDN requests are left to the network (never cached).
  */
-const CACHE_NAME = "ondafilm-v6";
+const CACHE_NAME = "ondafilm-v7";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
@@ -57,9 +51,33 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
+  const isHtml =
+    req.mode === "navigate" ||
+    url.pathname.endsWith("/") ||
+    url.pathname.endsWith(".html");
+
+  if (isHtml) {
+    event.respondWith(
+      fetch(req, { cache: "no-store" })
+        .then((res) => {
+          if (res && res.ok && res.type === "basic") {
+            const clone = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put("./index.html", clone)).catch(() => {});
+          }
+          return res;
+        })
+        .catch(() =>
+          caches.open(CACHE_NAME).then((cache) =>
+            cache.match("./index.html").then((cached) => cached || offlineResponse())
+          )
+        )
+    );
+    return;
+  }
+
   event.respondWith(
     caches.open(CACHE_NAME).then((cache) =>
-      cache.match(req, { ignoreSearch: true }).then((cached) => {
+      cache.match(req).then((cached) => {
         const network = fetch(req)
           .then((res) => {
             if (res && res.ok && res.type === "basic") {
@@ -67,13 +85,7 @@ self.addEventListener("fetch", (event) => {
             }
             return res;
           })
-          .catch(() => {
-            if (cached) return cached;
-            if (req.mode === "navigate") {
-              return cache.match("./index.html").then((fallback) => fallback || offlineResponse());
-            }
-            return offlineResponse();
-          });
+          .catch(() => cached || offlineResponse());
         return cached || network;
       })
     )

@@ -80,14 +80,13 @@
   .stage-frame{border-radius:28px;padding:7px;
     background:linear-gradient(150deg,#4b453e 0%,#221f1c 20%,#181614 52%,#2c2823 82%,#0e0d0c 100%);
     box-shadow:0 28px 60px rgba(0,0,0,.62), inset 0 1px 0 rgba(255,255,255,.14), inset 0 -1px 0 rgba(0,0,0,.7);}
-  .stage{position:relative;border-radius:21px;overflow:hidden;background:#050505;display:flex;align-items:center;justify-content:center;
+  .stage{position:relative;border-radius:21px;overflow:hidden;background:#050505;display:flex;align-items:center;justify-content:center;padding:4px;
     box-shadow:inset 0 0 0 1px rgba(0,0,0,.9), inset 0 2px 14px rgba(0,0,0,.7);}
-  .stage canvas{display:block;width:auto;height:auto;max-width:100%;
-    max-height:max(150px, calc(100dvh - 186px - var(--drawer-h, 360px)));margin:0 auto;
+  /* v15: the preview is never sliced — fitStage() sizes it to CONTAIN the whole canvas, object-fit keeps edges intact */
+  .stage canvas{display:block;width:auto;height:auto;max-width:100%;max-height:none;border-radius:14px;object-fit:contain;margin:0 auto;background:#050505;
     touch-action:manipulation;user-select:none;-webkit-user-select:none;min-width:0;}
-  .stage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:48px;pointer-events:none;z-index:1;
-    background:linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.34));}
-  .guide{position:absolute;inset:0;pointer-events:none;z-index:2;}
+  .guide{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:2;}
+  .guide[hidden]{display:none;}
   .guide svg{width:100%;height:100%;display:block;}
   .stage-top{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:center;align-items:flex-start;pointer-events:none;z-index:3;}
   .stage-top .chip{position:absolute;left:0;top:0;pointer-events:auto;}
@@ -119,12 +118,13 @@
   .stage[data-cam="booth"]{--vf-tint:#e8737f;--vf-ring:rgba(232,115,127,.5);--vf-ink:#ffc9cf;}
   .stage[data-cam="mono"]{--vf-tint:#e9e9e9;--vf-ring:rgba(233,233,233,.42);--vf-ink:#f4f4f4;}
   .stage[data-cam="pastel"]{--vf-tint:#ffb3cd;--vf-ring:rgba(255,179,205,.5);--vf-ink:#ffe0ea;}
-  .vf-marks{position:absolute;inset:8px;border-radius:16px;pointer-events:none;z-index:2;box-shadow:inset 0 0 0 1px var(--vf-ring);}
-  .vf-marks i{position:absolute;width:17px;height:17px;border:0 solid var(--vf-tint);opacity:.92;}
-  .vf-marks i:nth-child(1){top:-1px;left:-1px;border-top-width:3px;border-left-width:3px;border-top-left-radius:7px;}
-  .vf-marks i:nth-child(2){top:-1px;right:-1px;border-top-width:3px;border-right-width:3px;border-top-right-radius:7px;}
-  .vf-marks i:nth-child(3){bottom:-1px;left:-1px;border-bottom-width:3px;border-left-width:3px;border-bottom-left-radius:7px;}
-  .vf-marks i:nth-child(4){bottom:-1px;right:-1px;border-bottom-width:3px;border-right-width:3px;border-bottom-right-radius:7px;}
+  /* v15: frame corner marks hug the actual photo rectangle (positioned by placePhotoOverlays()), never the black letterbox */
+  .vf-marks{position:absolute;left:0;top:0;width:100%;height:100%;border-radius:14px;pointer-events:none;z-index:2;box-shadow:inset 0 0 0 1px var(--vf-ring);}
+  .vf-marks i{position:absolute;width:12px;height:12px;border:0 solid var(--vf-tint);opacity:.92;}
+  .vf-marks i:nth-child(1){top:-1px;left:-1px;border-top-width:3px;border-left-width:3px;border-top-left-radius:5px;}
+  .vf-marks i:nth-child(2){top:-1px;right:-1px;border-top-width:3px;border-right-width:3px;border-top-right-radius:5px;}
+  .vf-marks i:nth-child(3){bottom:-1px;left:-1px;border-bottom-width:3px;border-left-width:3px;border-bottom-left-radius:5px;}
+  .vf-marks i:nth-child(4){bottom:-1px;right:-1px;border-bottom-width:3px;border-right-width:3px;border-bottom-right-radius:5px;}
   .vf-left{display:flex;flex-direction:column;gap:6px;align-items:flex-start;min-width:0;}
   .vf-hud{display:flex;align-items:center;gap:5px;}
   .vf-rec{display:none;width:8px;height:8px;border-radius:50%;background:#e0352b;box-shadow:0 0 8px rgba(224,53,43,.9);}
@@ -174,8 +174,10 @@
   .drawer.collapsed .drawer-head{padding:2px 0 0;}
   .drawer.collapsed .drawer-handle{padding:8px 0 6px;min-height:44px;}
   .drawer.collapsed .drawer-body{padding-bottom:6px;}
-  .drawer-body{flex:1 1 auto;min-height:0;padding:0 12px 10px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:none;display:flex;flex-direction:column;gap:7px;-webkit-overflow-scrolling:touch;}
+  .drawer-body{flex:1 1 auto;min-height:0;padding:2px 12px 8px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:none;display:flex;flex-direction:column;gap:7px;-webkit-overflow-scrolling:touch;}
   .drawer-body::-webkit-scrollbar{display:none;}
+  /* v15: shelf / quickbar / panes never shrink inside the scroll area, so the first shelf row and the '스페셜' label stay intact */
+  .drawer-body > *{flex:0 0 auto;}
 
   /* ---------- camera shelf (8 bodies, 2 rows x 4) ---------- */
   .shelf{background:none;border:none;border-radius:0;padding:0;margin:0;min-width:0;}
@@ -227,8 +229,9 @@
   .qbtn-save .qbtn-lbl{color:var(--amber2);font-weight:800;}
 
   /* ---------- drawer tabs + panes ---------- */
-  .drawer-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:4px;border-radius:16px;
-    background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.06);}
+  /* v15: the tab bar is a flex-fixed (flex-shrink:0) footer of the drawer — always visible, never scrolled away */
+  .drawer-tabs{flex:0 0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:0 12px 10px;padding:4px;border-radius:16px;
+    background:rgba(0,0,0,.34);border:1px solid rgba(255,255,255,.06);box-shadow:0 -8px 18px rgba(0,0,0,.3);}
   .dtab{display:flex;align-items:center;justify-content:center;gap:4px;min-height:36px;min-width:0;padding:0 2px;border-radius:12px;
     border:none;background:transparent;color:var(--sub);font-size:11.5px;font-weight:700;white-space:nowrap;}
   .dtab i{display:flex;align-items:center;justify-content:center;font-style:normal;width:15px;height:15px;flex:none;}
@@ -251,8 +254,15 @@
   .reset-btn:active{transform:scale(.96);}
 
   .preset-slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:4px;}
-  .preset-slots .btn{min-height:48px;border-radius:13px;padding:7px 4px;flex-direction:column;gap:1px;font-size:11px;text-align:center;white-space:normal;line-height:1.25;}
+  .preset-slots .btn{min-height:48px;border-radius:13px;padding:7px 4px;flex-direction:column;gap:1px;font-size:11px;text-align:center;white-space:normal;line-height:1.25;word-break:keep-all;}
   .preset-save{margin-top:7px;width:100%;justify-content:center;font-size:11.5px;min-height:40px;border-radius:12px;}
+  .preset-save.is-full{border-color:rgba(240,160,90,.55);color:var(--amber2);}
+  .preset-confirm{margin-top:8px;padding:10px;border-radius:13px;border:1px solid rgba(240,160,90,.45);background:rgba(240,160,90,.08);display:flex;flex-direction:column;gap:8px;}
+  .preset-confirm[hidden]{display:none;}
+  .preset-confirm p{margin:0;font-size:11.5px;font-weight:700;line-height:1.45;color:var(--amber2);word-break:keep-all;}
+  .preset-confirm-row{display:flex;flex-direction:column;gap:6px;}
+  .preset-confirm-row .btn{min-height:38px;font-size:11.5px;border-radius:11px;background:var(--card);white-space:nowrap;}
+  .preset-confirm-row .btn.preset-cancel{color:var(--sub);}
 
   .filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 8px;}
   .fbtn{background:none;border:none;padding:0;text-align:center;min-height:44px;min-width:0;}
@@ -287,7 +297,14 @@
   .frame-head{display:flex;align-items:center;justify-content:space-between;gap:8px;}
   .frame-title{font-size:12px;font-weight:800;letter-spacing:.03em;color:var(--sub);}
   .frame-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;min-width:0;}
-  .frame-row .pchip{min-height:40px;padding:5px 3px;font-size:11.5px;line-height:1.15;white-space:normal;text-align:center;display:flex;align-items:center;justify-content:center;}
+  .frame-row .pchip{min-height:40px;padding:5px 3px;font-size:11.5px;line-height:1.15;white-space:normal;word-break:keep-all;overflow-wrap:break-word;text-align:center;display:flex;align-items:center;justify-content:center;}
+
+  /* v15 QA #7: Korean UI text wraps between words, never mid-syllable ('9:16 스토리', '구독이 아니에요') */
+  .pchip,.btn,.dtab,.qbtn-lbl,.chrome-lbl,.handle-hint,.cam-name,.preset-slots .btn{word-break:keep-all;}
+  html[lang="ko"] .card h2,html[lang="ko"] .pro-card p,html[lang="ko"] .sheet .price,html[lang="ko"] .sheet .fine,
+  html[lang="ko"] .sheet li,html[lang="ko"] .save-note,html[lang="ko"] .tut-body,html[lang="ko"] .tut-head,
+  html[lang="ko"] .app-foot .foot-note,html[lang="ko"] .hold-hint,html[lang="ko"] .sub-label,html[lang="ko"] .opt-label,
+  html[lang="ko"] .cut-status,html[lang="ko"] .vf-caption .filter-name small,html[lang="ko"] .preset-confirm p{word-break:keep-all;overflow-wrap:break-word;}
 
   /* ---------- signature: diary note, handwritten memo, contact sheet ---------- */
   .note-input{width:100%;min-height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);
@@ -585,6 +602,7 @@
     .drawer.dragging{transition:none;}
     .drawer.collapsed{height:auto;top:auto;border-radius:22px 0 0 0;}
     .drawer-body{padding:0 9px 8px;gap:5px;}
+    .drawer-tabs{margin:0 9px 6px;}
     .drawer-head{padding:2px 0 0;}
     .drawer-handle{padding:8px 0 8px;min-height:40px;}
     .cam-grid{gap:3px 2px;}
@@ -955,29 +973,6 @@
         </button>
       </div>
 
-      <div class="drawer-tabs" id="drawerTabs" role="tablist" aria-label="세부 설정" data-i18n-aria="tabsAria">
-        <button type="button" role="tab" class="dtab" id="tabFilters" data-tab="filters" aria-selected="false" aria-controls="paneFilters">
-          <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m14.5 3.5-5 8.5M20.5 9H11M18 19.5l-5-8.5M9.5 20.5l5-8.5M3.5 15H13M6 4.5l5 8.5"/></svg></i>
-          <span data-i18n="tabFilters">필터</span>
-        </button>
-        <button type="button" role="tab" class="dtab" id="tabAdjust" data-tab="adjust" aria-selected="false" aria-controls="paneAdjust">
-          <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></i>
-          <span data-i18n="tabAdjust">조절</span>
-        </button>
-        <button type="button" role="tab" class="dtab" id="tabFrame" data-tab="frame" aria-selected="false" aria-controls="paneFrame">
-          <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/></svg></i>
-          <span data-i18n="tabFrame">프레임</span>
-        </button>
-        <button type="button" role="tab" class="dtab" id="tabStamp" data-tab="stamp" aria-selected="false" aria-controls="paneStamp">
-          <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></i>
-          <span data-i18n="tabStamp">스탬프</span>
-        </button>
-        <button type="button" role="tab" class="dtab" id="tabRatio" data-tab="ratio" aria-selected="false" aria-controls="paneRatio">
-          <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 4v16M4 12h16"/></svg></i>
-          <span data-i18n="tabRatio">비율</span>
-        </button>
-      </div>
-
       <div class="drawer-panes" id="drawerPanes">
         <section class="pane" id="paneFilters" data-pane="filters" role="tabpanel" aria-labelledby="tabFilters">
           <section class="card" aria-label="필터 선택" data-i18n-aria="filtersAria">
@@ -991,7 +986,16 @@
               <button type="button" class="btn" id="presetSlot2"></button>
               <button type="button" class="btn" id="presetSlot3"></button>
             </div>
-            <button type="button" class="btn preset-save" id="presetSaveBtn" data-i18n="presetSaveBtn">현재 조합 저장 (빈 칸)</button>
+            <button type="button" class="btn preset-save" id="presetSaveBtn">현재 조합 저장 (빈 칸)</button>
+            <div class="preset-confirm" id="presetConfirm" role="alert" hidden>
+              <p id="presetConfirmText"></p>
+              <div class="preset-confirm-row" id="presetConfirmRow">
+                <button type="button" class="btn preset-over" id="presetOverwrite1" data-slot="0"></button>
+                <button type="button" class="btn preset-over" id="presetOverwrite2" data-slot="1"></button>
+                <button type="button" class="btn preset-over" id="presetOverwrite3" data-slot="2"></button>
+                <button type="button" class="btn preset-cancel" id="presetCancelBtn"></button>
+              </div>
+            </div>
           </section>
           <section class="card pro-card" aria-label="PRO 팩 안내" data-i18n-aria="proCardAria">
             <h2>ONDA Film <span class="pro-tag" data-i18n="proPackTag">PRO 팩</span> <span id="proStatus">잠겨 있어요</span></h2>
@@ -1127,7 +1131,7 @@
                   <button type="button" class="pchip" data-note="TOKYO" aria-pressed="false">TOKYO</button>
                   <button type="button" class="pchip" data-note="TAIPEI" aria-pressed="false">TAIPEI</button>
                   <button type="button" class="pchip" data-note="NYC" aria-pressed="false">NYC</button>
-                  <button type="button" class="pchip" data-note="CLEAR" aria-pressed="false">CLEAR</button>
+                  <button type="button" class="pchip note-clear-chip" data-note="CLEAR" data-clear="1" aria-pressed="false">CLEAR</button>
                 </div>
               </div>
             </div>
@@ -1163,6 +1167,28 @@
           </section>
         </section>
       </div>
+    </div>
+    <div class="drawer-tabs" id="drawerTabs" role="tablist" aria-label="세부 설정" data-i18n-aria="tabsAria">
+      <button type="button" role="tab" class="dtab" id="tabFilters" data-tab="filters" aria-selected="false" aria-controls="paneFilters">
+        <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m14.5 3.5-5 8.5M20.5 9H11M18 19.5l-5-8.5M9.5 20.5l5-8.5M3.5 15H13M6 4.5l5 8.5"/></svg></i>
+        <span data-i18n="tabFilters">필터</span>
+      </button>
+      <button type="button" role="tab" class="dtab" id="tabAdjust" data-tab="adjust" aria-selected="false" aria-controls="paneAdjust">
+        <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></i>
+        <span data-i18n="tabAdjust">조절</span>
+      </button>
+      <button type="button" role="tab" class="dtab" id="tabFrame" data-tab="frame" aria-selected="false" aria-controls="paneFrame">
+        <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/></svg></i>
+        <span data-i18n="tabFrame">프레임</span>
+      </button>
+      <button type="button" role="tab" class="dtab" id="tabStamp" data-tab="stamp" aria-selected="false" aria-controls="paneStamp">
+        <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></i>
+        <span data-i18n="tabStamp">스탬프</span>
+      </button>
+      <button type="button" role="tab" class="dtab" id="tabRatio" data-tab="ratio" aria-selected="false" aria-controls="paneRatio">
+        <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 4v16M4 12h16"/></svg></i>
+        <span data-i18n="tabRatio">비율</span>
+      </button>
     </div>
   </section>
 
@@ -1349,6 +1375,10 @@
       slot:"슬롯 {n}", slotEmpty:"비어 있음", presetSaveBtn:"현재 조합 저장 (빈 칸)",
       presetMeta:"{intensity}% · 그레인 {grain}",
       presetSaved:"슬롯 {n}에 '{name}' 조합을 저장했어요.",
+      presetSaveTo:"현재 조합 저장 (슬롯 {n})", presetSaveFull:"현재 조합 저장 (덮어쓰기)",
+      presetFullHint:"슬롯 3개가 모두 차 있어요. 덮어쓸 슬롯을 골라 주세요.",
+      presetFullToast:"슬롯이 가득 찼어요. 덮어쓸 슬롯을 골라 주세요.",
+      presetOverwrite:"슬롯 {n} · {name} 덮어쓰기", presetCancel:"취소",
       presetApplied:"슬롯 {n} 조합({name}) 적용!",
       presetNotFound:"해당 필터를 찾을 수 없어요.",
       slotEmptyHint:"비어 있는 슬롯이에요. 먼저 필터를 맞춘 뒤 '현재 조합 저장'을 눌러 보세요!",
@@ -1393,7 +1423,7 @@
       toastCutsCleared:"현재 사진으로 4칸을 채웠어요.", toastCutFail:"4컷 사진을 불러오지 못했어요.",
       toastContactMax:"밀착 인화지는 최대 12장까지예요.", toastContactLoaded:"밀착 인화지 사진 {n}장을 불러왔어요.",
       toastContactCleared:"현재 사진으로 칸을 채웠어요.", toastContactFail:"인화지 사진을 불러오지 못했어요.",
-      toastShuffle:"랜덤 감성: {name} · {filter}", toastReset:"조절값을 카메라 기본값으로 되돌렸어요."
+      toastShuffle:"랜덤 감성: {name} · {filter}", toastReset:"조절값을 카메라 기본값으로 되돌렸어요.", toastNoteCleared:"스탬프 메모를 지웠어요."
     },
     en: {
       docTitle:"ONDA Film — Analog Film Camera",
@@ -1436,6 +1466,10 @@
       slot:"Slot {n}", slotEmpty:"Empty", presetSaveBtn:"Save current combo (empty slot)",
       presetMeta:"{intensity}% · Grain {grain}",
       presetSaved:"Saved '{name}' to Slot {n}.",
+      presetSaveTo:"Save current combo (Slot {n})", presetSaveFull:"Save current combo (overwrite)",
+      presetFullHint:"All 3 slots are full. Pick a slot to overwrite.",
+      presetFullToast:"All slots are full. Choose a slot to overwrite.",
+      presetOverwrite:"Overwrite Slot {n} · {name}", presetCancel:"Cancel",
       presetApplied:"Applied Slot {n} ({name})!",
       presetNotFound:"Filter not found.",
       slotEmptyHint:"This slot is empty. Pick your filter first, then tap 'Save current combo' below!",
@@ -1480,7 +1514,7 @@
       toastCutsCleared:"Filled all 4 slots with the current photo.", toastCutFail:"Couldn't load a strip photo.",
       toastContactMax:"Up to 12 photos for the contact sheet.", toastContactLoaded:"Loaded {n} photo(s) for the contact sheet.",
       toastContactCleared:"Filled the frames with the current photo.", toastContactFail:"Couldn't load a contact sheet photo.",
-      toastShuffle:"Random vibe: {name} · {filter}", toastReset:"Sliders reset to this camera's defaults."
+      toastShuffle:"Random vibe: {name} · {filter}", toastReset:"Sliders reset to this camera's defaults.", toastNoteCleared:"Stamp memo cleared."
     },
     ja: {
       docTitle:"ONDA Film — フィルムカメラ",
@@ -1523,6 +1557,10 @@
       slot:"スロット{n}", slotEmpty:"空き", presetSaveBtn:"今の組み合わせを保存（空き枠）",
       presetMeta:"{intensity}% · グレイン {grain}",
       presetSaved:"スロット{n}に「{name}」を保存しました。",
+      presetSaveTo:"今の組み合わせを保存（スロット{n}）", presetSaveFull:"今の組み合わせを保存（上書き）",
+      presetFullHint:"3つのスロットがすべて埋まっています。上書きするスロットを選んでください。",
+      presetFullToast:"スロットがいっぱいです。上書きするスロットを選んでください。",
+      presetOverwrite:"スロット{n}・{name}を上書き", presetCancel:"キャンセル",
       presetApplied:"スロット{n}（{name}）を適用しました！",
       presetNotFound:"そのフィルターは見つかりません。",
       slotEmptyHint:"空のスロットです。先にフィルターを選んで、下の「今の組み合わせを保存」を押してみてください！",
@@ -1567,7 +1605,7 @@
       toastCutsCleared:"今の写真で4コマを埋めました。", toastCutFail:"4コマ用の写真を読み込めません。",
       toastContactMax:"ベタ焼きは最大12枚までです。", toastContactLoaded:"ベタ焼き用の写真を{n}枚読み込みました。",
       toastContactCleared:"今の写真でコマを埋めました。", toastContactFail:"ベタ焼き用の写真を読み込めません。",
-      toastShuffle:"ランダム気分：{name}・{filter}", toastReset:"スライダーをカメラの初期値に戻しました。"
+      toastShuffle:"ランダム気分：{name}・{filter}", toastReset:"スライダーをカメラの初期値に戻しました。", toastNoteCleared:"スタンプのメモを消しました。"
     },
     "zh-TW": {
       docTitle:"ONDA Film — 膠片感濾鏡相機",
@@ -1610,6 +1648,10 @@
       slot:"欄位 {n}", slotEmpty:"空白的", presetSaveBtn:"儲存目前組合（空白欄位）",
       presetMeta:"{intensity}% · 顆粒 {grain}",
       presetSaved:"已將「{name}」存到欄位 {n}。",
+      presetSaveTo:"儲存目前組合（欄位 {n}）", presetSaveFull:"儲存目前組合（覆寫）",
+      presetFullHint:"3 個欄位都已滿。請選擇要覆寫的欄位。",
+      presetFullToast:"欄位已滿，請選擇要覆寫的欄位。",
+      presetOverwrite:"覆寫欄位 {n}・{name}", presetCancel:"取消",
       presetApplied:"已套用欄位 {n}（{name}）！",
       presetNotFound:"找不到這個濾鏡。",
       slotEmptyHint:"這個欄位是空的。先選好濾鏡，再按下面的「儲存目前組合」吧！",
@@ -1654,7 +1696,7 @@
       toastCutsCleared:"已用目前照片填滿四格。", toastCutFail:"無法載入四格照片。",
       toastContactMax:"印樣最多 12 張照片。", toastContactLoaded:"已載入 {n} 張印樣照片。",
       toastContactCleared:"已用目前照片填滿格子。", toastContactFail:"無法載入印樣照片。",
-      toastShuffle:"隨機氛圍：{name} · {filter}", toastReset:"滑桿已重設為這台相機的預設值。"
+      toastShuffle:"隨機氛圍：{name} · {filter}", toastReset:"滑桿已重設為這台相機的預設值。", toastNoteCleared:"已清除印章備註。"
     },
     es: {
       docTitle:"ONDA Film — Cámara con filtros analógicos",
@@ -1697,6 +1739,10 @@
       slot:"Ranura {n}", slotEmpty:"Vacía", presetSaveBtn:"Guardar combinación actual (ranura vacía)",
       presetMeta:"{intensity}% · Grano {grain}",
       presetSaved:"Guardé «{name}» en la ranura {n}.",
+      presetSaveTo:"Guardar combinación actual (ranura {n})", presetSaveFull:"Guardar combinación actual (sobrescribir)",
+      presetFullHint:"Las 3 ranuras están llenas. Elige qué ranura sobrescribir.",
+      presetFullToast:"Las ranuras están llenas. Elige una para sobrescribir.",
+      presetOverwrite:"Sobrescribir ranura {n} · {name}", presetCancel:"Cancelar",
       presetApplied:"¡Apliqué la ranura {n} ({name})!",
       presetNotFound:"No encontré ese filtro.",
       slotEmptyHint:"Esta ranura está vacía. Elige tu filtro primero y pulsa «Guardar combinación actual» abajo.",
@@ -1741,7 +1787,7 @@
       toastCutsCleared:"Llené los 4 huecos con la foto actual.", toastCutFail:"No pude cargar una foto de la tira.",
       toastContactMax:"Máximo 12 fotos para la hoja de contacto.", toastContactLoaded:"Cargué {n} foto(s) para la hoja de contacto.",
       toastContactCleared:"Llené los fotogramas con la foto actual.", toastContactFail:"No pude cargar una foto de la hoja.",
-      toastShuffle:"Ambiente aleatorio: {name} · {filter}", toastReset:"Ajustes restablecidos a los valores de esta cámara."
+      toastShuffle:"Ambiente aleatorio: {name} · {filter}", toastReset:"Ajustes restablecidos a los valores de esta cámara.", toastNoteCleared:"Nota del sello borrada."
     }
   };
   var lang = "ko";
@@ -1954,42 +2000,50 @@
     var vW=swapped?H:W, vH=swapped?W:H;
     var shortSide=Math.min(W,H);
     var size=Math.max(15, shortSide*0.05);
-    var pad=shortSide*0.06;
+    /* v15: generous safe margin — text ink + soft glow stay at least 9% of the short side from every canvas edge */
+    var margin=Math.max(shortSide*0.09, 22);
     /* landscape photos always sit bottom-right, right-side up; portrait photos honour the chosen corner */
     var right=landscapePhoto ? true : state.stampPos.indexOf("r")>0;
     var bottom=landscapePhoto ? true : state.stampPos.indexOf("b")===0;
     ctx.save();
-    ctx.font="700 "+size+"px 'IBM Plex Mono', monospace";
-    try{ ctx.letterSpacing=(size*0.12)+"px"; }catch(e){}
-    function textWidth(){
-      if(ctx.measureText){ try{ return ctx.measureText(text).width; }catch(e){} }
-      return text.length*size*0.66;   /* conservative estimate when measureText is unavailable */
+    function setStampFont(sz){
+      ctx.font="700 "+sz+"px 'IBM Plex Mono', monospace";
+      try{ ctx.letterSpacing=(sz*0.12)+"px"; }catch(e){}
     }
+    function measureStamp(sz){
+      var m=null;
+      try{ m=ctx.measureText ? ctx.measureText(text) : null; }catch(e){ m=null; }
+      var w=(m && typeof m.width==="number") ? m.width : text.length*sz*0.66;
+      w+=sz*0.14;   /* trailing letter-spacing + antialias slack */
+      var asc=(m && typeof m.actualBoundingBoxAscent==="number" && m.actualBoundingBoxAscent>0) ? m.actualBoundingBoxAscent : sz*0.80;
+      var desc=(m && typeof m.actualBoundingBoxDescent==="number" && m.actualBoundingBoxDescent>0) ? m.actualBoundingBoxDescent : sz*0.26;
+      return {w:w, asc:asc, desc:desc};
+    }
+    setStampFont(size);
+    var mt=measureStamp(size);
     /* shrink the whole line only if it would overflow the safe area (never clip characters) */
-    var maxTextW=vW-pad*2*1.25;
+    var maxTextW=Math.max(size*2, vW-margin*2);
     var guard=0;
-    while(size>12 && guard<26 && textWidth()>maxTextW){
+    while(size>12 && guard<26 && mt.w>maxTextW){
       size*=0.94; guard++;
-      ctx.font="700 "+size+"px 'IBM Plex Mono', monospace";
-      try{ ctx.letterSpacing=(size*0.12)+"px"; }catch(e){}
+      setStampFont(size); mt=measureStamp(size);
     }
-    var tw=textWidth();
-    /* safe insets: keep glyphs, glow shadow and letter-spacing inside the canvas edges */
-    var safeX=Math.max(pad, size*0.95)+size*0.2;
-    var safeY=Math.max(pad*0.9, size*0.95);
-    var vx=right ? (vW-safeX) : safeX;
-    if(right && vx-tw<safeX*0.55) vx=Math.min(vW-safeX, tw+safeX*0.55);
-    if(!right && vx+tw>vW-safeX*0.55) vx=Math.max(safeX*0.55, vW-safeX*0.55-tw);
-    var vy=bottom ? (vH-safeY) : safeY;
+    var glow=orange ? size*0.42 : size*0.25;   /* keep the soft glow inside the margin too */
+    var safeX=margin+glow*0.5, safeY=margin+glow*0.5;
+    /* alphabetic baseline + measured ascent/descent => the real ink box lands inside the margin on every font/device */
+    var leftX = right ? (vW - safeX - mt.w) : safeX;
+    if(leftX < safeX) leftX = safeX;
+    if(leftX + mt.w > vW - safeX) leftX = Math.max(safeX, vW - safeX - mt.w);
+    var baseY = bottom ? (vH - safeY - mt.desc) : (safeY + mt.asc);
     /* anchor in the viewer's frame (view space), then map back to canvas space */
-    var dx=vx-vW/2, dy=vy-vH/2, rx=dx, ry=dy;
+    var dx=leftX-vW/2, dy=baseY-vH/2, rx=dx, ry=dy;
     if(rot===Math.PI/2){ rx=dy; ry=-dx; }
     else if(rot===-Math.PI/2){ rx=-dy; ry=dx; }
     else if(rot===Math.PI){ rx=-dx; ry=-dy; }
     var x=W/2+rx, y=H/2+ry;
     if(rot){ ctx.translate(x,y); ctx.rotate(-rot); x=0; y=0; }  /* inverse of view->canvas so text stays upright for the grip */
-    ctx.textAlign=right?"right":"left";
-    ctx.textBaseline=bottom?"bottom":"top";
+    ctx.textAlign="left";
+    ctx.textBaseline="alphabetic";
     if(orange){ ctx.shadowColor="rgba(255,120,20,.9)"; ctx.shadowBlur=size*.45; ctx.fillStyle="#ff8a1e"; }
     else{ ctx.shadowColor="rgba(0,0,0,.55)"; ctx.shadowBlur=size*.25; ctx.fillStyle="rgba(255,255,255,.95)"; }
     ctx.fillText(text,x,y);
@@ -2135,34 +2189,60 @@
     ctx.save(); ctx.globalAlpha=dark?0.06:0.05; ctx.globalCompositeOperation="overlay";
     ctx.fillStyle=ctx.createPattern(noise,"repeat"); ctx.fillRect(0,0,W,H); ctx.restore();
 
-    var pad=Math.round(u*(isStrip?26:44));
-    var gap=Math.round(u*(isStrip?12:18));
-    var topPad=pad;
-    var slotW=isStrip ? (W-2*pad) : (W-2*pad-gap)/2;
-    var slotH=slotW*4/3;
+    /* v15: slots + footer band are solved from the canvas height so nothing overlaps and the footer stamp keeps a wide bottom margin */
+    var pad=u*(isStrip?26:44);
+    var gap=u*(isStrip?12:18);
+    var topPad=u*(isStrip?26:44);
+    var footerH=u*(isStrip?104:116);
+    var bottomPad=u*(isStrip?40:46);
+    var gridH=H-topPad-footerH-bottomPad;
+    var slotW, slotH;
+    if(isStrip){
+      slotH=(gridH-3*gap)/4; slotW=slotH*3/4;
+      if(slotW>W-2*pad){ slotW=W-2*pad; slotH=slotW*4/3; }
+    }else{
+      slotH=(gridH-gap)/2; slotW=slotH*3/4;
+      if(slotW>(W-2*pad-gap)/2){ slotW=(W-2*pad-gap)/2; slotH=slotW*4/3; }
+    }
+    var totalW=isStrip?slotW:(2*slotW+gap);
+    var x0=(W-totalW)/2;
     var rad=Math.round(u*(isStrip?10:18));
     for(var i=0;i<4;i++){
       var x,y;
-      if(isStrip){ x=pad; y=topPad + i*(slotH+gap); }
-      else { x=pad + (i%2)*(slotW+gap); y=topPad + Math.floor(i/2)*(slotH+gap); }
+      if(isStrip){ x=x0; y=topPad + i*(slotH+gap); }
+      else { x=x0 + (i%2)*(slotW+gap); y=topPad + Math.floor(i/2)*(slotH+gap); }
       roundRectPath(ctx,x,y,slotW,slotH,rad); ctx.save(); ctx.clip();
       drawCover(ctx, photos[i], x, y, slotW, slotH);
       ctx.restore();
       roundRectPath(ctx,x+0.5,y+0.5,slotW-1,slotH-1,rad);
-      ctx.strokeStyle=dark?"rgba(255,255,255,.10)":"rgba(40,30,20,.10)";
+      ctx.strokeStyle=dark?"rgba(255,255,255,.10)":"rgba(30,24,18,.12)";
       ctx.lineWidth=Math.max(1,u*1.2); ctx.stroke();
     }
-    var footerH=u*(isStrip?84:96);
-    var bottomPad=u*(isStrip?22:26);
     var footerTop=H-bottomPad-footerH;
     ctx.fillStyle=dark?"rgba(255,255,255,.14)":"rgba(30,24,18,.14)";
-    ctx.fillRect(W*0.5 - W*0.28, footerTop + footerH*0.10, W*0.56, Math.max(1,u*1.4));
+    ctx.fillRect(W*0.5 - W*0.26, footerTop + footerH*0.16, W*0.52, Math.max(1,u*1.4));
+    /* footer stamp: auto-fit inside the safe width, centred in its own band with bottomPad clearance */
+    var label="ONDA FILM · "+stampMonoText();
+    var fsize=u*(isStrip?25:30);
+    var marginX=Math.max(W*0.085, u*40);
+    var maxLabelW=W-marginX*2;
+    function applyLabelFont(sz){
+      ctx.font=monoFont(sz);
+      try{ ctx.letterSpacing=Math.round(u*(isStrip?4:7))+"px"; }catch(e){}
+    }
+    function labelWidth(sz){
+      var w=0;
+      try{ if(ctx.measureText) w=ctx.measureText(label).width; }catch(e){ w=0; }
+      if(!w) w=label.length*sz*0.66;
+      return w+sz*0.2;
+    }
+    applyLabelFont(fsize);
+    var lguard=0;
+    while(fsize>u*14 && lguard<20 && labelWidth(fsize)>maxLabelW){ fsize*=0.93; lguard++; applyLabelFont(fsize); }
     ctx.save();
-    ctx.font=monoFont(u*(isStrip?25:30));
-    try{ ctx.letterSpacing=Math.round(u*(isStrip?4:7))+"px"; }catch(e){}
     ctx.textAlign="center"; ctx.textBaseline="middle";
     ctx.fillStyle=dark?"rgba(244,238,228,.92)":"rgba(28,24,20,.88)";
-    ctx.fillText("ONDA FILM · "+stampMonoText(), W/2, footerTop + footerH*0.60);
+    ctx.fillText(label, W/2, footerTop + footerH*0.58);
     ctx.restore();
   }
 
@@ -2312,6 +2392,7 @@
   function paint(){
     if(!state.src) return;
     compose(preview, true);
+    fitStage();           /* v15: contain-fit the whole canvas + pin guide/corner marks to the real photo rect */
     syncCamOverlay();
   }
   var rafPending=false;
@@ -2427,16 +2508,17 @@
   compareBtn.addEventListener("click",function(){
     state.compare=!state.compare;
     compareBtn.setAttribute("aria-pressed",state.compare?"true":"false");
+    placeOverlays();     /* v15: composition guide hides while the clean original is shown */
     refresh();
   });
   var holdTimer=null;
   preview.addEventListener("pointerdown",function(){
-    holdTimer=setTimeout(function(){ if(!state.compare){ state.compare=true; refresh(); } },180);
+    holdTimer=setTimeout(function(){ if(!state.compare){ state.compare=true; placeOverlays(); refresh(); } },180);
   });
   ["pointerup","pointerleave","pointercancel"].forEach(function(ev){
     preview.addEventListener(ev,function(){
       clearTimeout(holdTimer);
-      if(state.compare && compareBtn.getAttribute("aria-pressed")==="false"){ state.compare=false; refresh(); }
+      if(state.compare && compareBtn.getAttribute("aria-pressed")==="false"){ state.compare=false; placeOverlays(); refresh(); }
     });
   });
 
@@ -2527,7 +2609,8 @@
   function syncStampNoteChips(){
     var chipWrap=$("stampNoteChips"); if(!chipWrap) return;
     Array.prototype.forEach.call(chipWrap.querySelectorAll("button"),function(b){
-      b.setAttribute("aria-pressed", state.stampNote===b.dataset.note ? "true" : "false");
+      var isClear = (b.getAttribute("data-clear")==="1" || b.dataset.note==="CLEAR");
+      b.setAttribute("aria-pressed", (!isClear && state.stampNote===b.dataset.note) ? "true" : "false");
     });
   }
   if(stampNoteEl) stampNoteEl.addEventListener("input",function(){
@@ -2538,6 +2621,14 @@
     var b=(e.target&&e.target.closest)?e.target.closest("button[data-note]"):null;
     if(!b) return;
     var v=b.dataset.note;
+    /* v15 QA #6: the CLEAR chip clears the diary note — it is a clear action, never stamped as the word "CLEAR" */
+    if(v==="CLEAR" || b.getAttribute("data-clear")==="1"){
+      state.stampNote="";
+      if(stampNoteEl) stampNoteEl.value="";
+      saveStampNote(); syncStampNoteChips(); refresh();
+      toast(t("toastNoteCleared"));
+      return;
+    }
     state.stampNote = (state.stampNote===v) ? "" : v;
     if(stampNoteEl) stampNoteEl.value=state.stampNote;
     saveStampNote(); syncStampNoteChips(); refresh();
@@ -2906,6 +2997,37 @@
     if(n>0 && n<=1) n=n*100; /* v0 presets stored a 0..1 fraction */
     return Math.max(0, Math.min(100, Math.round(n)));
   }
+  function presetFilled(i){
+    var p=readPreset(i);
+    return !!(p && (p.filterId||p.filterName));
+  }
+  function firstEmptySlot(){
+    for(var i=0;i<3;i++){ if(!presetFilled(i)) return i; }
+    return -1;
+  }
+  function presetSlotName(i){
+    var p=readPreset(i);
+    if(!p || !(p.filterId||p.filterName)) return "";
+    var pf=filterById(p.filterId);
+    return pf?fName(pf):(p.filterName||"");
+  }
+  /* v15: the save button + inline overwrite prompt are driven by the real slot state (never stuck on '(빈 칸)') */
+  function syncPresetSaveUi(){
+    var idx=firstEmptySlot();
+    var btn=$("presetSaveBtn");
+    if(btn){
+      btn.textContent = idx>=0 ? t("presetSaveTo",{n:idx+1}) : t("presetSaveFull");
+      if(btn.classList) btn.classList.toggle("is-full", idx<0);
+    }
+    var txt=$("presetConfirmText"); if(txt) txt.textContent=t("presetFullHint");
+    for(var i=0;i<3;i++){
+      var ob=$("presetOverwrite"+(i+1));
+      if(ob) ob.textContent=t("presetOverwrite",{n:i+1,name:presetSlotName(i)||t("slot",{n:i+1})});
+    }
+    var cc=$("presetCancelBtn"); if(cc) cc.textContent=t("presetCancel");
+    if(idx>=0){ var box=$("presetConfirm"); if(box) box.hidden=true; }
+  }
+  function hidePresetConfirm(){ var box=$("presetConfirm"); if(box) box.hidden=true; }
   function drawPresets(){
     for(var i=0;i<3;i++){
       var el=$("presetSlot"+(i+1)); if(!el) continue;
@@ -2913,16 +3035,18 @@
       if(p && (p.filterId||p.filterName)){
         var pf=filterById(p.filterId);
         var nm=pf?fName(pf):(p.filterName||"");
-        el.innerHTML="<strong>"+esc(nm)+"</strong><small style=\"opacity:.75\">"+esc(t("presetMeta",{intensity:presetPct(p.intensity),grain:Math.round(Number(p.grain)||0)}))+"</small>";
+        el.innerHTML="<strong>"+esc(nm)+"</strong><small style=\"opacity:.75\">"+esc(t("slot",{n:i+1}))+" · "+esc(t("presetMeta",{intensity:presetPct(p.intensity),grain:Math.round(Number(p.grain)||0)}))+"</small>";
       }else{
         el.innerHTML=esc(t("slot",{n:i+1}))+"<small style=\"opacity:.55\">"+esc(t("slotEmpty"))+"</small>";
       }
     }
+    syncPresetSaveUi();
   }
   function savePreset(slot){
     var f=state.filter;
     var data={filterId:f.id,filterName:fName(f),intensity:Math.round(state.intensity*100),grain:state.grain,leak:state.leak};
     try{ localStorage.setItem(PRESET_KEYS[slot],JSON.stringify(data)); }catch(e){}
+    hidePresetConfirm();
     drawPresets();
     toast(t("presetSaved",{n:slot+1,name:fName(f)}));
   }
@@ -2960,11 +3084,21 @@
   var presetSaveBtn=$("presetSaveBtn");
   if(presetSaveBtn){
     presetSaveBtn.addEventListener("click",function(){
-      var idx=-1;
-      for(var i=0;i<3;i++){ if(!readPreset(i)){ idx=i; break; } }
-      savePreset(idx>=0?idx:0);
+      var idx=firstEmptySlot();
+      if(idx>=0){ savePreset(idx); return; }
+      /* v15 QA #5: all slots full -> never silently overwrite slot 1; show an inline prompt to pick the slot to replace */
+      var box=$("presetConfirm"); if(box) box.hidden=false;
+      syncPresetSaveUi();
+      toast(t("presetFullToast"));
+      pulseEl(presetSaveBtn);
+      try{ if(box && box.scrollIntoView) box.scrollIntoView({block:"nearest"}); }catch(e){}
     });
   }
+  [0,1,2].forEach(function(i){
+    var ob=$("presetOverwrite"+(i+1));
+    if(ob) ob.addEventListener("click",function(){ savePreset(i); });
+  });
+  if($("presetCancelBtn")) $("presetCancelBtn").addEventListener("click",function(){ hidePresetConfirm(); });
 
   /* ---------- PRO pack / paywall ---------- */
   function openPaywall(){ $("paywall").classList.add("open"); }
@@ -3253,6 +3387,8 @@
     if(state.mode !== c.mode) setMode(c.mode);
     setStamp(!!c.stamp);
     syncCamUI();
+    /* v15: single source of truth even when the frame mode did not change (badge / data-frame / --frame-ar / overlays) */
+    syncFrameState();
     try{ localStorage.setItem("onda_last_cam", id); }catch(e){}
     if(!silent) sfx("tick");
     refresh();
@@ -3271,6 +3407,8 @@
     state.intensity = iv/100; setSlider("intensity", iv);
     state.grain = gv; setSlider("grain", gv);
     state.leak = lv; setSlider("leak", lv);
+    /* v15 QA #4: after the random camera/filter/grain are applied, refresh the frame-aspect badge + overlays together */
+    syncFrameState();
     refresh();
     sfx("tick");
     toast(t("toastShuffle", {name: CAMERAS[id].name, filter: f ? fName(f) : ""}));
@@ -3300,9 +3438,82 @@
   $("resetAdjBtn").addEventListener("click", resetAdjust);
 
   /* ---------- bottom-sheet drawer: collapse handle, tabs, viewfinder aspect badge ---------- */
-  var drawerEl = $("bottomDrawer"), drawerHead = $("drawerHead"), drawerHandle = $("drawerHandle"), drawerTabs = $("drawerTabs"), drawerPanes = $("drawerPanes");
+  var drawerEl = $("bottomDrawer"), drawerHead = $("drawerHead"), drawerHandle = $("drawerHandle"), drawerBody = $("drawerBody"), drawerTabs = $("drawerTabs"), drawerPanes = $("drawerPanes");
   var drawerTab = "";
+
+  /* ---------- v15 layer: preview contain-fit + photo-rect overlays (guide / corner marks) ---------- */
+  var stageEl = $("stage"), stageBottomEl = $("stageBottom");
+  var STAGE_PAD = 4, STAGE_MIN_H = 130, STAGE_GAP = 26;
+  /* pure contain-fit math (exported for geometry tests): returns the largest box that fits availW x availH without slicing */
+  function containFit(cw, ch, availW, availH){
+    if(!(cw > 0) || !(ch > 0)) return [1, 1];
+    if(!(availW > 0)) availW = cw;
+    if(!(availH > 0)) availH = ch;
+    var s = Math.min(availW / cw, availH / ch);
+    if(!(s > 0)) s = 1;
+    return [Math.max(1, Math.floor(cw * s)), Math.max(1, Math.floor(ch * s))];
+  }
+  /* pin .guide and .vf-marks exactly to the displayed photo rectangle inside .stage (never over letterbox bars) */
+  function placePhotoOverlays(){
+    try{
+      var g = $("guide"), m = $("vfMarks");
+      if(!preview || !stageEl) return;
+      if(typeof preview.getBoundingClientRect !== "function" || typeof stageEl.getBoundingClientRect !== "function") return;
+      var pr = preview.getBoundingClientRect(), sr = stageEl.getBoundingClientRect();
+      if(!(pr.width > 0) || !(pr.height > 0)) return;
+      var x = pr.left - sr.left, y = pr.top - sr.top, w = pr.width, h = pr.height;
+      var items = [[g, 0], [m, 2]];   /* vf-marks sit 2px inside the photo edge */
+      for(var i = 0; i < items.length; i++){
+        var el = items[i][0], ins = items[i][1];
+        if(!el || !el.style) continue;
+        el.style.left = (x + ins) + "px";
+        el.style.top = (y + ins) + "px";
+        el.style.width = Math.max(0, w - ins * 2) + "px";
+        el.style.height = Math.max(0, h - ins * 2) + "px";
+        el.style.right = "auto";
+        el.style.bottom = "auto";
+      }
+      preview.__photoRect = [Math.round(x), Math.round(y), Math.round(w), Math.round(h)];
+    }catch(e){}
+  }
+  /* size #preview so the ENTIRE canvas (photo / strip / contact sheet) is contained between the topbar and the drawer;
+     the caption (.vf-caption) is reserved above the drawer, so it is never hidden behind it */
+  function fitStage(){
+    try{
+      if(!preview) return;
+      var cw = preview.width || 3, ch = preview.height || 4;
+      var vh = (typeof window.innerHeight === "number" && window.innerHeight > 0) ? window.innerHeight : 800;
+      var scrollY = window.pageYOffset || window.scrollY || 0;
+      var land = isLandscapeView();
+      var rect = (stageEl && typeof stageEl.getBoundingClientRect === "function") ? stageEl.getBoundingClientRect() : null;
+      var top = rect ? Math.max(0, rect.top + scrollY) : 120;
+      var availW = rect ? ((stageEl.clientWidth || rect.width || 320) - STAGE_PAD * 2) : 320;
+      var capH = 60;
+      if(stageBottomEl && typeof stageBottomEl.getBoundingClientRect === "function"){
+        capH = stageBottomEl.offsetHeight || Math.round(stageBottomEl.getBoundingClientRect().height) || 60;
+      }
+      var drawerH = 0;
+      if(drawerEl && typeof drawerEl.offsetHeight === "number"){
+        if(land){
+          try{ drawerEl.style.maxHeight = ""; }catch(e){}
+        }else{
+          /* the drawer never grows so tall that the preview + caption cannot stay above it */
+          var room = vh - top - capH - STAGE_GAP - STAGE_PAD * 2 - STAGE_MIN_H;
+          var mh = Math.max(220, Math.min(520, Math.round(vh * 0.58), room));
+          try{ drawerEl.style.maxHeight = mh + "px"; }catch(e){}
+          drawerH = drawerEl.offsetHeight || 0;
+        }
+      }
+      var availH = vh - drawerH - top - capH - STAGE_GAP - STAGE_PAD * 2;
+      if(availH < STAGE_MIN_H) availH = STAGE_MIN_H;
+      var dim = containFit(cw, ch, availW, availH);
+      if(preview.style){ preview.style.width = dim[0] + "px"; preview.style.height = dim[1] + "px"; }
+      preview.__fit = [Math.round(vh), Math.round(top), Math.round(capH), Math.round(drawerH), Math.round(availW), Math.round(availH)];
+      placePhotoOverlays();
+    }catch(e){}
+  }
   function syncDrawerH(){
+    fitStage();
     try{
       if(drawerEl && drawerEl.offsetHeight){
         document.body.style.setProperty("--drawer-h", drawerEl.offsetHeight + "px");
@@ -3363,7 +3574,11 @@
     var inOrig = state.mode === "original";
     var top = inOrig && stampActive() && state.stampPos.charAt(0) === "t";
     $("stageTop").style.top = top ? "54px" : "12px";
-    $("guide").style.display = inOrig ? "" : "none";
+    var g = $("guide");
+    /* v15: hide the guide in framed modes AND while 원본 보기 (compare) is on; it hugs the photo rect via placePhotoOverlays() */
+    var showGuide = inOrig && !state.compare;
+    if(g){ g.style.display = showGuide ? "" : "none"; g.hidden = !showGuide; }
+    placePhotoOverlays();
   }
   function syncStampUI(){
     var on = stampActive();
@@ -3385,6 +3600,7 @@
   function syncFrameState(){
     syncAspectBadge();
     syncStampUI();
+    fitStage();
     syncCamOverlay();
   }
   /* ---------- drawer sheet: state + GPU spring snap (transform only, no layout thrash) ---------- */
@@ -3444,6 +3660,8 @@
     drawerEl.classList.toggle("collapsed", !!c);
     if(drawerHandle) drawerHandle.setAttribute("aria-expanded", c ? "false" : "true");
     document.body.classList.toggle("drawer-collapsed", !!c);
+    /* v15: reopening always starts at the top of the scroll area (shelf row 1 + '스페셜' label intact) */
+    if(!c && drawerBody){ try{ drawerBody.scrollTop = 0; }catch(e){} }
     syncDrawerH();
   }
   function setDrawerCollapsed(c){
@@ -3476,14 +3694,11 @@
       drawerEl.classList.toggle("has-pane", !!next);
       if(next && drawerEl.classList.contains("collapsed")) setDrawerCollapsed(false);
     }
+    /* v15: switching tabs keeps .drawer-body at scrollTop 0 so the camera shelf row 1 and the '스페셜' label are never
+       scrolled away / covered; the opened pane starts right under the quick action strip. The tab bar itself is pinned
+       outside the scroll area (.drawer > .drawer-tabs, flex:0 0 auto) so it is always visible. */
+    if(drawerBody){ try{ drawerBody.scrollTop = 0; }catch(e){} }
     syncDrawerH();
-    if(next && drawerPanes){
-      /* bring the opened pane into view inside the scrollable sheet (camera shelf stays above it) */
-      try{
-        var paneEl = drawerPanes.querySelector('.pane[data-pane="' + next + '"]');
-        if(paneEl && paneEl.scrollIntoView) paneEl.scrollIntoView({behavior:"smooth", block:"nearest"});
-      }catch(e){}
-    }
   }
   if(drawerTabs) drawerTabs.addEventListener("click", function(e){
     var b = (e.target && e.target.closest) ? e.target.closest(".dtab") : null;
@@ -3724,7 +3939,9 @@
         offset: 0, moved: false, sT: pointerTime(e), sP: (land ? p.x : p.y), v: null,
         pointerId: (e.pointerId != null ? e.pointerId : null)
       };
-      try{ if(dragState.pointerId != null && drawerEl.setPointerCapture) drawerEl.setPointerCapture(dragState.pointerId); }catch(err){}
+      /* v15: do NOT capture the pointer on pointerdown — capturing retargets pointerup/click to the drawer itself,
+         which swallowed handle taps (the click never reached #drawerHandle). Capture only once a real drag starts. */
+      dragState.captured = false;
       try{ drawerEl.style.transition = "none"; }catch(err){}
       drawerEl.classList.add("dragging");
     }, {passive:true});
@@ -3734,8 +3951,13 @@
       var p = pointerXY(e);
       dragState.x = p.x; dragState.y = p.y;
       var dx = p.x - dragState.x0, dy = p.y - dragState.y0;
-      if(Math.abs(dx) > 6 || Math.abs(dy) > 6) dragState.moved = true;
+      /* 8px displacement threshold: anything smaller stays a tap so the handle click always toggles open <-> collapsed */
+      if(Math.abs(dx) > 8 || Math.abs(dy) > 8) dragState.moved = true;
       if(!dragState.moved) return;
+      if(!dragState.captured){
+        dragState.captured = true;
+        try{ if(dragState.pointerId != null && drawerEl.setPointerCapture) drawerEl.setPointerCapture(dragState.pointerId); }catch(err){}
+      }
       dragSample(dragState, dragState.land ? p.x : p.y, pointerTime(e));
       var off = drawerOffsetFor(dragState, dragState.land ? dx : dy);
       dragState.offset = off;

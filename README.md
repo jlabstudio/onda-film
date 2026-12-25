@@ -5,10 +5,10 @@ PWABuilder로 Google Play용 Android 앱 번들(`.aab`)을 만들 때 필요한 
 
 ```
 webapp/
-  index.html            ONDA Film 앱 (필터 12종 · 8대 카메라 진열대(2×4) · 하단 서랍 UI · 프레임 5모드(+밀착 인화지) · 5개 언어 · 실시간 카메라 · 셀프 타이머 · 가로모드 · 스플래시·3단계 튜토리얼 · 시그니처 3종(다이어리 스탬프·밀착 인화지·즉석 프레임 손글씨) · 기계식 셔터·필름 와인딩 음향 8종 · PWA 등록 포함)
+  index.html            ONDA Film 앱 (필터 12종 · 8대 카메라 진열대(2×4) · 하단 서랍 UI · 프레임 5모드(+밀착 인화지) · 5개 언어 · 실시간 카메라 · 셀프 타이머 · 가로모드 · 스플래시·3단계 튜토리얼 · 시그니처 3종(다이어리 스탬프·밀착 인화지·즉석 프레임 손글씨) · 실제 CC0 녹음 셔터음 2종(7대 아날로그 SLR + INST SQ 즉석 모터) · PWA 등록 포함)
   privacy-policy.html   개인정보처리방침 (한국어·English·日本語·繁體中文·Español, "← ONDA Film" 링크 포함)
   manifest.json         앱 이름·색·아이콘 선언 (name/short_name "ONDA Film", theme #0f0f11, orientation any(가로·세로), standalone)
-  sw.js                 오프라인 캐시 서비스 워커 (CACHE_NAME = "ondafilm-v3", 7개 URL 프리캐시)
+  sw.js                 오프라인 캐시 서비스 워커 (CACHE_NAME = "ondafilm-v4", 7개 URL 프리캐시)
   icons/
     icon-192.png        192×192 (앱 아이콘)
     icon-512.png        512×512 (앱 아이콘·스플래시)
@@ -87,29 +87,29 @@ webapp/
 | 기기 카메라 앱으로 찍어 불러오기 (`<input type="file" capture="environment">`) | **가능** — `카메라` 버튼 → 카메라 앱이 열리고 찍은 사진이 앱으로 들어옴 | 가능 (fallback 경로) |
 | 사진 올리기(갤러리), 필터 12종, 슬라이더, 프리셋 3칸 | 가능 | 가능 |
 | 카메라 8대 진열대(ONDA M1 · CCD 04 · GOLD 800 · NIGHT 16 · INST SQ · BOOTH 4 · MONO 400 · PASTEL P, 2×4) · 하단 서랍 드래그/탭 접기 · 랜덤 감성 · 초기화 | 가능 | 가능 |
-| 뷰파인더 모델 pill · 필름 프레임 카운터(01/36) · 셔터 소리(AudioContext, 끄기 가능) | 가능 | 가능 |
+| 뷰파인더 모델 pill · 필름 프레임 카운터(01/36) · 셔터 소리(CC0 실제 녹음 MP3 내장 재생, 끄기 가능) | 가능 | 가능 |
 | 셀프 타이머(끄기 · 3s · 10s, 카메라 화면 안) | 가능 | 가능 |
 | 도입 스플래시(세션당 1회) · 3단계 첫 사용 튜토리얼(헤더 `?`로 다시 보기) | 가능 | 가능 |
 | 프레임 5모드(원본 · 9:16 스토리 · 즉석 프레임 · 4컷 스트립 2×2/1×4 · 밀착 인화지 6/12칸) | 가능 | 가능 |
 | 시그니처 3종: 다이어리 스탬프(스탬프 탭 메모+도시/기분 칩) · 밀착 인화지(최대 12장 업로드) · 즉석 프레임 손글씨 메모 | 가능 | 가능 |
 | 사진 저장 · 공유 | 가능 (blob 다운로드 / 공유 시트) | 가능 (Web Share API) |
-| 오프라인 · 홈 화면 설치 · 홈 화면 아이콘 | 해당 없음 | 가능 (서비스 워커 `ondafilm-v3`) |
+| 오프라인 · 홈 화면 설치 · 홈 화면 아이콘 | 해당 없음 | 가능 (서비스 워커 `ondafilm-v4`) |
 
 - 미니앱은 **네트워크가 막혀 있어** 외부 글꼴 CDN(jsDelivr·Google Fonts)이 로드되지 않습니다. 그래서 미니앱에서는 날짜 스탬프 글꼴이 기기 기본 모노스페이스로 보입니다(동작에는 영향 없음). PWA·Play 앱은 글꼴이 로드됩니다.
 - 미니앱에서 저장한 값(언어 `onda_lang`, 프리셋 `hf_preset_1~3`)은 예전 하루필름 미니앱의 키와 같아서 **기존 프리셋이 그대로 유지**됩니다.
 - 추가 저장 키: `onda_last_cam`(마지막으로 고른 카메라 바디, 첫 실행 기본 `m1`), `onda_frame`(필름 프레임 카운터 1~36), `onda_sfx`(셔터 소리 0/1), `onda_tut_done`(튜토리얼 완료 1), `onda_stamp_note`(다이어리 메모, 최대 24자), `onda_pol_note`(즉석 프레임 손글씨 메모, 최대 36자), `onda_contact_count`(밀착 인화지 6/12칸). 스플래시는 `sessionStorage.onda_splash_seen`으로 세션당 1회만 보여요.
 - 카메라 바디 → 기존 필터 매핑: **ONDA M1**→`film`(클래식 필름, 85/45/25, Original, PRO 열림 시 날짜 스탬프 ON) · **CCD 04**→`sea`(청량 바다, 92/12/0, Original) · **GOLD 800**→`sunset`(노을빛, 88/48/38, Original) · **NIGHT 16**→`night`(밤거리, 94/32/8, Original) · **INST SQ**→`cream`(크림 파스텔, 92/18/10, 자동 즉석 프레임) · **BOOTH 4**→`wedding`(웨딩 글로우, 90/16/12, 자동 4컷 스트립) · **MONO 400**→`mono`(흑백, 96/70/0, Original) · **PASTEL P**→`rose`(로즈 핑크, 88/24/16, Original). v1.0에서는 8대 카메라의 시그니처 필터 8종(`film`·`sea`·`sunset`·`night`·`cream`·`wedding`·`mono`·`rose`)이 **전부 무료**라서 잠금 없이 바로 저장됩니다. PRO 미리보기 잠금은 어느 카메라에도 쓰이지 않는 `vintage`·`cafe` 2종과 날짜 스탬프·구도 가이드에만 남아 있습니다(샘플에서 열어보기로 해제). 바디를 고른 뒤에도 필터·슬라이더·프레임은 자유롭게 바꿀 수 있어요.
 - 가로모드: `manifest.json`이 `orientation: "any"`이고, `@media (orientation: landscape) and (max-height: 600px)`에서 뷰파인더가 왼쪽 ~60%, 드로어가 오른쪽에 도킹됩니다. 기기 회전(`screen.orientation.angle` → `window.orientation` → 뷰포트 비율)에 따라 날짜 스탬프가 뷰 기준 코너에 바로 선 자세로 회전·배치되고, 가로 사진(너비>높이)은 항상 오른쪽 아래에 똑바로 찍힙니다. 실시간 카메라 영상이 가로(예 1280×960)면 캡처도 가로 비율 그대로 유지됩니다.
-- 사운드: 8대 카메라 바디마다 **물리적 기계식 폴리**를 오프라인으로 직접 합성해 `AudioContext.createBuffer`에 렌더링한 서로 다른 2단 셔터음(밴드패스 노이즈 버스트 · 쇠/몸통 모달 공명 · 저역 쿵 · 모터 하모닉 버즈; 외부 파일·샘플 음원·오실레이터 비프 없음). **ONDA M1** = 황동 스닉 → 38ms → 천 커튼 쿵 + 락 클릭 → 황동 와인딩 마이크로 래칫(~120ms) · **MONO 400** = 미러 슬랩 → 48ms → 쿠션 리턴 클랙 + 스프링 안정 · **GOLD 800** = 플라스틱 리프 스냅-팝 → 90ms → 12연발 플라스틱 래칫 "트르르-틱"(~180ms) · **INST SQ** = 셔터 클랙 → 62ms → 따뜻한 필름 배출 롤러 모터 윙윙(~520ms, 160~240Hz 가수의 완만한 하모닉 버즈 + 저중역 노이즈, 고음 휘슬 없음) → 정지 틱 · **CCD 04 / PASTEL P** = 조용한 티타늄 리프 셔터 "츠-틱" · **NIGHT 16** = 벨벳 저역 쿵 + 릴레이 클릭 · **BOOTH 4** = 더블 커튼 스냅 + 플래시 캐패시터 팝. 카메라 전환 = 4ms 다이얼 덴트 "탁", 셀프 타이머 = 시계 초침 틱. `sfxBtn`으로 끄기/켜기.
+- 사운드(v4, 2026-12-25): **실제 마이크로 녹음한 CC0 1.0 퍼블릭 도메인 셔터음 MP3 2종**을 `index.html` 안에 base64로 내장했습니다(외부 요청 0 — 오프라인 PWA·네트워크가 막힌 미니앱 모두에서 그대로 재생). **booth.mp3**(2,821 B · 0.167 s, 또렷하고 밝은 아날로그 SLR 셔터) → **ONDA M1 · CCD 04 · GOLD 800 · NIGHT 16 · BOOTH 4 · MONO 400 · PASTEL P 7대**, **inst.mp3**(29,466 B · 2.39 s, 즉석 카메라 셔터 스냅 + 전동 모터 필름 배출) → **INST SQ**. 두 MP3는 첫 제스처에서 `AudioContext.decodeAudioData`로 한 번만 디코딩해 캐시하고(디코딩 중 누른 셔터는 끝나면 바로 재생), `decodeAudioData`가 없거나 실패하거나 AudioContext가 아예 없으면 `new Audio("data:audio/mpeg;base64,…")`로 자연스럽게 넘어갑니다. 합성 셔터음·오실레이터는 완전히 제거했고, 카메라 전환 40ms 다이얼 덴트와 셀프 타이머 36ms 시계 초침만 아주 작은 노이즈 버스트 마이크로 클릭으로 남겼습니다(오실레이터 0개). 이전 v3의 합성 폴리 셔터 소리는 폐기. `sfxBtn`/`onda_sfx` 끄기·켜기는 그대로 동작합니다. (녹음 출처·라이선스: `downloads/onda-film-real-sfx/CREDITS-CC0.txt`)
 
 ---
 
 ## 4. 수정할 때 (캐시 갱신)
 
-- `index.html`을 고치면 `sw.js`의 `CACHE_NAME`을 `ondafilm-v4`처럼 올려 주세요. 사용자 기기의 캐시가 새 버전으로 바뀝니다. (현재 `ondafilm-v3` — 2026-12-25: 기계식 셔터·필름 와인딩·다이얼·타이머 음향 전면 교체 — 물리 폴리 AudioBuffer, 오실레이터 제거. 이전 `ondafilm-v2`: 서랍 드래그 60fps/플릭 스냅, 가죽 라이브 카메라 뷰파인더, 플래시·토치)
+- `index.html`을 고치면 `sw.js`의 `CACHE_NAME`을 `ondafilm-v5`처럼 올려 주세요. 사용자 기기의 캐시가 새 버전으로 바뀝니다. (현재 `ondafilm-v4` — 2026-12-25: 합성 폴리 셔터를 **실제 CC0 1.0 녹음 셔터 MP3 2종**(booth 7대 · inst INST SQ) base64 내장으로 교체, `decodeAudioData` 1회 캐시 + data-URI `Audio` 폴백, 오실레이터 0. 이전 `ondafilm-v3`: 물리 폴리 AudioBuffer · `ondafilm-v2`: 서랍 드래그 60fps/플릭 스냅, 가죽 라이브 카메라 뷰파인더, 플래시·토치)
 - 미니앱(`miniapps/gamseong-camera/index.html`)과 `webapp/index.html`은 같은 본문 + PWA 헤드/서비스워커 등록 블록만 다릅니다. 빌드 스크립트: `work/onda-film/build.py` (템플릿 `part_html.html` + `part_js.js`).
 - 아이콘 재생성: `work/onda-film/make_icons.py` (PIL, AI 크레딧 0).
-- 자가 점검: `work/onda-film/verify.py`(구조·i18n 키 일치·ID·필수 토큰·8대 카메라·manifest orientation any), `work/onda-film/smoke_test.py`(QuickJS로 전 기능 586개 체크 — 스플래시·튜토리얼·8대 카메라 진열대·서랍 탭/드래그(rubber band·18% 거리·플릭 속도 스냅)·가로모드·날짜 스탬프 회전·랜덤 감성·초기화·셀프 타이머·재실행 복원에 더해 다이어리 스탬프·밀착 인화지 6/12칸·즉석 프레임 손글씨 메모·가죽 라이브 카메라 오버레이(카메라별 data-cam·덱 썸네일·필터 미리보기·격자/스탬프 토글·플래시/토치·화면 플래시), 그리고 새 기계식 폴리 음향(8대 셔터 버퍼 길이·피크·2단 간격·필름 와인딩·INST SQ 모터 지속시간·버퍼 캐시·오실레이터 0회) 5개 언어 검증 포함).
+- 자가 점검: `work/onda-film/verify.py`(구조·i18n 키 일치·ID·필수 토큰·8대 카메라·manifest orientation any·`ondafilm-v4`·내장 booth/inst MP3 base64가 원본 파일과 바이트 단위 일치·`createOscillator` 0), `work/onda-film/smoke_test.py`(QuickJS로 전 기능 572개 체크 — 스플래시·튜토리얼·8대 카메라 진열대·서랍 탭/드래그(rubber band·18% 거리·플릭 속도 스냅)·가로모드·날짜 스탬프 회전·랜덤 감성·초기화·셀프 타이머·재실행 복원에 더해 다이어리 스탬프·밀착 인화지 6/12칸·즉석 프레임 손글씨 메모·가죽 라이브 카메라 오버레이(카메라별 data-cam·덱 썸네일·필터 미리보기·격자/스탬프 토글·플래시/토치·화면 플래시), 그리고 v4 실제 셔터음(8대 라우팅: INST SQ만 inst.mp3·나머지 7대 booth.mp3, MP3 바이트 길이·디코딩 샘플 수, 디코딩 1회 캐시, 비동기 디코딩 대기 재생, 음소거 시 차단, `decodeAudioData` 실패·AudioContext 없음 시 data-URI `Audio` 폴백, 오실레이터 0회, 다이얼 40ms·타이머 36ms 마이크로 클릭) 5개 언어 검증 포함).
 
 ---
 

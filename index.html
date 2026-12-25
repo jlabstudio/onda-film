@@ -41,10 +41,11 @@
     -webkit-font-smoothing:antialiased;
   }
   button{font-family:inherit;cursor:pointer;color:inherit;}
-  .app{max-width:560px;margin:0 auto;padding:6px 12px calc(var(--drawer-h, 360px) + 16px);}
+  /* v17 #1/#12: trim the top chrome by a few px so portrait canvases get more height */
+  .app{max-width:560px;margin:0 auto;padding:4px 12px calc(var(--drawer-h, 360px) + 16px);}
 
   /* ---------- leather-body top chrome ---------- */
-  .topbar{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 8px;padding:2px 2px 6px;min-width:0;}
+  .topbar{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 8px;padding:2px 2px 2px;min-width:0;}
   .brand{display:flex;align-items:center;gap:7px;min-width:0;}
   .brand-mark{width:26px;height:26px;flex:none;border-radius:8px;display:block;box-shadow:0 4px 12px rgba(0,0,0,.45);}
   .brand-name{font-size:15.5px;font-weight:800;letter-spacing:.01em;white-space:nowrap;}
@@ -71,7 +72,7 @@
     border:1px solid rgba(255,255,255,.1);background:rgba(18,15,13,.62);backdrop-filter:blur(10px);
     flex:0 0 auto;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
   .lang-pill::-webkit-scrollbar{display:none;}
-  .lang-pill button{min-height:26px;padding:0 9px;border-radius:999px;border:none;background:transparent;
+  .lang-pill button{min-height:24px;padding:0 9px;border-radius:999px;border:none;background:transparent;
     font-size:11px;font-weight:800;letter-spacing:.02em;color:var(--sub);white-space:nowrap;flex:none;}
   .lang-pill button[aria-pressed="true"]{background:var(--amber);color:var(--ink);}
 
@@ -103,10 +104,10 @@
     text-shadow:0 1px 3px rgba(0,0,0,.85);}
   /* caption strip BELOW the viewfinder: filter name, camera HUD and PRO hint never cover the date stamp */
   /* v16 QA#9: the PRO preview hint gets its own full-width row under the description instead of squeezing / covering it */
-  .vf-caption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:4px 8px;padding:0 4px;min-width:0;}
-  .vf-caption .vf-left{display:flex;flex-direction:column;gap:4px;align-items:flex-start;min-width:0;flex:1 1 100%;}
-  .filter-name{font-size:15px;font-weight:800;letter-spacing:.01em;}
-  .filter-name small{display:block;font-size:11px;font-weight:600;color:var(--sub);margin-top:2px;}
+  .vf-caption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:2px 8px;padding:0 4px;min-width:0;}
+  .vf-caption .vf-left{display:flex;flex-direction:column;gap:3px;align-items:flex-start;min-width:0;flex:1 1 100%;}
+  .filter-name{font-size:15px;font-weight:800;letter-spacing:.01em;line-height:1.15;}
+  .filter-name small{display:block;font-size:11px;font-weight:600;color:var(--sub);margin-top:1px;line-height:1.2;}
   .hold-hint{font-size:11px;font-weight:600;color:var(--amber2);background:rgba(240,160,90,.12);border:1px solid rgba(240,160,90,.32);
     padding:4px 10px;border-radius:999px;text-align:left;flex:0 0 auto;max-width:100%;white-space:normal;word-break:keep-all;overflow-wrap:break-word;}
   .hold-hint[hidden]{display:none;}
@@ -178,11 +179,14 @@
   .drawer:not(.collapsed) .handle-caret{transform:rotate(180deg);}
   /* v16 QA#2: the tab bar stays visible while collapsed; tapping a tab expands the sheet straight onto that pane */
   .drawer.collapsed .shelf,.drawer.collapsed .drawer-panes{display:none;}
+  /* v17 #1: collapsed = handle + tab bar + legal link only — the quick-action strip hides too, so the portrait canvas fills the screen */
+  .drawer.collapsed .quickbar,.drawer.collapsed .drawer-body{display:none;}
   .drawer.collapsed .drawer-head{padding:2px 0 0;}
   .drawer.collapsed .drawer-handle{padding:4px 0 4px;min-height:38px;}
   .drawer.collapsed .drawer-body{padding-bottom:4px;}
   /* v16 QA#2: bottom padding = tab bar height + safe area + slack so the last filter label / option / link is never covered by the tab bar */
-  .drawer-body{flex:1 1 auto;min-height:0;padding:2px 12px calc(16px + env(safe-area-inset-bottom,0px));overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:none;display:flex;flex-direction:column;gap:6px;-webkit-overflow-scrolling:touch;}
+  /* v17 #4: 24px bottom slack (was 16) keeps the last card clearly clear of the tab bar on every device */
+  .drawer-body{flex:1 1 auto;min-height:0;padding:2px 12px calc(24px + env(safe-area-inset-bottom,0px));overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:none;display:flex;flex-direction:column;gap:6px;-webkit-overflow-scrolling:touch;}
   .drawer-body::-webkit-scrollbar{display:none;}
   /* v15: shelf / quickbar / panes never shrink inside the scroll area, so the first shelf row and the '스페셜' label stay intact */
   .drawer-body > *{flex:0 0 auto;}
@@ -238,18 +242,33 @@
     background:linear-gradient(180deg,#ffd29a,#f09a48);box-shadow:0 8px 20px rgba(240,150,70,.4), inset 0 1px 0 rgba(255,255,255,.55);}
   .qbtn-save .qbtn-ico svg{width:23px;height:23px;}
   .qbtn-save .qbtn-lbl{color:var(--amber2);font-weight:800;}
+  /* v17 #11: after a share (or save) completes, the save button drops its amber emphasis — it re-arms on the next edit */
+  .qbtn-save.is-rest .qbtn-ico{width:44px;height:44px;margin-top:0;color:#e6dbcb;
+    background:linear-gradient(180deg,#2e2a26,#1d1a18 72%);box-shadow:inset 0 1px 0 rgba(255,255,255,.1), 0 5px 12px rgba(0,0,0,.42);}
+  .qbtn-save.is-rest .qbtn-ico svg{width:20px;height:20px;}
+  .qbtn-save.is-rest .qbtn-lbl{color:var(--sub);font-weight:700;}
 
   /* ---------- drawer tabs + panes ---------- */
   /* v15: the tab bar is a flex-fixed (flex-shrink:0) footer of the drawer — always visible, never scrolled away */
   .drawer-tabs{flex:0 0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:0 12px 5px;padding:3px;border-radius:15px;
     background:rgba(0,0,0,.34);border:1px solid rgba(255,255,255,.06);box-shadow:0 -8px 18px rgba(0,0,0,.3);}
-  .dtab{display:flex;align-items:center;justify-content:center;gap:4px;min-height:34px;min-width:0;padding:0 2px;border-radius:12px;
-    border:none;background:transparent;color:var(--sub);font-size:11.5px;font-weight:700;white-space:nowrap;}
+  /* v17 #6: icon stacks above the label so long labels (ja フィルター / es Formato) fit one line in every language, never clipped */
+  .dtab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:40px;min-width:0;padding:3px 1px;border-radius:12px;
+    border:none;background:transparent;color:var(--sub);font-size:11px;font-weight:700;line-height:1.05;white-space:nowrap;letter-spacing:-.01em;}
+  @media(max-width:380px){
+    .dtab{font-size:10.5px;}
+    .dtab i{width:13px;height:13px;}
+    .dtab i svg{width:13px;height:13px;}
+  }
+  @media(max-width:340px){
+    .dtab i{display:none;}
+    .dtab{min-height:34px;}
+  }
   /* v16 QA#2: the privacy-policy link lives in the drawer (under the tab bar, visible in collapsed + expanded) so the fixed sheet never cuts it off */
-  .drawer-legal{margin:0 12px 0;padding:0 0 5px;text-align:center;font-size:11px;line-height:1.35;}
+  .drawer-legal{margin:0 12px 0;padding:0 0 calc(7px + env(safe-area-inset-bottom,0px));text-align:center;font-size:11px;line-height:1.35;}
   .drawer-legal:empty{display:none;}
   .drawer-legal a{color:var(--sub);font-weight:700;text-decoration:underline;text-underline-offset:2px;}
-  .drawer.collapsed .drawer-legal{padding-bottom:6px;}
+  .drawer.collapsed .drawer-legal{padding-bottom:calc(7px + env(safe-area-inset-bottom,0px));}
   .dtab i{display:flex;align-items:center;justify-content:center;font-style:normal;width:15px;height:15px;flex:none;}
   .dtab i svg{width:15px;height:15px;}
   .dtab[aria-selected="true"]{background:linear-gradient(180deg,rgba(240,160,90,.24),rgba(240,160,90,.09));color:var(--amber2);
@@ -305,6 +324,14 @@
     background:var(--card);font-size:12.5px;font-weight:600;color:var(--sub);}
   .pchip[aria-pressed="true"]{background:var(--text);color:#1c1712;border-color:transparent;font-weight:800;}
   .pchip[hidden]{display:none;}
+  /* v17 #2: ratio chips are visibly disabled while a fixed frame (story / instant / strip / contact) locks the aspect */
+  .pchip:disabled{opacity:.36;cursor:not-allowed;}
+  .pchip:disabled[aria-pressed="true"]{background:var(--card);color:var(--sub);border-color:var(--line);font-weight:600;}
+  /* v17 #2/#3: one-line status notes in the ratio + stamp panes explain a locked frame mode */
+  .mode-hint{margin:8px 0 0;padding:8px 10px;border-radius:12px;border:1px solid rgba(240,160,90,.34);background:rgba(240,160,90,.10);
+    font-size:11.5px;line-height:1.45;font-weight:600;color:var(--amber2);word-break:keep-all;overflow-wrap:break-word;}
+  .mode-hint[hidden]{display:none;}
+  .mode-off{opacity:.42;pointer-events:none;}
   .sub-label{font-size:11.5px;font-weight:700;color:var(--sub);margin:11px 0 6px;}
   .sub-label:first-of-type{margin-top:0;}
 
@@ -378,9 +405,11 @@
     background:rgba(10,8,6,.72);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;}
   .lock-badge svg{width:11px;height:11px;stroke:var(--amber2);}
   body.unlocked .lock-badge{display:none;}
-  .pro-tag{display:inline-flex;align-items:center;justify-content:center;flex:none;white-space:nowrap;line-height:1.15;
+  .pro-tag{display:inline-flex;align-items:center;justify-content:center;flex:none;white-space:nowrap;overflow:visible;line-height:1.15;
     font-size:10px;font-weight:800;letter-spacing:.06em;color:var(--ink);
     background:linear-gradient(180deg,var(--amber2),var(--amber));border-radius:6px;padding:2px 6px;vertical-align:2px;}
+  /* v17 #4: .card h2 span forces amber2 text — inside card headings the badge turned amber-on-amber (1:1). Dark ink on the amber plate = 9.3:1 */
+  .card h2 .pro-tag{color:var(--ink);font-size:10px;font-weight:800;letter-spacing:.06em;}
   .pro-card{background:linear-gradient(135deg,#302214,#261b11 60%,#1d1712);border:1px solid rgba(255,154,60,.32);}
   .pro-card h2{margin-bottom:6px;}
   .pro-card p{margin:0;font-size:12.5px;line-height:1.55;color:var(--sub);}
@@ -581,11 +610,12 @@
   @keyframes splashUp{0%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:translateY(0)}}
 
   /* v16 QA#7: toast wraps only between words — '노을빛' / '로즈 핑크' are never split mid-word */
-  .toast{position:fixed;left:50%;bottom:calc(var(--drawer-h, 360px) + 16px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
-    transform:translate(-50%,16px);background:#f5efe6;color:#1c1712;font-size:14px;font-weight:700;line-height:1.35;
-    padding:12px 20px;border-radius:22px;opacity:0;pointer-events:none;transition:.25s;z-index:10001;max-width:min(88vw, 420px);text-align:center;
+  /* v17 #5: compact toast pinned just under the top chrome — never covers the frame counter, filter description or the canvas bottom stamp */
+  .toast{position:fixed;left:50%;top:var(--toast-top, 100px);bottom:auto;
+    transform:translate(-50%,-8px);background:#f5efe6;color:#1c1712;font-size:12.5px;font-weight:700;line-height:1.3;
+    padding:8px 14px;border-radius:16px;opacity:0;pointer-events:none;transition:.22s;z-index:10001;max-width:min(86vw, 400px);text-align:center;
     word-break:keep-all;overflow-wrap:break-word;
-    box-shadow:0 14px 34px rgba(0,0,0,.45);}
+    box-shadow:0 10px 26px rgba(0,0,0,.45);}
   .toast.show{opacity:1;transform:translate(-50%,0);}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);}
 
@@ -644,7 +674,7 @@
     .drawer .filters{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px 6px;}
     .frame-row{gap:3px;}
     .frame-row .pchip{font-size:9.5px;padding:4px 1px;min-height:34px;}
-    .toast{left:30%;bottom:10px;max-width:54vw;}
+    .toast{left:30%;top:8px;bottom:auto;max-width:54vw;}
     .sheet-wrap{align-items:center;padding:12px;}
     .sheet{border-radius:22px;border-bottom:1px solid var(--line);max-height:94dvh;}
     .cam.open{flex-direction:row;align-items:stretch;}
@@ -1070,7 +1100,7 @@
               </div>
               <div class="opt-row pol-note-row">
                 <span class="opt-label" data-i18n="polNoteLbl">즉석 프레임 손글씨</span>
-                <input type="text" class="note-input" id="polNote" maxlength="36" placeholder="2026.12.25 · 크리스마스 🎄" data-i18n-ph="polNotePh" aria-label="즉석 프레임 손글씨 메모" data-i18n-aria="polNoteAria" autocomplete="off" />
+                <input type="text" class="note-input" id="polNote" maxlength="36" placeholder="날짜 · 한 줄 메모" data-i18n-ph="polNotePh" aria-label="즉석 프레임 손글씨 메모" data-i18n-aria="polNoteAria" autocomplete="off" />
               </div>
               <p class="note-hint" id="polNoteHint" data-i18n="polNoteHint">즉석 프레임 아래 여백에 손글씨로 적혀요. 날짜 스탬프 메모와 따로 저장돼요.</p>
             </div>
@@ -1113,6 +1143,7 @@
 
         <section class="pane" id="paneStamp" data-pane="stamp" role="tabpanel" aria-labelledby="tabStamp">
           <section class="card stamp-card" id="stampCard" aria-label="날짜 스탬프" data-i18n-aria="stampAria">
+            <p class="mode-hint" id="stampModeHint" hidden></p>
             <div class="stamp-head">
               <h2><span data-i18n="stampTitle" style="font-size:13px;font-weight:800;letter-spacing:.02em;color:var(--text)">날짜 스탬프</span> <span class="pro-tag">PRO</span></h2>
               <label class="switch" aria-label="날짜 스탬프 켜기 끄기" data-i18n-aria="stampSwitchAria">
@@ -1175,6 +1206,7 @@
               <button type="button" class="pchip" data-ratio="0.75" aria-pressed="true">3:4</button>
               <button type="button" class="pchip" data-ratio="0.5625" aria-pressed="false">9:16</button>
             </div>
+            <p class="mode-hint" id="ratioLockHint" hidden></p>
             <p class="sub-label"><span data-i18n="guideLbl">구도 가이드</span> <span class="pro-tag">PRO</span></p>
             <div class="locked-zone">
               <button type="button" class="lock-cover" data-paywall aria-label="구도 가이드는 PRO 팩에서 열려요" data-i18n-aria="guideLockAria">
@@ -1391,7 +1423,7 @@
       optContactCount:"칸 수", layout6:"6칸", layout12:"12칸",
       contactPick:"인화지 사진 고르기", contactUseCurrent:"현재 사진으로 채우기",
       contactStatusCurrent:"현재 사진으로 {n}칸을 채워요", contactStatusCount:"사진 {n}/12장 선택됨",
-      polNoteLbl:"즉석 프레임 손글씨", polNotePh:"2026.12.25 · 크리스마스 🎄", polNoteAria:"즉석 프레임 손글씨 메모", polNoteHint:"즉석 프레임 아래 여백에 손글씨로 적혀요. 날짜 스탬프 메모와 따로 저장돼요.",
+      polNoteLbl:"즉석 프레임 손글씨", polNotePh:"{d} · 한 줄 메모", polNoteAria:"즉석 프레임 손글씨 메모", polNoteHint:"즉석 프레임 아래 여백에 손글씨로 적혀요. 날짜 스탬프 메모와 따로 저장돼요.",
       proPackTag:"PRO 팩", proStatusLocked:"잠겨 있어요", proStatusUnlocked:"열려 있어요",
       proBody:"기본 필터 <b>9종은 무료</b>예요. 프리미엄 필터 2종(빈티지·카페 브라운), 날짜 스탬프, 구도 가이드는 <b>3,300원 한 번 결제</b>로 평생 열려요. <span class=\"nw\">구독이 아니에요.</span>",
       openPaywallBtn:"PRO 팩 보기 · ₩3,300", previewUnlockOn:"PRO 미리 써보기", previewUnlockOff:"다시 잠그기",
@@ -1415,6 +1447,11 @@
       stampNoteLbl:"날짜 옆 메모", stampNotePh:"-1°C · SEOUL", stampNoteAria:"날짜 옆 메모 입력", stampNoteChipsAria:"빠른 메모 칩", stampClear:"지우기", stampNoteHint:"사진 날짜 뒤에 '·'로 이어 붙는 짧은 메모예요. 비우면 날짜만 찍혀요.",
       lockCover:"PRO 팩에서 열려요", stampLockAria:"날짜 스탬프는 PRO 팩에서 열려요", guideLockAria:"구도 가이드는 PRO 팩에서 열려요",
       ratioTitle:"비율 · 구도", ratioAria:"비율과 구도 가이드", ratioLbl:"사진 비율", ratioOrig:"원본", guideLbl:"구도 가이드",
+      ratioLockHint:"{mode}에서는 {r} 비율로 고정돼요. 비율을 바꾸려면 프레임을 '원본'으로 바꿔 주세요.",
+      stampModeHintStory:"9:16 스토리에서는 사진 아래 푸터에 날짜가 들어가요. 스탬프 켜기·위치·스타일·옆 메모는 '원본' 프레임에서 적용돼요.",
+      stampModeHintInstant:"즉석 프레임에서는 크림 여백에 날짜와 손글씨가 들어가요. 스탬프 켜기·위치·스타일·옆 메모는 '원본' 프레임에서 적용돼요.",
+      stampModeHintStrip:"4컷 스트립에서는 하단 밴드에 날짜가 들어가요. 스탬프 켜기·위치·스타일·옆 메모는 '원본' 프레임에서 적용돼요.",
+      stampModeHintContact:"밀착 인화지에서는 아래 가장자리에 날짜가 들어가요. 스탬프 켜기·위치·스타일·옆 메모는 '원본' 프레임에서 적용돼요.",
       guideOff:"끄기", guideThirds:"3분할", guideGolden:"황금비", guideDiag:"대각선", guideCenter:"중앙",
       holdHint:"길게 누르면 원본",
       footNote:"사진은 기기 안에서만 처리되고 서버로 전송되지 않아요 · 광고 없음",
@@ -1482,7 +1519,7 @@
       optContactCount:"Slots", layout6:"6 frames", layout12:"12 frames",
       contactPick:"Pick contact photos", contactUseCurrent:"Use current photo",
       contactStatusCurrent:"The current photo fills all {n} frames", contactStatusCount:"{n}/12 photos selected",
-      polNoteLbl:"Instant frame handwriting", polNotePh:"2026.12.25 · Merry Christmas 🎄", polNoteAria:"Instant Frame handwritten note", polNoteHint:"Written by hand on the cream margin under the Instant Frame. Saved separately from the date stamp note.",
+      polNoteLbl:"Instant frame handwriting", polNotePh:"{d} · a short note", polNoteAria:"Instant Frame handwritten note", polNoteHint:"Written by hand on the cream margin under the Instant Frame. Saved separately from the date stamp note.",
       proPackTag:"PRO PACK", proStatusLocked:"Locked", proStatusUnlocked:"Unlocked",
       proBody:"Basic <b>9 filters are free</b>. 2 premium filters (Vintage, Cafe Brown), the date stamp, and composition grids unlock forever with a <b>one-time ₩3,300 purchase</b>. <span class=\"nw\">Not a subscription.</span>",
       openPaywallBtn:"See PRO Pack · ₩3,300", previewUnlockOn:"Try in sample", previewUnlockOff:"Lock again",
@@ -1506,6 +1543,11 @@
       stampNoteLbl:"Note beside the date", stampNotePh:"-1°C · SEOUL", stampNoteAria:"Note beside the date text", stampNoteChipsAria:"Quick note chips", stampClear:"Clear", stampNoteHint:"A short note that follows the photo date after a '·'. Leave it empty for the date only.",
       lockCover:"Unlocks in PRO Pack", stampLockAria:"Date stamp unlocks in the PRO Pack", guideLockAria:"Composition grids unlock in the PRO Pack",
       ratioTitle:"Ratio · Grid", ratioAria:"Aspect ratio and composition grid", ratioLbl:"Aspect ratio", ratioOrig:"Original", guideLbl:"Composition grid",
+      ratioLockHint:"{mode} locks the ratio at {r}. Switch the frame back to Original to change it.",
+      stampModeHintStory:"In 9:16 Story the date goes in the footer under the photo. The stamp switch, position, style and side note apply in the Original frame.",
+      stampModeHintInstant:"In Instant Frame the date and handwriting go on the cream margin. The stamp switch, position, style and side note apply in the Original frame.",
+      stampModeHintStrip:"In 4-Cut Strip the date goes in the bottom band. The stamp switch, position, style and side note apply in the Original frame.",
+      stampModeHintContact:"In Contact Sheet the date goes along the bottom edge. The stamp switch, position, style and side note apply in the Original frame.",
       guideOff:"Off", guideThirds:"Thirds", guideGolden:"Golden", guideDiag:"Diagonal", guideCenter:"Center",
       holdHint:"hold to compare",
       footNote:"Photos stay on your device — never sent to a server · No ads",
@@ -1573,7 +1615,7 @@
       optContactCount:"コマ数", layout6:"6コマ", layout12:"12コマ",
       contactPick:"ベタ焼きの写真を選ぶ", contactUseCurrent:"今の写真で埋める",
       contactStatusCurrent:"今の写真を{n}コマすべてに使用", contactStatusCount:"写真 {n}/12枚を選択中",
-      polNoteLbl:"インスタント手書き", polNotePh:"2026.12.25 · クリスマス 🎄", polNoteAria:"インスタントの手書きメモ", polNoteHint:"インスタントフレーム下の余白に手書きで入ります。日付スタンプのメモとは別に保存されます。",
+      polNoteLbl:"インスタント手書き", polNotePh:"{d} · ひとこと", polNoteAria:"インスタントの手書きメモ", polNoteHint:"インスタントフレーム下の余白に手書きで入ります。日付スタンプのメモとは別に保存されます。",
       proPackTag:"PRO パック", proStatusLocked:"ロック中", proStatusUnlocked:"解放中",
       proBody:"基本フィルター<b>9種は無料</b>。プレミアムフィルター2種（ヴィンテージ・カフェブラウン）・日付スタンプ・構図ガイドは<b>₩3,300の一回払い</b>でずっと使えます。<span class=\"nw\">サブスクではありません。</span>",
       openPaywallBtn:"PROパックを見る · ₩3,300", previewUnlockOn:"サンプルで試す", previewUnlockOff:"もう一度ロック",
@@ -1597,6 +1639,11 @@
       stampNoteLbl:"日付の横メモ", stampNotePh:"3°C · TOKYO", stampNoteAria:"日付の横メモを入力", stampNoteChipsAria:"クイックメモ", stampClear:"クリア", stampNoteHint:"写真の日付の後ろに「·」で続く短いメモです。空にすると日付だけになります。",
       lockCover:"PROパックで解放", stampLockAria:"日付スタンプはPROパックで解放", guideLockAria:"構図ガイドはPROパックで解放",
       ratioTitle:"比率・グリッド", ratioAria:"比率と構図ガイド", ratioLbl:"写真の比率", ratioOrig:"オリジナル", guideLbl:"構図ガイド",
+      ratioLockHint:"{mode}では比率が{r}に固定されます。比率を変えるにはフレームを「オリジナル」に戻してください。",
+      stampModeHintStory:"9:16 ストーリーでは写真下のフッターに日付が入ります。スタンプの切替・位置・スタイル・横メモは「オリジナル」フレームで反映されます。",
+      stampModeHintInstant:"インスタントではクリーム色の余白に日付と手書きが入ります。スタンプの切替・位置・スタイル・横メモは「オリジナル」フレームで反映されます。",
+      stampModeHintStrip:"4コマでは下の帯に日付が入ります。スタンプの切替・位置・スタイル・横メモは「オリジナル」フレームで反映されます。",
+      stampModeHintContact:"ベタ焼きでは下のフチに日付が入ります。スタンプの切替・位置・スタイル・横メモは「オリジナル」フレームで反映されます。",
       guideOff:"オフ", guideThirds:"3分割", guideGolden:"黄金比", guideDiag:"対角線", guideCenter:"中央",
       holdHint:"長押しで元画像",
       footNote:"写真は端末内だけで処理され、サーバーには送信されません · 広告なし",
@@ -1664,7 +1711,7 @@
       optContactCount:"格數", layout6:"6 格", layout12:"12 格",
       contactPick:"挑選印樣照片", contactUseCurrent:"用目前照片填滿",
       contactStatusCurrent:"目前照片填滿 {n} 格", contactStatusCount:"已選 {n}/12 張照片",
-      polNoteLbl:"即影即有手寫", polNotePh:"2026.12.25 · 聖誕快樂 🎄", polNoteAria:"即影即有框手寫備忘", polNoteHint:"手寫在即影即有框下方的留白。與日期戳記備忘分開儲存。",
+      polNoteLbl:"即影即有手寫", polNotePh:"{d} · 一句話", polNoteAria:"即影即有框手寫備忘", polNoteHint:"手寫在即影即有框下方的留白。與日期戳記備忘分開儲存。",
       proPackTag:"PRO 套組", proStatusLocked:"未解鎖", proStatusUnlocked:"已解鎖",
       proBody:"基本濾鏡<b>9 款免費</b>。2 款進階濾鏡（復古、咖啡棕）、日期戳記與構圖格線，<b>一次付清 ₩3,300</b> 終身解鎖。<span class=\"nw\">不是訂閱制。</span>",
       openPaywallBtn:"查看 PRO 套組 · ₩3,300", previewUnlockOn:"用範例試用", previewUnlockOff:"重新鎖定",
@@ -1688,6 +1735,11 @@
       stampNoteLbl:"日期旁備忘", stampNotePh:"18°C · TAIPEI", stampNoteAria:"輸入日期旁備忘", stampNoteChipsAria:"快速備忘", stampClear:"清除", stampNoteHint:"接在照片日期後面的短備忘（以「·」分隔）。留空就只顯示日期。",
       lockCover:"在 PRO 套組解鎖", stampLockAria:"日期戳記在 PRO 套組解鎖", guideLockAria:"構圖格線在 PRO 套組解鎖",
       ratioTitle:"比例 · 構圖", ratioAria:"照片比例與構圖格線", ratioLbl:"照片比例", ratioOrig:"原圖", guideLbl:"構圖格線",
+      ratioLockHint:"{mode}會將比例固定在 {r}。要變更比例，請把邊框切回「原圖」。",
+      stampModeHintStory:"9:16 限時動態會在照片下方頁腳印上日期。日期戳記開關、位置、樣式與旁註只在「原圖」邊框中套用。",
+      stampModeHintInstant:"即影即有框會在奶油色留白印上日期與手寫字。日期戳記開關、位置、樣式與旁註只在「原圖」邊框中套用。",
+      stampModeHintStrip:"四格膠片會在下緣印上日期。日期戳記開關、位置、樣式與旁註只在「原圖」邊框中套用。",
+      stampModeHintContact:"暗房印樣會在底部邊緣印上日期。日期戳記開關、位置、樣式與旁註只在「原圖」邊框中套用。",
       guideOff:"關閉", guideThirds:"三分法", guideGolden:"黃金比例", guideDiag:"對角線", guideCenter:"中央",
       holdHint:"長按看原圖",
       footNote:"照片只在裝置內處理，不會傳送到伺服器 · 無廣告",
@@ -1735,7 +1787,7 @@
       camInstTag:"Instantánea", camBoothTag:"Fotomatón 4 cortes", camMonoTag:"Calle en blanco y negro", camPastelTag:"Cámara pastel rosa",
       rowFilm:"Película · Digital", rowSpecial:"Especial",
       drawerAria:"Cajón de control de cámara", drawerHandleAria:"Contraer o expandir el cajón de control", quickAria:"Acciones rápidas", tabsAria:"Ajustes finos",
-      tabFilters:"Filtros", tabAdjust:"Ajustar", tabFrame:"Marco", tabStamp:"Sello", tabRatio:"Proporción",
+      tabFilters:"Filtros", tabAdjust:"Ajustar", tabFrame:"Marco", tabStamp:"Sello", tabRatio:"Formato",
       shareShort:"Compartir", presetShort:"Preajustes",
       sfxLabel:"Sonido", sfxAria:"Activar o desactivar el sonido del obturador", frameCounterAria:"Contador de fotogramas",
       shuffleLabel:"Aleatorio", shuffleAria:"Ambiente aleatorio: mezcla cámara, filtro y grano",
@@ -1755,7 +1807,7 @@
       optContactCount:"Casillas", layout6:"6 fotogramas", layout12:"12 fotogramas",
       contactPick:"Elegir fotos de la hoja", contactUseCurrent:"Usar la foto actual",
       contactStatusCurrent:"La foto actual llena los {n} fotogramas", contactStatusCount:"{n}/12 fotos elegidas",
-      polNoteLbl:"Escritura de la Instantánea", polNotePh:"2026.12.25 · Feliz Navidad 🎄", polNoteAria:"Nota manuscrita de la Instantánea", polNoteHint:"Se escribe a mano en el margen crema bajo la Instantánea. Se guarda aparte de la nota del sello de fecha.",
+      polNoteLbl:"Escritura de la Instantánea", polNotePh:"{d} · una nota", polNoteAria:"Nota manuscrita de la Instantánea", polNoteHint:"Se escribe a mano en el margen crema bajo la Instantánea. Se guarda aparte de la nota del sello de fecha.",
       proPackTag:"PACK PRO", proStatusLocked:"Bloqueado", proStatusUnlocked:"Desbloqueado",
       proBody:"Los <b>9 filtros básicos son gratis</b>. 2 filtros premium (Vintage, Café Marrón), el sello de fecha y las cuadrículas de composición se desbloquean para siempre con <b>un pago único de ₩3,300</b>. <span class=\"nw\">No es una suscripción.</span>",
       openPaywallBtn:"Ver Pack PRO · ₩3,300", previewUnlockOn:"Probar en ejemplo", previewUnlockOff:"Bloquear otra vez",
@@ -1779,6 +1831,11 @@
       stampNoteLbl:"Nota junto a la fecha", stampNotePh:"12°C · MADRID", stampNoteAria:"Texto de la nota junto a la fecha", stampNoteChipsAria:"Notas rápidas", stampClear:"Borrar", stampNoteHint:"Una nota corta que sigue a la fecha de la foto tras un '·'. Déjala vacía para ver solo la fecha.",
       lockCover:"Se desbloquea en el Pack PRO", stampLockAria:"El sello de fecha se desbloquea en el Pack PRO", guideLockAria:"Las cuadrículas se desbloquean en el Pack PRO",
       ratioTitle:"Proporción · Cuadrícula", ratioAria:"Proporción y cuadrícula de composición", ratioLbl:"Proporción", ratioOrig:"Original", guideLbl:"Cuadrícula de composición",
+      ratioLockHint:"{mode} fija la proporción en {r}. Vuelve al marco Original para cambiarla.",
+      stampModeHintStory:"En Historia 9:16 la fecha va en el pie bajo la foto. El interruptor del sello, la posición, el estilo y la nota lateral se aplican en el marco Original.",
+      stampModeHintInstant:"En Instantánea la fecha y la letra manuscrita van en el margen crema. El interruptor del sello, la posición, el estilo y la nota lateral se aplican en el marco Original.",
+      stampModeHintStrip:"En Tira de 4 la fecha va en la banda inferior. El interruptor del sello, la posición, el estilo y la nota lateral se aplican en el marco Original.",
+      stampModeHintContact:"En Hoja de contacto la fecha va en el borde inferior. El interruptor del sello, la posición, el estilo y la nota lateral se aplican en el marco Original.",
       guideOff:"Apagada", guideThirds:"Tercios", guideGolden:"Áurea", guideDiag:"Diagonal", guideCenter:"Centro",
       holdHint:"mantén para ver el original",
       footNote:"Las fotos se procesan solo en tu dispositivo y nunca se envían a un servidor · Sin anuncios",
@@ -2075,6 +2132,22 @@
     ctx.fillText(text,x,y);
     if(orange) ctx.fillText(text,x,y);
     ctx.restore();
+    /* v17 #9: remember the stamp ink box (canvas px, incl. glow) so the stage-top badge row can move below a top stamp */
+    try{
+      if(ctx.canvas && ctx.canvas === preview){
+        var bx0=leftX-glow, by0=baseY-mt.asc-glow, bx1=leftX+mt.w+glow, by1=baseY+mt.desc+glow;
+        var pts=[[bx0,by0],[bx1,by0],[bx0,by1],[bx1,by1]], mnx=1e9,mny=1e9,mxx=-1,mxy=-1;
+        for(var pi=0;pi<4;pi++){
+          var vx=pts[pi][0], vy=pts[pi][1], ddx=vx-vW/2, ddy=vy-vH/2, rr1=ddx, rr2=ddy;
+          if(rot===Math.PI/2){ rr1=ddy; rr2=-ddx; }
+          else if(rot===-Math.PI/2){ rr1=-ddy; rr2=ddx; }
+          else if(rot===Math.PI){ rr1=-ddx; rr2=-ddy; }
+          var qx=W/2+rr1, qy=H/2+rr2;
+          if(qx<mnx) mnx=qx; if(qx>mxx) mxx=qx; if(qy<mny) mny=qy; if(qy>mxy) mxy=qy;
+        }
+        preview.__stampBox = { x:mnx, y:mny, w:mxx-mnx, h:mxy-mny, corner:(right?'r':'l')+(bottom?'b':'t') };
+      }
+    }catch(e){}
   }
 
   /* ================= frame compositor (Story / Instant Frame / 4-cut) ================= */
@@ -2125,12 +2198,18 @@
     ctx.save(); roundRectPath(ctx,px+0.5,py+0.5,pw-1,ph-1,r);
     ctx.strokeStyle="rgba(255,255,255,.18)"; ctx.lineWidth=Math.max(1,W*0.0022); ctx.stroke(); ctx.restore();
 
+    /* v17 #3: the story footer date was 0.030W (≈4px on screen) — split into a small wordmark line and a 2× date line */
     ctx.save();
     ctx.textAlign="center"; ctx.textBaseline="middle";
-    ctx.font=monoFont(W*0.030);
+    ctx.font=monoFont(W*0.026);
     try{ ctx.letterSpacing=Math.round(W*0.006)+"px"; }catch(e){}
-    ctx.fillStyle="rgba(245,239,230,.85)";
-    ctx.fillText("ONDA FILM · "+stampMonoText(), W/2, H*0.925);
+    ctx.fillStyle="rgba(245,239,230,.72)";
+    ctx.fillText("ONDA FILM", W/2, H*0.885);
+    ctx.font=monoFont(W*0.060);
+    try{ ctx.letterSpacing=Math.round(W*0.010)+"px"; }catch(e){}
+    ctx.fillStyle="rgba(255,252,246,.97)";
+    ctx.shadowColor="rgba(0,0,0,.6)"; ctx.shadowBlur=Math.round(W*0.016);
+    ctx.fillText(stampMonoText(), W/2, H*0.945);
     ctx.restore();
   }
 
@@ -2221,8 +2300,8 @@
     var pad=u*(isStrip?26:44);
     var gap=u*(isStrip?12:18);
     var topPad=u*(isStrip?26:44);
-    var footerH=u*(isStrip?148:116);
-    var bottomPad=u*(isStrip?40:46);
+    var footerH=u*(isStrip?190:116);
+    var bottomPad=u*(isStrip?30:46);
     var gridH=H-topPad-footerH-bottomPad;
     var slotW, slotH;
     if(isStrip){
@@ -2249,7 +2328,7 @@
     var footerTop=H-bottomPad-footerH;
     ctx.fillStyle=dark?"rgba(255,255,255,.14)":"rgba(30,24,18,.14)";
     ctx.fillRect(W*0.5 - W*0.26, footerTop + footerH*(isStrip?0.10:0.16), W*0.52, Math.max(1,u*1.4));
-    var marginX=Math.max(W*0.085, u*40);
+    var marginX=isStrip ? Math.max(W*0.052, u*10) : Math.max(W*0.085, u*40);
     var maxLabelW=W-marginX*2;
     var fg=dark?"rgba(244,238,228,.92)":"rgba(28,24,20,.88)";
     function applyLabelFont(sz, ls){
@@ -2267,15 +2346,16 @@
       ctx.save();
       ctx.textAlign="center"; ctx.textBaseline="middle";
       ctx.fillStyle=dark?"rgba(244,238,228,.60)":"rgba(28,24,20,.56)";
-      applyLabelFont(u*22, u*6);
-      ctx.fillText("ONDA FILM", W/2, footerTop + footerH*0.30);
+      applyLabelFont(u*20, u*6);
+      ctx.fillText("ONDA FILM", W/2, footerTop + footerH*0.24);
       var sLabel=stampMonoText();
-      var sSize=u*64;
-      applyLabelFont(sSize, u*5);
+      /* v17 #3: 1×4 date 84u (was 64u) with tighter tracking + wider safe area so it fills the narrow strip width */
+      var sSize=u*84;
+      applyLabelFont(sSize, u*2);
       var sguard=0;
-      while(sSize>u*30 && sguard<24 && labelWidth(sLabel, sSize)>maxLabelW){ sSize*=0.94; sguard++; applyLabelFont(sSize, u*5); }
+      while(sSize>u*40 && sguard<24 && labelWidth(sLabel, sSize)>maxLabelW){ sSize*=0.94; sguard++; applyLabelFont(sSize, u*2); }
       ctx.fillStyle=fg;
-      ctx.fillText(sLabel, W/2, footerTop + footerH*0.67);
+      ctx.fillText(sLabel, W/2, footerTop + footerH*0.68);
       ctx.restore();
       return;
     }
@@ -2320,7 +2400,7 @@
 
     /* crisp top / bottom sprocket holes + ONDA FILM 400 edge markings in muted amber */
     var holeW=26*u, holeH=20*u, holeR=4*u, pitch=46*u, hy=cm.bandH/2-holeH/2;
-    var gapHalf=152*u;
+    var gapHalf=170*u;
     for(var band=0; band<2; band++){
       var by=band===0 ? 0 : H-cm.bandH;
       for(var hx=cm.side-6*u; hx<=W-cm.side-holeW+6*u; hx+=pitch){
@@ -2332,11 +2412,20 @@
         ctx.strokeStyle="rgba(0,0,0,.38)"; ctx.lineWidth=Math.max(1,u*1.2); ctx.stroke();
       }
       ctx.save();
-      ctx.font=monoFont(20*u);
-      try{ ctx.letterSpacing=Math.round(3*u)+"px"; }catch(e){}
       ctx.textAlign="center"; ctx.textBaseline="middle";
-      ctx.fillStyle="rgba(224,150,82,.86)";
-      ctx.fillText("ONDA FILM 400", W/2, by+cm.bandH/2+1*u);
+      if(band===0){
+        ctx.font=monoFont(20*u);
+        try{ ctx.letterSpacing=Math.round(3*u)+"px"; }catch(e){}
+        ctx.fillStyle="rgba(224,150,82,.86)";
+        ctx.fillText("ONDA FILM 400", W/2, by+cm.bandH/2+1*u);
+      }else{
+        /* v17 #3: the contact sheet had no readable date — print it on the bottom edge like a darkroom contact print */
+        ctx.font=monoFont(38*u);
+        try{ ctx.letterSpacing=Math.round(1.6*u)+"px"; }catch(e){}
+        ctx.fillStyle="#ff8a1e";
+        ctx.shadowColor="rgba(255,120,20,.55)"; ctx.shadowBlur=6*u;
+        ctx.fillText(stampMonoText(), W/2, by+cm.bandH/2+1*u);
+      }
       ctx.restore();
     }
 
@@ -2443,11 +2532,14 @@
     fitStage();           /* v15: contain-fit the whole canvas + pin guide/corner marks to the real photo rect */
     syncCamOverlay();
   }
-  var rafPending=false;
+  var rafPending=false, saveRestQuiet=false;
+  /* v17 #11: the save button's amber emphasis stands down after a completed share/save and re-arms on the next edit */
+  function restSaveBtn(){ try{ var b=$("saveBtn"); if(b && b.classList) b.classList.add("is-rest"); }catch(e){} }
+  function armSaveBtn(){ try{ var b=$("saveBtn"); if(b && b.classList) b.classList.remove("is-rest"); }catch(e){} }
   function refresh(){
     if(rafPending) return;
     rafPending=true;
-    var run=function(){ rafPending=false; paint(); };
+    var run=function(){ rafPending=false; if(!saveRestQuiet) armSaveBtn(); saveRestQuiet=false; paint(); };
     if(window.requestAnimationFrame) requestAnimationFrame(run); else setTimeout(run, 0);
   }
 
@@ -2519,7 +2611,15 @@
       fn(b.dataset[attr]);
     });
   }
-  chipGroup("ratios","ratio",function(v){ state.ratio=(v==="orig"?null:parseFloat(v)); syncFrameState(); refresh(); });
+  chipGroup("ratios","ratio",function(v){
+    /* v17 #2: ratio is fixed inside story / instant / strip / contact frames — explain instead of silently ignoring the tap */
+    if(state.mode !== "original"){
+      var mn = t(state.mode === "story" ? "fmStory" : state.mode === "polaroid" ? "fmPolaroid" : state.mode === "strip" ? "fmStrip" : "fmContact");
+      toast(t("ratioLockHint", { mode: mn, r: $("aspectBadge") ? $("aspectBadge").textContent : "" }));
+      return;
+    }
+    state.ratio=(v==="orig"?null:parseFloat(v)); syncFrameState(); refresh();
+  });
   chipGroup("stampStyles","style",function(v){ state.stampStyle=v; refresh(); });
   chipGroup("stampPos","pos",function(v){ state.stampPos=v; syncFrameState(); refresh(); });
   chipGroup("guides","guide",function(v){ state.guide=v; drawGuide(); placeOverlays(); });
@@ -2565,16 +2665,17 @@
     state.compare=!state.compare;
     compareBtn.setAttribute("aria-pressed",state.compare?"true":"false");
     placeOverlays();     /* v15: composition guide hides while the clean original is shown */
+    saveRestQuiet = true;
     refresh();
   });
   var holdTimer=null;
   preview.addEventListener("pointerdown",function(){
-    holdTimer=setTimeout(function(){ if(!state.compare){ state.compare=true; placeOverlays(); refresh(); } },180);
+    holdTimer=setTimeout(function(){ if(!state.compare){ state.compare=true; placeOverlays(); saveRestQuiet = true; refresh(); } },180);
   });
   ["pointerup","pointerleave","pointercancel"].forEach(function(ev){
     preview.addEventListener(ev,function(){
       clearTimeout(holdTimer);
-      if(state.compare && compareBtn.getAttribute("aria-pressed")==="false"){ state.compare=false; placeOverlays(); refresh(); }
+      if(state.compare && compareBtn.getAttribute("aria-pressed")==="false"){ state.compare=false; placeOverlays(); saveRestQuiet = true; refresh(); }
     });
   });
 
@@ -3004,6 +3105,15 @@
       var ae = document.activeElement;
       if(ae && ae !== document.body && typeof ae.blur === "function") ae.blur();
     }catch(e){}
+    /* v17 #11: some mobile WebViews re-focus the tapped button right after the click — blur once more on the next tick */
+    if(typeof setTimeout === "function"){
+      setTimeout(function(){
+        try{
+          var ae2 = document.activeElement;
+          if(ae2 && ae2 !== document.body && typeof ae2.blur === "function") ae2.blur();
+        }catch(e){}
+      }, 60);
+    }
     try{
       var qb = $("quickBar");
       if(qb){
@@ -3037,6 +3147,7 @@
       toast(t("toastSaved",{w:out.width,h:out.height}));
       bumpFrame();
       clearQuickTap();
+      restSaveBtn();
     },"image/jpeg",q);
   });
 
@@ -3056,9 +3167,9 @@
       if(file && navigator.canShare && navigator.canShare({files:[file]}) && navigator.share){
         try{
           var pr = navigator.share({files:[file],title:t("shareTitle")});
-          if(pr && pr.then){ pr.then(function(){ clearQuickTap(); }, function(){ clearQuickTap(); }); }
-          else clearQuickTap();
-        }catch(e){ clearQuickTap(); }
+          if(pr && pr.then){ pr.then(function(){ clearQuickTap(); restSaveBtn(); }, function(){ clearQuickTap(); restSaveBtn(); }); }
+          else { clearQuickTap(); restSaveBtn(); }
+        }catch(e){ clearQuickTap(); restSaveBtn(); }
       }else{
         var a=document.createElement("a");
         a.href=URL.createObjectURL(blob); a.download=fname;
@@ -3066,6 +3177,7 @@
         setTimeout(function(){ URL.revokeObjectURL(a.href); },4000);
         toast(t("toastShareFallback"));
         clearQuickTap();
+        restSaveBtn();
       }
     },"image/jpeg",0.92);
   });
@@ -3544,7 +3656,7 @@
 
   /* ---------- v15 layer: preview contain-fit + photo-rect overlays (guide / corner marks) ---------- */
   var stageEl = $("stage"), stageBottomEl = $("stageBottom");
-  var STAGE_PAD = 4, STAGE_MIN_H = 120, STAGE_GAP = 22;   /* v16: gap = stage-frame padding ×2 + caption gap + slack (caption never slips under the drawer) */
+  var STAGE_PAD = 4, STAGE_MIN_H = 120, STAGE_GAP = 18;   /* v16: gap = stage-frame padding ×2 + caption gap + slack (caption never slips under the drawer); v17 #1: exact fit (no unused 4px) */
   /* pure contain-fit math (exported for geometry tests): returns the largest box that fits availW x availH without slicing */
   function containFit(cw, ch, availW, availH){
     if(!(cw > 0) || !(ch > 0)) return [1, 1];
@@ -3615,8 +3727,8 @@
         }else{
           /* the drawer never grows so tall that the preview + caption cannot stay above it */
           var room = vh - top - capH - STAGE_GAP - STAGE_PAD * 2 - STAGE_MIN_H;
-          /* v16 QA#9: slimmer expanded drawer (≤47% of the viewport, cap 430) so portrait previews grow noticeably */
-          var mh = Math.max(220, Math.min(430, Math.round(vh * 0.47), room));
+          /* v16 QA#9: slimmer expanded drawer; v17 #1: 43% cap gives the portrait canvas another ~35px of height */
+          var mh = Math.max(220, Math.min(430, Math.round(vh * 0.43), room));
           try{ drawerEl.style.maxHeight = mh + "px"; }catch(e){}
           drawerH = drawerEl.offsetHeight || 0;
         }
@@ -3625,9 +3737,58 @@
       if(availH < STAGE_MIN_H) availH = STAGE_MIN_H;
       var dim = containFit(cw, ch, availW, availH);
       if(preview.style){ preview.style.width = dim[0] + "px"; preview.style.height = dim[1] + "px"; }
+      /* v17 #12: after sizing, verify the caption/counter row really ends above the drawer (web fonts or a two-line caption can be
+         taller than the pre-measured capH). If it still reaches the drawer, shrink the canvas by the overflow and re-check. */
+      if(!land && stageBottomEl && typeof stageBottomEl.getBoundingClientRect === "function" && drawerEl && typeof drawerEl.getBoundingClientRect === "function"){
+        for(var pass = 0; pass < 4; pass++){
+          var cb = stageBottomEl.getBoundingClientRect();
+          var dr = drawerEl.getBoundingClientRect();
+          if(!(cb.height > 0) || !(dr.height > 0) || !(dr.top > 0)) break;
+          var over = Math.ceil(cb.bottom - (dr.top - 12));
+          if(over <= 0) break;
+          if(dim[1] - over < STAGE_MIN_H) break;
+          availH -= over;
+          dim = containFit(cw, ch, availW, availH);
+          if(preview.style){ preview.style.width = dim[0] + "px"; preview.style.height = dim[1] + "px"; }
+        }
+      }
       preview.__fit = [Math.round(vh), Math.round(top), Math.round(capH), Math.round(drawerH), Math.round(availW), Math.round(availH)];
       placePhotoOverlays();
+      placeStageTop();
+      setToastTop();
     }catch(e){}
+  }
+  /* v17 #5: keep the compact toast just under the top chrome (never over the counter, caption or canvas bottom) */
+  function setToastTop(){
+    try{
+      var tb = (document.querySelector ? document.querySelector(".topbar") : null);
+      if(!tb || typeof tb.getBoundingClientRect !== "function") return;
+      var r = tb.getBoundingClientRect();
+      if(r && r.bottom > 20 && document.body && document.body.style && document.body.style.setProperty){
+        document.body.style.setProperty("--toast-top", Math.round(r.bottom + 6) + "px");
+      }
+    }catch(e){}
+  }
+  /* v17 #9: a top-corner date stamp (tl/tr) moves the source chip + ratio badge row below the stamp ink — measured from the
+     painted stamp box, so it holds in expanded and collapsed drawer states alike (the old fixed 54px offset overlapped on collapse) */
+  function placeStageTop(){
+    var el = $("stageTop"); if(!el) return;
+    var inOrig = state.mode === "original";
+    var topStamp = !!(inOrig && stampActive() && state.stampPos.charAt(0) === "t");
+    var off = topStamp ? 54 : 12;
+    try{
+      if(topStamp && preview && preview.__stampBox && typeof preview.getBoundingClientRect === "function" && preview.height > 0 && stageEl && typeof stageEl.getBoundingClientRect === "function"){
+        var cr = preview.getBoundingClientRect(), sr = stageEl.getBoundingClientRect();
+        if(cr.height > 0 && sr.height > 0){
+          var sy = cr.height / preview.height;
+          var bottom = (cr.top - sr.top) + (preview.__stampBox.y + preview.__stampBox.h) * sy;
+          var maxOff = Math.max(12, Math.floor(sr.height - 44));
+          off = Math.min(Math.max(12, Math.ceil(bottom + 8)), maxOff);
+        }
+      }
+    }catch(e){}
+    el.style.top = off + "px";
+    try{ el.setAttribute("data-stamp-top", topStamp ? "1" : "0"); }catch(e){}
   }
   function syncDrawerH(){
     fitStage();
@@ -3689,8 +3850,7 @@
   }
   function placeOverlays(){
     var inOrig = state.mode === "original";
-    var top = inOrig && stampActive() && state.stampPos.charAt(0) === "t";
-    $("stageTop").style.top = top ? "54px" : "12px";
+    placeStageTop();
     var g = $("guide"), m = $("vfMarks");
     /* v15: hide the guide in framed modes AND while 원본 보기 (compare) is on; it hugs the photo rect via placePhotoOverlays() */
     /* v16 QA#3: 가이드 끄기 also hides the guide box together with the corner brackets */
@@ -3717,10 +3877,63 @@
     if(cb){ cb.setAttribute("aria-pressed", on ? "true" : "false"); cb.setAttribute("aria-disabled", state.unlocked ? "false" : "true"); }
     placeOverlays();
   }
+  /* v17 #2: a fixed frame (story / instant / strip / contact) locks the aspect — dim + disable the ratio chips and say why */
+  function stampModeHintText(){
+    var m = state.mode;
+    if(m === "story") return t("stampModeHintStory");
+    if(m === "polaroid") return t("stampModeHintInstant");
+    if(m === "strip") return t("stampModeHintStrip");
+    return t("stampModeHintContact");
+  }
+  function syncRatioLock(){
+    var locked = state.mode !== "original";
+    var wrap = $("ratios");
+    if(wrap){
+      Array.prototype.forEach.call(wrap.querySelectorAll("button"), function(b){
+        if(locked){ b.setAttribute("disabled", "disabled"); b.setAttribute("aria-disabled", "true"); }
+        else { b.removeAttribute("disabled"); b.removeAttribute("aria-disabled"); }
+      });
+      wrap.classList.toggle("is-locked", locked);
+    }
+    var hint = $("ratioLockHint");
+    if(hint){
+      if(locked){
+        var modeName = t(state.mode === "story" ? "fmStory" : state.mode === "polaroid" ? "fmPolaroid" : state.mode === "strip" ? "fmStrip" : "fmContact");
+        var r = $("aspectBadge") ? $("aspectBadge").textContent : "";
+        hint.textContent = t("ratioLockHint", { mode: modeName, r: r });
+        hint.hidden = false;
+      }else{ hint.hidden = true; hint.textContent = ""; }
+    }
+  }
+  /* v17 #3: in a framed mode the stamp position / style / side note are ignored — say what the frame prints instead and dim the dead controls */
+  function syncStampModeHint(){
+    var framed = state.mode !== "original";
+    var hint = $("stampModeHint");
+    if(hint){
+      if(framed){ hint.textContent = stampModeHintText(); hint.hidden = false; }
+      else { hint.hidden = true; hint.textContent = ""; }
+    }
+    var card = $("stampCard");
+    if(card) card.classList.toggle("mode-frame", framed);
+    var ids = ["stampStyles", "stampPos"];
+    for(var i = 0; i < ids.length; i++){
+      var el = $(ids[i]); if(!el) continue;
+      el.classList.toggle("mode-off", framed);
+      el.setAttribute("aria-disabled", framed ? "true" : "false");
+    }
+    try{
+      var noteWrap = document.querySelector ? document.querySelector("#stampCard .stamp-note") : null;
+      if(noteWrap){ noteWrap.classList.toggle("mode-off", framed); noteWrap.setAttribute("aria-disabled", framed ? "true" : "false"); }
+      var swWrap = document.querySelector ? document.querySelector("#stampCard .stamp-head .switch") : null;
+      if(swWrap){ swWrap.classList.toggle("mode-off", framed); swWrap.setAttribute("aria-disabled", framed ? "true" : "false"); }
+    }catch(e){}
+  }
   /* one entry point: frame mode / ratio / stamp / lock changes all flow through here */
   function syncFrameState(){
     syncAspectBadge();
     syncStampUI();
+    syncRatioLock();
+    syncStampModeHint();
     fitStage();
     syncCamOverlay();
   }
@@ -4256,6 +4469,11 @@
       b.querySelector(".fname").innerHTML='<span class="fname-txt">'+esc(nm)+'</span>'+(locked?'<span class="pro-tag">PRO</span>':"");
     });
   }
+  /* v17 #10: the instant-frame handwriting placeholder shows TODAY's date (was a hard-coded past holiday date) */
+  function todayDot(){
+    var d = new Date();
+    return d.getFullYear() + "." + String(d.getMonth()+1).padStart(2,"0") + "." + String(d.getDate()).padStart(2,"0");
+  }
   /* ---------- language ---------- */
   function syncText(){
     renderFilterNames();
@@ -4265,6 +4483,7 @@
     $("proStatus").textContent=state.unlocked?t("proStatusUnlocked"):t("proStatusLocked");
     $("previewUnlockBtn").textContent=state.unlocked?t("previewUnlockOff"):t("previewUnlockOn");
     $("srcLabel").textContent=t(state.srcLabelKey||"srcSample");
+    if($("polNote")) $("polNote").setAttribute("placeholder", t("polNotePh", {d: todayDot()}));
     drawPresets();
     updateCutStatus();
     updateContactStatus();
@@ -4289,7 +4508,7 @@
       el.setAttribute("aria-label",t(el.getAttribute("data-i18n-aria")));
     });
     Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-ph]"),function(el){
-      el.setAttribute("placeholder",t(el.getAttribute("data-i18n-ph")));
+      el.setAttribute("placeholder",t(el.getAttribute("data-i18n-ph"), {d: todayDot()}));
     });
     Array.prototype.forEach.call(document.querySelectorAll("#langPill button"),function(b){
       b.setAttribute("aria-pressed", b.getAttribute("data-lang")===l?"true":"false");
@@ -4372,6 +4591,14 @@
   }catch(e){}
 
   applyLang(lang);
+
+  /* v17 #12: web fonts (Pretendard / IBM Plex Mono) can land after the first fitStage — re-fit when they are ready so the
+     caption/counter row never slips under the expanded drawer and the canvas takes the true available height */
+  try{
+    if(document.fonts && document.fonts.ready && typeof document.fonts.ready.then === "function"){
+      document.fonts.ready.then(function(){ try{ syncDrawerH(); }catch(e){} });
+    }
+  }catch(e){}
 
     if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
     window.addEventListener("load", function(){

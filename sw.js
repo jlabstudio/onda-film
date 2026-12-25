@@ -1,4 +1,4 @@
-/* ONDA Film Service Worker — offline cache (ondafilm-v9)
+/* ONDA Film Service Worker — offline cache (ondafilm-v10)
  * v7: Network-first for HTML/navigation (so updates appear IMMEDIATELY, never stuck on stale cache).
  *     Removes ignoreSearch:true so cache-busting query strings always fetch fresh.
  * - Only handles same-origin GET requests (GitHub Pages).
@@ -6,7 +6,7 @@
  * - Offline: serves the cached app when network fails.
  * - Cross-origin font/CDN requests are left to the network (never cached).
  */
-const CACHE_NAME = "ondafilm-v9";
+const CACHE_NAME = "ondafilm-v10";
 const PRECACHE_URLS = [
   "./",
   "./index.html",

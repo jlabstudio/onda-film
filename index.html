@@ -640,7 +640,10 @@
       <span class="brand-tag" data-i18n="brandTag">오늘을 필름으로 남기다</span>
     </div>
     <div class="top-right">
-      <button type="button" class="help-btn" id="tutHelpBtn" aria-label="사용법 다시 보기" data-i18n-aria="tutHelpAria">?</button>
+      <button type="button" class="chrome-btn" id="tutHelpBtn" aria-label="사용법 다시 보기" data-i18n-aria="tutHelpAria">
+        <span class="chrome-lbl" data-i18n="tutHelpLabel">도움말</span>
+        <i class="chrome-ico" aria-hidden="true" style="font-style:normal;font-weight:800;font-size:16px;line-height:1;">?</i>
+      </button>
       <button type="button" class="chrome-btn shelf-sfx" id="sfxBtn" aria-pressed="true" aria-label="셔터 소리 켜기 끄기" data-i18n-aria="sfxAria">
         <span class="chrome-lbl" data-i18n="sfxLabel">소리</span>
         <i class="chrome-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></i>
@@ -1390,7 +1393,7 @@ ONDA Film은 복잡한 보정 없이, 필터 하나로 그날의 분위기를 �
       shuffleLabel:"랜덤 감성", shuffleAria:"랜덤 감성: 카메라·필터·그레인 섞기",
       timerAria:"셀프 타이머", timerOff:"끄기",
       resetAdj:"초기화",
-      tutAria:"쉽게 따라 하는 3단계 사용법", tutHelpAria:"사용법 다시 보기", tutSkip:"건너뛰기", tutNext:"다음", tutStart:"시작하기",
+      tutAria:"쉽게 따라 하는 3단계 사용법", tutHelpAria:"사용법 다시 보기", tutHelpLabel:"도움말", tutSkip:"건너뛰기", tutNext:"다음", tutStart:"시작하기",
       tut1Title:"1. 카메라 고르기", tut1Body:"아래 진열대에서 ONDA M1 · CCD 04 · GOLD 800 · NIGHT 16 · INST SQ · BOOTH 4 · MONO 400 · PASTEL P 중 하나를 탭하세요. 필름 톤과 뷰파인더 분위기가 바로 바뀌어요.",
       tut2Title:"2. 사진 찍기 / 올리기", tut2Body:"카메라 버튼으로 바로 찍거나, 사진 올리기로 갤러리에서 고르세요. 샘플 사진으로 먼저 해봐도 돼요.",
       tut3Title:"3. 프레임 고르고 저장·공유", tut3Body:"원본 · 9:16 스토리 · 즉석 프레임 · 4컷 스트립 중 프레임을 고르고, 사진 저장이나 바로 공유를 누르면 끝!",
@@ -1493,7 +1496,7 @@ ONDA Film은 복잡한 보정 없이, 필터 하나로 그날의 분위기를 �
       shuffleLabel:"Random vibe", shuffleAria:"Random vibe: mix camera, filter and grain",
       timerAria:"Self-timer", timerOff:"OFF",
       resetAdj:"Reset",
-      tutAria:"Quick 3-step guide", tutHelpAria:"Show the guide again", tutSkip:"Skip", tutNext:"Next", tutStart:"Start",
+      tutAria:"Quick 3-step guide", tutHelpAria:"Show the guide again", tutHelpLabel:"Help", tutSkip:"Skip", tutNext:"Next", tutStart:"Start",
       tut1Title:"1. Pick a camera body", tut1Body:"Tap ONDA M1 · CCD 04 · GOLD 800 · NIGHT 16 · INST SQ · BOOTH 4 · MONO 400 · PASTEL P in the shelf below. The film tone and viewfinder feel switch instantly.",
       tut2Title:"2. Shoot or upload a photo", tut2Body:"Hit Camera to shoot right away, or Upload photo to pick from your gallery. The sample photo works too.",
       tut3Title:"3. Pick a frame, save & share", tut3Body:"Choose Original, 9:16 Story, Instant Frame, or 4-Cut Strip, then tap Save photo or Share.",
@@ -1596,7 +1599,7 @@ ONDA Film은 복잡한 보정 없이, 필터 하나로 그날의 분위기를 �
       shuffleLabel:"ランダム", shuffleAria:"ランダム気分：カメラ・フィルター・粒子をシャッフル",
       timerAria:"セルフタイマー", timerOff:"オフ",
       resetAdj:"リセット",
-      tutAria:"かんたん3ステップガイド", tutHelpAria:"使い方をもう一度見る", tutSkip:"スキップ", tutNext:"次へ", tutStart:"はじめる",
+      tutAria:"かんたん3ステップガイド", tutHelpAria:"使い方をもう一度見る", tutHelpLabel:"ヘルプ", tutSkip:"スキップ", tutNext:"次へ", tutStart:"はじめる",
       tut1Title:"1. カメラを選ぶ", tut1Body:"下の棚で ONDA M1・CCD 04・GOLD 800・NIGHT 16・INST SQ・BOOTH 4・MONO 400・PASTEL P のどれかをタップ。フィルムの色味とファインダーの雰囲気がすぐに変わります。",
       tut2Title:"2. 撮る / 写真を選ぶ", tut2Body:"カメラボタンでその場で撮影、または写真をアップロードでギャラリーから選びます。サンプル写真で試してもOK。",
       tut3Title:"3. フレームを選んで保存・共有", tut3Body:"オリジナル・9:16ストーリー・インスタント・4コマから選んで、写真を保存か共有を押せば完成！",
@@ -1699,7 +1702,7 @@ ONDA Film은 복잡한 보정 없이, 필터 하나로 그날의 분위기를 �
       shuffleLabel:"隨機", shuffleAria:"隨機氛圍：隨機組合相機、濾鏡與顆粒",
       timerAria:"自拍計時", timerOff:"關閉",
       resetAdj:"重設",
-      tutAria:"3 步驟快速上手", tutHelpAria:"再看一次使用說明", tutSkip:"跳過", tutNext:"下一步", tutStart:"開始",
+      tutAria:"3 步驟快速上手", tutHelpAria:"再看一次使用說明", tutHelpLabel:"說明", tutSkip:"跳過", tutNext:"下一步", tutStart:"開始",
       tut1Title:"1. 選擇相機", tut1Body:"在下方展示架點選 ONDA M1、CCD 04、GOLD 800、NIGHT 16、INST SQ、BOOTH 4、MONO 400、PASTEL P 其中一台，底片色調與觀景窗氛圍立刻切換。",
       tut2Title:"2. 拍照或上傳照片", tut2Body:"按「相機」直接拍攝，或用「上傳照片」從相簿挑選。也可以先用範例照片試試看。",
       tut3Title:"3. 挑選邊框並儲存・分享", tut3Body:"選擇原圖、9:16 限時動態、即影即有框或四格膠片，再按「儲存照片」或「分享」就完成了！",
@@ -1802,7 +1805,7 @@ ONDA Film은 복잡한 보정 없이, 필터 하나로 그날의 분위기를 �
       shuffleLabel:"Aleatorio", shuffleAria:"Ambiente aleatorio: mezcla cámara, filtro y grano",
       timerAria:"Temporizador", timerOff:"OFF",
       resetAdj:"Restablecer",
-      tutAria:"Guía rápida de 3 pasos", tutHelpAria:"Ver la guía otra vez", tutSkip:"Saltar", tutNext:"Siguiente", tutStart:"Empezar",
+      tutAria:"Guía rápida de 3 pasos", tutHelpAria:"Ver la guía otra vez", tutHelpLabel:"Ayuda", tutSkip:"Saltar", tutNext:"Siguiente", tutStart:"Empezar",
       tut1Title:"1. Elige una cámara", tut1Body:"Toca ONDA M1, CCD 04, GOLD 800, NIGHT 16, INST SQ, BOOTH 4, MONO 400 o PASTEL P en el estante de abajo. El tono de película y el visor cambian al instante.",
       tut2Title:"2. Haz una foto o sube una", tut2Body:"Pulsa Cámara para disparar al momento o Subir foto para elegir de tu galería. La foto de ejemplo también sirve.",
       tut3Title:"3. Elige marco, guarda y comparte", tut3Body:"Elige Original, 9:16 Historia, Instantánea o Tira de 4, y pulsa Guardar foto o Compartir.",

@@ -41,7 +41,7 @@
     -webkit-font-smoothing:antialiased;
   }
   button{font-family:inherit;cursor:pointer;color:inherit;}
-  .app{max-width:560px;margin:0 auto;padding:10px 12px calc(var(--drawer-h, 320px) + 26px);}
+  .app{max-width:560px;margin:0 auto;padding:10px 12px calc(var(--drawer-h, 360px) + 20px);}
 
   /* ---------- leather-body top chrome ---------- */
   .topbar{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 8px;padding:2px 2px 10px;min-width:0;}
@@ -83,10 +83,10 @@
   .stage{position:relative;border-radius:21px;overflow:hidden;background:#050505;display:flex;align-items:center;justify-content:center;
     box-shadow:inset 0 0 0 1px rgba(0,0,0,.9), inset 0 2px 14px rgba(0,0,0,.7);}
   .stage canvas{display:block;width:auto;height:auto;max-width:100%;
-    max-height:max(190px, calc(100dvh - 178px - var(--drawer-h, 320px)));margin:0 auto;
+    max-height:max(150px, calc(100dvh - 186px - var(--drawer-h, 360px)));margin:0 auto;
     touch-action:manipulation;user-select:none;-webkit-user-select:none;min-width:0;}
-  .stage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:86px;pointer-events:none;z-index:1;
-    background:linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.6));}
+  .stage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:48px;pointer-events:none;z-index:1;
+    background:linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.34));}
   .guide{position:absolute;inset:0;pointer-events:none;z-index:2;}
   .guide svg{width:100%;height:100%;display:block;}
   .stage-top{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:center;align-items:flex-start;pointer-events:none;z-index:3;}
@@ -100,11 +100,13 @@
     border:1.5px solid rgba(255,255,255,.82);background:rgba(10,8,6,.3);backdrop-filter:blur(4px);
     font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.06em;color:#fff;
     text-shadow:0 1px 3px rgba(0,0,0,.85);}
-  .stage-bottom{position:absolute;left:12px;right:12px;bottom:10px;display:flex;justify-content:space-between;align-items:flex-end;gap:8px;pointer-events:none;z-index:3;}
-  .filter-name{font-size:15px;font-weight:800;letter-spacing:.01em;text-shadow:0 2px 10px rgba(0,0,0,.7);}
-  .filter-name small{display:block;font-size:11px;font-weight:600;color:rgba(255,255,255,.78);margin-top:2px;}
-  .hold-hint{font-size:11px;font-weight:600;color:rgba(255,255,255,.88);background:rgba(10,8,6,.45);
-    padding:5px 9px;border-radius:999px;backdrop-filter:blur(6px);text-align:right;}
+  /* caption strip BELOW the viewfinder: filter name, camera HUD and PRO hint never cover the date stamp */
+  .vf-caption{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;padding:0 4px;min-width:0;}
+  .vf-caption .vf-left{display:flex;flex-direction:column;gap:6px;align-items:flex-start;min-width:0;}
+  .filter-name{font-size:15px;font-weight:800;letter-spacing:.01em;}
+  .filter-name small{display:block;font-size:11px;font-weight:600;color:var(--sub);margin-top:2px;}
+  .hold-hint{font-size:11px;font-weight:600;color:var(--amber2);background:rgba(240,160,90,.12);border:1px solid rgba(240,160,90,.32);
+    padding:5px 9px;border-radius:999px;text-align:right;flex:none;max-width:52%;}
   .hold-hint[hidden]{display:none;}
 
   /* ---------- viewfinder chrome tied to the selected camera body ---------- */
@@ -144,7 +146,7 @@
 
   /* ---------- bottom-sheet control drawer ---------- */
   .drawer{position:fixed;left:0;right:0;bottom:0;margin:0 auto;width:100%;max-width:560px;z-index:40;
-    display:flex;flex-direction:column;max-height:80dvh;
+    display:flex;flex-direction:column;max-height:min(58dvh, 520px);min-height:0;
     background:linear-gradient(180deg, rgba(38,34,31,.975) 0%, rgba(28,26,24,.985) 42%, rgba(19,17,16,.992) 100%);
     border:1px solid rgba(255,255,255,.08);border-bottom:none;border-radius:26px 26px 0 0;
     box-shadow:inset 0 1px 0 rgba(255,228,196,.16), 0 -2px 0 rgba(0,0,0,.35), 0 -20px 48px rgba(0,0,0,.58);
@@ -158,18 +160,22 @@
     background:linear-gradient(90deg,transparent,rgba(255,224,190,.34),transparent);}
   .drawer-head{flex:none;display:flex;align-items:stretch;justify-content:center;width:100%;padding:4px 0 0;
     touch-action:none;overscroll-behavior:contain;user-select:none;-webkit-user-select:none;cursor:grab;}
-  .drawer-handle{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;padding:12px 0 10px;
+  .drawer-handle{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:100%;min-height:44px;padding:8px 0 8px;
     background:none;border:none;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;}
   .drawer.dragging .drawer-head,.drawer.dragging .drawer-handle{cursor:grabbing;}
   .handle-pill{display:block;width:42px;height:5px;border-radius:99px;background:rgba(255,255,255,.3);box-shadow:0 1px 0 rgba(0,0,0,.55);transition:background .15s, transform .15s;}
   .drawer.dragging .handle-pill{background:rgba(255,210,154,.75);transform:scaleX(1.15);}
+  .handle-hint{display:flex;align-items:center;justify-content:center;gap:4px;font-size:11px;font-weight:800;letter-spacing:.02em;color:var(--amber2);line-height:1.1;white-space:nowrap;}
+  .handle-caret{width:13px;height:13px;flex:none;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s ease;}
+  .drawer.collapsed .handle-hint-open{display:none;}
+  .drawer:not(.collapsed) .handle-hint-close{display:none;}
+  .drawer:not(.collapsed) .handle-caret{transform:rotate(180deg);}
   .drawer.collapsed .shelf,.drawer.collapsed .drawer-tabs,.drawer.collapsed .drawer-panes{display:none;}
   .drawer.collapsed .drawer-head{padding:2px 0 0;}
-  .drawer.collapsed .drawer-handle{padding:10px 0 8px;min-height:44px;}
+  .drawer.collapsed .drawer-handle{padding:8px 0 6px;min-height:44px;}
   .drawer.collapsed .drawer-body{padding-bottom:6px;}
-  .drawer-body{padding:0 12px 10px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;display:flex;flex-direction:column;gap:7px;}
+  .drawer-body{flex:1 1 auto;min-height:0;padding:0 12px 10px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:none;display:flex;flex-direction:column;gap:7px;-webkit-overflow-scrolling:touch;}
   .drawer-body::-webkit-scrollbar{display:none;}
-  .drawer.has-pane .shelf{display:none;}
 
   /* ---------- camera shelf (8 bodies, 2 rows x 4) ---------- */
   .shelf{background:none;border:none;border-radius:0;padding:0;margin:0;min-width:0;}
@@ -252,7 +258,9 @@
   .fbtn{background:none;border:none;padding:0;text-align:center;min-height:44px;min-width:0;}
   .fbtn .thumb{display:block;border-radius:12px;overflow:hidden;border:2px solid transparent;transition:border-color .15s,transform .1s;background:#000;position:relative;}
   .fbtn canvas{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;}
-  .fbtn .fname{display:block;margin-top:5px;font-size:10.5px;font-weight:600;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .fbtn .fname{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:1px 4px;margin-top:5px;font-size:10.5px;font-weight:600;color:var(--sub);white-space:normal;overflow:visible;line-height:1.25;min-width:0;}
+  .fbtn .fname .fname-txt{min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .fbtn .fname .pro-tag{flex:none;white-space:nowrap;}
   .fbtn[aria-pressed="true"] .thumb{border-color:var(--amber);transform:translateY(-2px);box-shadow:0 6px 16px rgba(240,160,90,.25);}
   .fbtn[aria-pressed="true"] .fname{color:var(--text);font-weight:800;}
 
@@ -312,6 +320,9 @@
   .switch .track::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .18s;}
   .switch input:checked + .track{background:var(--amber);}
   .switch input:checked + .track::after{left:25px;}
+  .switch input:disabled + .track{opacity:.42;}
+  .switch input:disabled{cursor:not-allowed;pointer-events:none;}
+  .stamp-card.locked .stamp-head .switch{opacity:.6;}
   .stamp-body{display:grid;grid-template-columns:1fr auto;gap:6px 18px;align-items:start;}
   .pos-grid{display:grid;grid-template-columns:repeat(2,34px);grid-template-rows:repeat(2,34px);gap:5px;}
   .pos-btn{border-radius:9px;border:1px solid var(--line);background:var(--card);position:relative;padding:0;min-height:34px;}
@@ -329,7 +340,8 @@
     background:rgba(10,8,6,.72);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;}
   .lock-badge svg{width:11px;height:11px;stroke:var(--amber2);}
   body.unlocked .lock-badge{display:none;}
-  .pro-tag{font-size:10px;font-weight:800;letter-spacing:.06em;color:var(--ink);
+  .pro-tag{display:inline-flex;align-items:center;justify-content:center;flex:none;white-space:nowrap;line-height:1.15;
+    font-size:10px;font-weight:800;letter-spacing:.06em;color:var(--ink);
     background:linear-gradient(180deg,var(--amber2),var(--amber));border-radius:6px;padding:2px 6px;vertical-align:2px;}
   .pro-card{background:linear-gradient(135deg,#302214,#261b11 60%,#1d1712);border:1px solid rgba(255,154,60,.32);}
   .pro-card h2{margin-bottom:6px;}
@@ -375,37 +387,16 @@
   .sheet .btn{width:100%;margin-top:12px;}
   .sheet .fine{margin:12px 0 0;font-size:12px;color:var(--sub);text-align:center;line-height:1.5;}
 
-  /* ---------- store / handoff ---------- */
-  .store{margin-top:18px;}
-  .store .card{padding:18px 16px;border-radius:20px;background:rgba(24,22,20,.9);}
-  .brand-row{display:flex;gap:16px;align-items:center;flex-wrap:wrap;}
-  .app-icon img{width:100%!important;height:100%!important;object-fit:cover!important;display:block!important;}
-  .app-icon{width:96px;height:96px;border-radius:24px;flex:none;overflow:hidden;
-    box-shadow:0 14px 34px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.1);}
-  .app-icon.sm{width:48px;height:48px;border-radius:12px;}
-  .app-icon svg{display:block;width:100%;height:100%;}
-  .brand-row h3{margin:0;font-size:24px;font-weight:800;}
-  .brand-row .tag{margin:4px 0 0;color:var(--amber2);font-weight:700;font-size:14.5px;}
-  .brand-row .desc{margin:7px 0 0;color:var(--sub);font-size:13.5px;line-height:1.6;max-width:560px;}
-  .store h4{margin:22px 0 9px;font-size:14px;font-weight:800;display:flex;justify-content:space-between;align-items:center;gap:10px;}
-  .store h4:first-of-type{margin-top:18px;}
-  .copy-btn{min-height:36px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);
-    background:var(--card);font-size:12.5px;font-weight:700;color:var(--amber2);flex:none;}
-  .copy-box{background:#171310;border:1px solid var(--line);border-radius:14px;padding:13px 15px;
-    font-size:13.5px;line-height:1.65;white-space:pre-wrap;word-break:keep-all;margin:0;font-family:inherit;}
-  .meta-grid{display:grid;grid-template-columns:1fr;gap:9px;}
-  @media(min-width:700px){.meta-grid{grid-template-columns:1fr 1fr;}}
-  .meta-item{background:#171310;border:1px solid var(--line);border-radius:14px;padding:12px 15px;font-size:13.5px;line-height:1.55;}
-  .meta-item b{display:block;font-size:12px;color:var(--sub);margin-bottom:3px;font-weight:700;}
-  .check-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px;font-size:13.5px;line-height:1.6;}
-  .check-list li{padding-left:24px;position:relative;color:var(--text);}
-  .check-list li::before{content:"";position:absolute;left:2px;top:7px;width:9px;height:9px;border-radius:3px;
-    border:2px solid var(--amber);box-sizing:border-box;}
-  .check-list small{color:var(--sub);}
-  .store-privacy{margin:18px 0 0;font-size:13px;}
-  .store-privacy:empty{display:none;}
-  .store-privacy a{color:var(--amber2);font-weight:700;text-decoration:none;}
+  /* ---------- compact consumer footer (privacy link only — no store copy / checklist) ---------- */
+  .app-foot{margin:16px 2px 0;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;}
+  .app-foot .foot-note{margin:0;font-size:11.5px;line-height:1.5;color:var(--sub);}
+  .app-foot .app-privacy{margin:0;font-size:12.5px;}
+  .app-foot .app-privacy:empty{display:none;}
+  .app-foot .app-privacy a{color:var(--amber2);font-weight:700;text-decoration:none;}
 
+  /* ---------- pulse feedback for empty preset slot ---------- */
+  @keyframes presetPulse{0%{box-shadow:0 0 0 0 rgba(240,160,90,.75);transform:scale(1);}35%{box-shadow:0 0 0 5px rgba(240,160,90,.28);transform:scale(1.03);}100%{box-shadow:0 0 0 0 rgba(240,160,90,0);transform:scale(1);}}
+  .preset-slots .btn.pulse,.preset-save.pulse{animation:presetPulse .6s ease;}
   /* ---------- live camera overlay: pebbled-leather body + framed viewfinder + retro deck ---------- */
   body.cam-open{overflow:hidden;background:#131110;}
   body.cam-open .app, body.cam-open .drawer{display:none !important;pointer-events:none !important;}
@@ -474,15 +465,16 @@
   .cam-screenflash.go{animation:camScreenFlash .18s ease-out;}
   @keyframes camScreenFlash{0%{opacity:0}12%{opacity:.97}70%{opacity:.9}100%{opacity:0}}
   /* black retro control strip right under the viewfinder */
-  .cam-ctrl{flex:none;display:flex;align-items:center;justify-content:space-between;gap:2px;width:100%;max-width:448px;overflow:hidden;
-    padding:5px 8px;border-radius:14px;background:linear-gradient(180deg,#0e0d0c 0%,#060606 55%,#0b0a09 100%);
+  .cam-ctrl{flex:none;display:flex;align-items:center;justify-content:space-between;gap:2px;width:100%;max-width:448px;
+    padding:5px 6px;border-radius:14px;background:linear-gradient(180deg,#0e0d0c 0%,#060606 55%,#0b0a09 100%);
     border:1px solid rgba(255,255,255,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.09), 0 8px 18px rgba(0,0,0,.5);}
   .cam-timer-row{flex:none;display:flex;gap:1px;padding:2px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);}
-  .cam-tchip{min-height:28px;padding:0 7px;border-radius:999px;border:none;background:transparent;
+  .cam-tchip{min-height:34px;min-width:34px;padding:0 9px;border-radius:999px;border:none;background:transparent;
     color:rgba(255,255,255,.82);font-size:10.5px;font-weight:800;letter-spacing:.01em;line-height:1;}
   .cam-tchip[aria-pressed="true"]{background:var(--cam-rim,#f0a05a);color:#1b1206;}
   .cam-cbtn{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
-    width:34px;height:38px;flex:none;background:none;border:none;border-radius:10px;padding:0;color:#dcd3c6;}
+    width:40px;height:44px;flex:none;background:none;border:none;border-radius:11px;padding:0;color:#dcd3c6;}
+  .cam-cbtn:disabled{opacity:.4;}
   .cam-cbtn svg{width:19px;height:19px;display:block;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
   .cam-cbtn .cam-cbtn-state{font-family:"IBM Plex Mono",monospace;font-size:7.5px;font-weight:700;letter-spacing:.04em;line-height:1;}
   .cam-cbtn[aria-pressed="true"]{color:var(--cam-rim,#ffc790);background:rgba(255,255,255,.10);}
@@ -550,9 +542,9 @@
   @keyframes splashGleam{0%{opacity:.9;transform:scale(.72)}70%{opacity:.25}100%{opacity:0;transform:scale(1.45)}}
   @keyframes splashUp{0%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:translateY(0)}}
 
-  .toast{position:fixed;left:50%;bottom:calc(var(--drawer-h, 320px) + 18px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+  .toast{position:fixed;left:50%;bottom:calc(var(--drawer-h, 360px) + 16px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
     transform:translate(-50%,16px);background:#f5efe6;color:#1c1712;font-size:14px;font-weight:700;
-    padding:12px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:88vw;text-align:center;
+    padding:12px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:10001;max-width:88vw;text-align:center;
     box-shadow:0 14px 34px rgba(0,0,0,.45);}
   .toast.show{opacity:1;transform:translate(-50%,0);}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);}
@@ -573,16 +565,19 @@
     .help-btn{width:30px;height:30px;font-size:13px;}
     .lang-pill{padding:2px;flex:0 1 auto;}
     .lang-pill button{min-height:24px;padding:0 6px;font-size:10px;}
-    .stage-col{grid-column:1;min-width:0;gap:0;}
+    .stage-col{grid-column:1;min-width:0;gap:6px;}
     .stage-frame{padding:5px;border-radius:20px;}
     .stage{border-radius:16px;}
-    .stage canvas{max-height:calc(100dvh - 92px);}
+    .stage canvas{max-height:calc(100dvh - 128px);}
     .stage-top{top:8px;left:8px;right:8px;}
-    .stage-bottom{left:8px;right:8px;bottom:7px;}
+    .vf-caption{padding:0 2px;}
+    .vf-caption .vf-left{gap:2px;}
+    .vf-caption .vf-hud{display:none;}
+    .hold-hint{display:none;}
     .vf-marks{inset:5px;border-radius:12px;}
     .filter-name{font-size:12.5px;}
     .filter-name small{font-size:10px;}
-    .store{display:none;}
+    .app-foot{display:none;}
     .drawer{left:auto;right:0;top:0;bottom:0;margin:0;transform:none;width:40%;min-width:215px;max-width:360px;max-height:none;height:100dvh;
       border-radius:22px 0 0 22px;border-bottom:1px solid rgba(255,255,255,.08);border-right:none;padding-bottom:0;
       box-shadow:inset 1px 0 0 rgba(255,228,196,.14), -16px 0 40px rgba(0,0,0,.5);
@@ -619,8 +614,8 @@
     .cam-screen{border-radius:13px;}
     .cam-timer{font-size:64px;}
     .cam-ctrl{padding:4px 6px;gap:1px;}
-    .cam-tchip{min-height:26px;padding:0 7px;font-size:10px;}
-    .cam-cbtn{height:36px;width:36px;}
+    .cam-tchip{min-height:32px;min-width:32px;padding:0 8px;font-size:10px;}
+    .cam-cbtn{height:40px;width:40px;}
     .cam-cbtn svg{width:17px;height:17px;}
     .cam-deck{flex:none;width:112px;grid-template-columns:1fr;grid-template-rows:auto auto auto;justify-items:center;align-items:center;gap:10px;
       padding:8px calc(8px + env(safe-area-inset-right,0px)) 8px 0;}
@@ -664,7 +659,7 @@
 
   <div class="stage-col">
     <div class="stage-frame">
-      <div class="stage" id="stage" data-cam="m1">
+      <div class="stage" id="stage" data-cam="m1" data-frame="original">
         <canvas id="preview" width="900" height="1200" aria-label="필터가 적용된 사진 미리보기" data-i18n-aria="previewAria"></canvas>
         <div class="guide" id="guide" aria-hidden="true"></div>
         <div class="vf-marks" id="vfMarks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -672,18 +667,18 @@
           <span class="chip" id="srcChip"><span class="dot"></span><span id="srcLabel" data-i18n="srcSample">샘플 사진</span></span>
           <span class="vf-aspect" id="aspectBadge" aria-hidden="true">3:4</span>
         </div>
-        <div class="stage-bottom" id="stageBottom">
-          <div class="vf-left">
-            <div class="vf-hud">
-              <span class="vf-rec" id="vfRec" aria-hidden="true"></span>
-              <span class="vf-model" id="camPill">M1</span>
-              <span class="vf-count" id="frameCounter" aria-label="필름 프레임 카운터">01 / 36</span>
-            </div>
-            <div class="filter-name"><span id="curFilterName">클래식 필름</span><small id="curFilterDesc">따뜻한 색감과 부드러운 그레인 · 길게 누르면 원본</small></div>
-          </div>
-          <span class="hold-hint" id="proPreview" hidden data-i18n="proPreview">PRO 미리보기 · 저장은 팩을 열어야 해요</span>
-        </div>
       </div>
+    </div>
+    <div class="vf-caption" id="stageBottom">
+      <div class="vf-left">
+        <div class="vf-hud">
+          <span class="vf-rec" id="vfRec" aria-hidden="true"></span>
+          <span class="vf-model" id="camPill">M1</span>
+          <span class="vf-count" id="frameCounter" aria-label="필름 프레임 카운터">01 / 36</span>
+        </div>
+        <div class="filter-name"><span id="curFilterName">클래식 필름</span><small id="curFilterDesc">따뜻한 색감과 부드러운 그레인 · 길게 누르면 원본</small></div>
+      </div>
+      <span class="hold-hint" id="proPreview" hidden data-i18n="proPreview">PRO 미리보기 · 저장은 팩을 열어야 해요</span>
     </div>
     <input class="sr" type="file" id="fileInput" accept="image/*" />
     <input class="sr" type="file" id="camInput" accept="image/*" capture="environment" />
@@ -695,6 +690,11 @@
     <div class="drawer-head" id="drawerHead">
       <button type="button" class="drawer-handle" id="drawerHandle" aria-expanded="true" aria-controls="drawerBody" aria-label="조절 서랍 접기 펼치기" data-i18n-aria="drawerHandleAria">
         <span class="handle-pill" aria-hidden="true"></span>
+        <span class="handle-hint" aria-hidden="true">
+          <span class="handle-hint-open" data-i18n="drawerHintOpen">탭해서 카메라 · 필터 펼치기</span>
+          <span class="handle-hint-close" data-i18n="drawerHintClose">탭해서 접기</span>
+          <svg class="handle-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>
+        </span>
       </button>
     </div>
     <div class="drawer-body" id="drawerBody">
@@ -1084,11 +1084,11 @@
         </section>
 
         <section class="pane" id="paneStamp" data-pane="stamp" role="tabpanel" aria-labelledby="tabStamp">
-          <section class="card" aria-label="날짜 스탬프" data-i18n-aria="stampAria">
+          <section class="card stamp-card" id="stampCard" aria-label="날짜 스탬프" data-i18n-aria="stampAria">
             <div class="stamp-head">
               <h2><span data-i18n="stampTitle" style="font-size:13px;font-weight:800;letter-spacing:.02em;color:var(--text)">날짜 스탬프</span> <span class="pro-tag">PRO</span></h2>
               <label class="switch" aria-label="날짜 스탬프 켜기 끄기" data-i18n-aria="stampSwitchAria">
-                <input type="checkbox" id="stampToggle" />
+                <input type="checkbox" id="stampToggle" role="switch" aria-checked="false" aria-label="날짜 스탬프 켜기 끄기" data-i18n-aria="stampSwitchAria" />
                 <span class="track"></span>
               </label>
             </div>
@@ -1166,77 +1166,10 @@
     </div>
   </section>
 
-  <section class="store" aria-label="앱 이름과 플레이스토어 등록 문구" data-i18n-aria="storeAria">
-    <div class="card">
-      <div class="brand-row">
-        <div class="app-icon" role="img" aria-label="ONDA Film 앱 아이콘: 클래식 레트로 레인지파인더 카메라" data-i18n-aria="iconAria">
-          <img class="" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwQDAwQEBAQFBQQFBwsHBwYGBw4KCggLEA4RERAOEA8SFBoWEhMYEw8QFh8XGBsbHR0dERYgIh8cIhocHRz/2wBDAQUFBQcGBw0HBw0cEhASHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBz/wAARCACgAKADASIAAhEBAxEB/8QAHAAAAQUBAQEAAAAAAAAAAAAABQIDBAYHCAEA/8QAVBAAAQMDAQQFBQwFBwgLAAAAAQIDBAAFEQYSITFBBxNRYXEUIoGx0QgVJTJCUnKRkqGiwSNTYuHwFiQ2VIKU0hcmNENjZJOVMzVFVXN0g4SywvH/xAAZAQADAQEBAAAAAAAAAAAAAAAAAQIEAwX/xAAnEQACAgIBAgcAAwEAAAAAAAAAAQIRAyExEiIEEzIzQVGBFGFxQv/aAAwDAQACEQMRAD8A5sJrzNfZrTdD6LjMxkXq9JBRxZYV8rvNW3RCVlc090e3rUSQ80wGIv6547KfR21bkdF1ngpHl95U44OKWUgD6zU++azedyywQ20ncEp3ACqi/cnnVEqWT6aVsdBxWj9Jt7uslL79sCmlaW0mOAk/8Sq+ZKz8o0kvq+cadhQeOmNKjlI+3SDpjS/+8fboGXlfONJL6u00BQbOmdMf7x9umzprTHLyj7dBS8o/KpJdV840CDCtOaaGceUfbptWntNjk/8AboOXlDmab61R5mmAYVYNODgH/t00qxaeHAPfboSp1XbSC4rtpAFF2Swcg99qortjs5+Ip0HxqEpwjnSesPbTAblWBkAlh4nuVQORHXGXsrGO/lR/rVDnTEgJfQQoUCAJryvZDSoyzzR6qbKqYFz0jaRdry0lwfoGvPX4dlX7Ul6LhDDR2WmxspA5VXNEgRbZLk/KcXsA9wH76RMeLjqjmuKdyZ1apJDC1lRyaSd9JzX21Vkn2aTXtfYoA8pJNLIpCqYhBNIJr0mkKNMR4o0gmlZzXmM0CE0hVO4pChQAyaSadUKbNACDSFUo02TQMiSkZGccKEPIMd3Y+SRtJ8KOO70mhNzA8jYd5oWUHwO+qW0S9M0awr2NPM4+U4s+qo7qsrNKtCvgCN9Nfrp2DCVc5zUVC0oW4cBSgSB9VZoOrb/s7yW0kRKfhw5FwlNRYrSnpLyghttHFRPACukNLe5ihohpe1PdttUgBTKYKlI2BjgrKDk/VRBr3OVssF4hXKLqFKxHc6zqH4i1pXv3DIUkjFNZFKLcNicXF1IyWb0I6itOn2bvdH4Nv23eqVEkLIeaOcZXgEAc9xJ7qp07S92tM+JCuEJyI/LWltnrvNC9ojBz2bwa621Fp+Xd0Bpm8Qm4xO0tl2I6U57ht+uqJqjoefvUuPKY1VGgdShKCW7a4skJxg5U95p3ZyKuL7bfJL1LXBQHugm8x2wp+6W9Cj8lCHF/fgVXrl0WXeEFkSYjmzvI85P5V0dY7lpy12VuBM1JZLi+2kpVKkunrFHtOXeNApmgGrvYZkVq+sBU0lxqe2y6pbaTwCSHMEemkmw0ZBb+h6bP0bbLs2I6ZdzCi0uXdWIrKBtlKMIUkqXtJBO4g7xuptfue9bpJyi0f8xR7KvfST0HjWlm0faYuojHjWCGITqn4+fKBuJcSkE7K8g8+GN+6tQQtMSKxGQ44tDLaWgtw5UoJSBk9pOMmqTYqMHtnufrwqO63cxHbkq2i3IYubRbRhPmhTZRlWVbshQwD3UF/wAhWsE42haP+YJ9la/0l3yfZ9JzZ1ufLchkBaSOfd4eFYpG6RdZzvMTPZCju3JX2/SpiJSug/VYHG0/39Pspk9CeqskZtWe6cn2VbNA3bU1w1FHau05DkNTbiihAUCSlGRxJ3UI90Rc5EbSUExpDzKjPbCuqcUjbGws4JSQcZAoi74B6Aq+hbVKeJtf99HsqK50O6mQd/vZ/fU+ystTbtRv2ZF1ak7MVxJXlU57aABI3jJ7KpidU3EubIkylZOBiU7/AIqb0Bvi+iTUqXWm1Jt46xWzt+WJ2U96jyHfUC59GWpLZ/0saO4jONtmQlYNEuiR+43Do81Adt+RK65ewkuqWR+hScAqO7meNaM7Kulw0yHW7FdnQwAVuNxisEc8FJOacV1bJlKtHOjuUhSTxG40IuZ+B3z811J9dTnnVtyHW3UqQsKOUqGCN9D7qfgKYf8AaIpoJfBoFpOLDF+k566KaYydQwiOTiScct4oJblH3gjY3Hacx9dbXpaa69bpzUR+1+8GyymKw1sB9KsjbLgA2tvjkqzk8N1Ym6hL9NS3OP4dWSlj3rtx/YT6qF3V8dWkZFSbi2ldrtbTpWlK0AEpUUnhyIqh33SkRUsKFxvSQeQuTuPXXLwXt2X4n1hlToI41Cmq62K+2nepbakgHmSDQM2CBEZdlPSb6+y0k5aanLUpXIAAntoBbrSxJjtLkv6hZdefLJaE9w9XzBVv3DGPrraZjlt/3PnSHOb2HNOMpaSAUgSGMpOO5e+utdA26Vp7Qem7RNaDMyDAaYdaSoKCVAbxkbj6Kc/knDQMIuN6P/v3DUmNp5lJymVcV4+fIUql/YIml0ntqPLYcfb2W5UiKreCuOvZUUkEFOewg76s8HR4W0l2TJfjpIyEbW06odoTy8TQDUGu9A6MJRcr5GakI3bEycVqP/po3U7ApGvrY8/oyTbrfGdfcDKWWmUDaWvGAOHPdWY2nRl9g7KnbNPC/lDqDu31qEnp86Opayhm929pZ3BQZcQPrxTzOp413ZU9ZLrHnI4kof2x68j01T2qEAdG2qexdg69b5LDbTDxUtxspCfM5nxrPPdHK2NExF53iejf/YXWkP6qkeUqim1TFvY37DqCFDtAUoH7qBartbesoLcK5aeuymGnUvJ6l5pCgoAjjk7sE04x6SW70ci23U11EHyASHDb1J2VtgcvZSVeRNSnVtghpTYSArjnnXR56NrGwMDTV+9Mpn2U3/k3sqjn+Tt9HjKZ9lFsZF6B3et0feEpPm+UunI/8sK6X6PcJ6P5Y/2SvVWF2kRdHRXYUWyXBhiQpalredQs7Sm9gE45DA3AVu/R82tfR9MISrPVK5d1dsGomfPycF6jcUnUs9JPyyQPSagXFW1p6Z9NHrrU9SSSGGG5y7eiwoD6pAc2evU5k7Ib+VtZxw787qyeSSdMyyr422jPjU/9MtPtRfrerFii/TX66iKdLchC0nCweI3H66fgq+A4v01+uoThG2ntzWCXol+m/H7kfwtr777jLe086fNGdpxRHroJMmPbRT1rv0g4Ru+sUVdOzGaO/wCKOBoDJCUuKWDg9pON/j+XdWTA9HoZ1stWhukO49H8+ZNYXKL0hnqQ40dpxo5zlIUQO0cQeee0ReNTPalujsxKJEdnYbZabdd88hIxtrwcZJycDOBgUG2usJSRw3bxjFKQA1jCCOO7l38N3qru5OqM6gurqJrEh5BP6d1OccXTv554/wACujeizSkPSVgVr3VMtTHVt+URWJDitlhvk8tJOCo/ITy48cYyXos0y1q7VkKHJSryJkGVK38WkfJ/tHZT4Gle6r6RpF1vSNJRndmFB2XZaUcHHT8VHgkcvCqwx65Wzn4ifSulfIC6W/dL37Wsl+FYn5FpsRJGW1YkSh85auKQewfdWFqW664p0nz1b1LUcqPiTvpTUd6TIZZZbU9KkKCGmxxUo1qtu6JIkCEJF8eVJnEZ6ltRDSe4Y3q8dw8eNd8mWOOk+X8GXHjlk4MpDq87n/O+nU233WfZ5SJMSQ6w+k5DrKihQ9I/OpOsbbFgzW0QWEIJBy3w/OgUR5QWW0ghQ4tq5+FUnavgTjTo6G0P0oNanbas9/KBKWdhqWAEhxR+SrklR7R5queONB9ZWOVpaUC0++uA6rCFlZ8xW/zSSe449PZWSxhsrStvOFcuFdGaPfZ1/o1yDcXNqQj+avuH4wVjLbvjw9Iorr7WOM3B9SMnafecO0p53t3LI34/jjXzsh1s+Y86QP21cv8A8++oK1PQpUiI+kIkRnFNLT2KSSD94p1Kxnf8bHAcf49VZXa0bk00NyluqRtLeWSkAfHNPxJ0tMZaUyX0pxwDquzxqFMc2gMYwBnHKn4p/mznhXXDycsyVFPnuHy9SiSVYG8nNFHVZ0xL+mj10Im5M9Q7hRd3+jMv6aPXWuBhnyXmGfgSN9JfrqE8rz07+dSYp+BIv0l+uoTh89PjWOXol+mvH7kfwtbqlCO1s4yUigEpzzyOHhuJ+6jDzhTFaTg4xyoFLxt7eBnHDu8TurFg4PRz8iQrqyFDHDtx3nhn6zmrz0d6LVry5iIMklxLSUdYlsrWQpWCtQIQlKUKUpRCsYGEkkCqAHNpWN5PLePz8BRi06gNibdbPlPk7pCiqMoB1tQBAWngDuJBGRkHiCK7qr2Z5XTo6d0Bo+Poi4akQjqVrSpqIHWJJfbOzlaglRQg8dkHI5VxjrSY5d9T3yc8oqW9NeOT2BZSPuArprob1fFvEK6xWnpTgjvNOKXJYDRUFJUMjzlE8N5OK5q1TBVAvt7iLHnR5r6D6HFflWvAl3UefmbtWQtJXCNbL6mTKSCN7aFE42N28+J4emtgt9/h35xUV2YhCABtKSoZKjwTnlwrn2aClrI4IdyfA1FdlOxnldU4tLbhCxsnGatRUcnmfNAskvL6EW7pObhovpaiEKLaACpJ3ZyeeaqTIU6yVZ/TM4UFcyn91WfR1liXzr3J7hK0nzSpW/6uZojL01HjRJDraChTmGmt/wAbmT4Yokm1bFjhrQLaaOWXQMB5CXMdh4GtY6JnHI95ucMEhEiAp3H7TagQfqUaoztnXDMGItP6dDCAoftKVnH3VpOgI4h6kuchQw3Cs761HvWtCE/fn6q4xfci2tMpXScyIXSDdVJ3ImJZl4xzcbST+IE0AQ8CBv3eOPCiXSzPTL13ICCD1EWMycfOS2CfXVeivDZAJA5nfg/XRmXczrgfYic8rKTx+vlw/j21KiHEVzvHOoDpHEfeeNTI2+Ks4xu/j1UsPJWbgqMoZnq8BRZ7+jUsftooRJ/05XgKLvb9NS/po9da4cGGfJcIx+BY30l+uobh85PjUpg/A8X6S/XUNR89Oe2scvRL9NeP3I/hZXnEqht79+z2UCc3uHIJ4nhn95opIBQw3vO8YoQ+4nljvzWPDwelm2xK/MB2cbznGfy58qSg9YPPwo9p35/dSEqB3E4HME4r1aw2dxPLd7R7a6nFF+6L/Lo92uD0dpSobMbMpzgAnaGye85zjuB7KDdL9mVHv4vCE5jXVAUojgHkgJWPSAlXpNaz0b3q2W7o6dgW+3ok32bl+RJePmp3lOzkndhIGBg5KjwqnuzImqrSq1TU7LTi1BlxvzilaCQFI7Sns5p3ct+nB27+zD4h9Uq+jAnGBtKC07SFDZUntHbURdsebRuaMqGd4KeI+rh6qu980tLsUpLE1A2F72X0b23R2pP5cRUSPbXkuBbO1tdqFYJrQzgiLpZbDKy23CkvOk+a2pW7NaWzbFI6q5X8JQ4gfzaAjcpfPhyHaT6eyg9sjX5wpS15YM8wUp+/FW2Fo4struF/nNx4yRtOku71Y+cs/v7sVylb02dYzaVIE2i2O3SfIussgMtKK1OHckrxyz8lIH3DtNWWKlm1aSduMg9U9qNxMhAVuLdvZzsKP/iKK1eASedFTEt9ytLFxuzDkHRKN7EcgtSL2ocG2k/GSxn4zh+NwTk7xi/Shr2ZfLjMbWtAfkkB5LQwhltOAhlAG4AAAYHAACiKruZLd6KROujl3vE24OZ2pTql4PIch6Bipsc7t5NB4ydrfzoxGBTgjxrnJ3s7QVIlrO4A8OAokwdmIvHZQlas435zzonH/wBEcJ44oxclZeCqSN85XgKLPf0bl/TRQh85mq8BRZ8/5uSx+2mtUODHPktbCvgmMP2leummorst5DTDanHSdyU8TXkdebayn5qlU5DnLt8tuS2lKlNnOyrgazdNpr/TQpdMlL/C3v6H1UI7W1pu7BKhuX5KvBH1eqhEjRGpQSF6euoAP9VXv9OKu9191NOXDjQ5Wm4wbjgALZfUScdxoC57peM+r9JZnUDsSoH864YcLrv0aMvibfbsritG6kSQfeG5p548mX7PZTiNHahUEldjuOc7kmMvd926jR90dCzvssg9+2n218fdHwP+5ZX20+2u3kr7OX8mX0Vu5aZ1a0ytqJb7ywF7l9U2sbQ792+qzF0Vqq3ykS27bdkyG/iuKZWSO7hw7q0ZXuirerjZpX2k+2o6+n+3L/7Ilj+0n21Sx1pESy9Ttoctmqbq+wYN+sknq1/HTIirUw4e07spPeProqiw6Zc89K7va1HlHKZLY8Arf99Vt7pvtbwObTM396fbQl7pRs7qipMCe2T80pH/ANqtWjk2jSmIFjiAE6yvRSPkR7K2F/aUsj7qlOah07aAJMSxybjOa3ouGpXvKerPzkR0gNg9mUqNZIrpNtxGA1cwPpJ/xVHOv7RtbRjTyrtIQT/8qoRL1prbUN/uL8kC4y5Lu5c19pW1jsQnHmiqUzp67SzlNtmrJO89So/lVwb6RrSg5MScr0I/xVNa6V7S1wgTcf2P8VS43yNOirR9I30D/qef/wABXsoi1pW+Y32ef6Y6qsaemS1pwBbZn4PbTg6arcOFsl/g9tLy0y1la+CtP6cu7QBXa5qU9qmFeyjMHRGqZduU/H07dXY4SSXUxV7IHjjFPSemKDIwBb5aQPo+2rTC91JItVhetMXTrTrbiCjrX5BBGe4CumPFFcsjJlm1pGITo7ke4LbdQpDiQMpUN4og9/RyWP20+uh8y4qu1wdlqbDZcPxQcgVOkqxp6R+04kVa1wc5O6DkV/DKmzyVmnVHdQlbhaO2OA4+FTWZAcQMGuNU2dbtEKfHDoO6q8/bwCd1W11O1UB5gGihWVgw8cqT5LR9UYdlNmOByp0AD8lPZX3kp7KN+TjsrzycdlOhAXyXur7yfuoyWAOVILApgCPJ+6vCzRVTNNlnuoEDepr0M5qf1XdSg13UwB/UGlBg9lEQyOyldT3UADepPZX3VGifUjsr7qR2UARo7WzvqddHQ3amWebi9o+ApASEnlQ64SvKZACT5jY2RT+CWWVwZFQg8qGvn1ZP1VPUMioryMg1DVlpktuchwcaWVJVzqvrC2DlHDsNeC5hHxwtPhvpDDygKbKRQgXVk/65Q8U1976sfrz9k0AFsCkEChfvrG/X/hNfe+kX+sfhNMAiQKSUg0P99Iv9Y/Ca8984v9Y/CaYicUiklAqJ75xf1/4TXnvlFP8Ar/wmgCUUCvgiovvjE/X/AITX3vjF/X/hNMRMCRSsCoPvhG/X/hNfe+Eb9aT4JoAmEgUhboSKgruLPyQtR+qoT0tx3cMJT2CgB+VNJylB9NRG+NIAzUlhvJFFiP/Z" alt="ONDA Film" style="width:100%;height:100%;object-fit:cover;border-radius:20%;display:block;" />
-        </div>
-        <div>
-          <h3>ONDA Film</h3>
-          <p class="tag" data-i18n="brandTag">오늘을 필름으로 남기다</p>
-          <p class="desc" data-i18n="storeIconDesc">아이콘 느낌: 브러시드 실버 탑플레이트와 다크 브라운 가죽 질감의 클래식 레인지파인더 카메라. 작은 크기에서도 정통 필름 카메라 감성이 한눈에 들어와요.</p>
-        </div>
-        <div class="app-icon sm" aria-hidden="true">
-          <img class="" src="data:image/jpeg;base64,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" alt="ONDA Film" style="width:100%;height:100%;object-fit:cover;border-radius:20%;display:block;" />
-        </div>
-      </div>
-
-      <h4><span data-i18n="storeNameLbl">플레이스토어 앱 이름</span> <button type="button" class="copy-btn" data-copy="copyName" data-i18n="copyBtn">복사</button></h4>
-      <p class="copy-box" id="copyName" data-i18n="copyName">ONDA Film - 감성 필터 카메라</p>
-
-      <h4><span data-i18n="storeShortLbl">짧은 설명</span> <button type="button" class="copy-btn" data-copy="copyShort" data-i18n="copyBtn">복사</button></h4>
-      <p class="copy-box" id="copyShort" data-i18n="copyShort">필름 감성 필터 11종에 날짜 스탬프와 구도 가이드까지. 오늘을 필름으로 남기세요.</p>
-
-      <h4><span data-i18n="storeLongLbl">긴 설명</span> <button type="button" class="copy-btn" data-copy="copyLong" data-i18n="copyBtn">복사</button></h4>
-      <p class="copy-box" id="copyLong" data-i18n="copyLong">오늘 찍은 사진을 필름 한 장으로 바꿔보세요.
-ONDA Film은 복잡한 보정 없이, 필터 하나로 그날의 분위기를 남기는 감성 필터 카메라예요.
-
-■ 무료로 쓰는 필터 9종
-클래식 필름, 올드폰, 웨딩 글로우, 흑백, 노을빛, 청량 바다, 밤거리, 로즈 핑크, 크림 파스텔.
-사진을 올리거나 바로 찍어서, 강도와 필름 그레인, 빛샘을 취향대로 조절해 보세요.
-
-■ PRO 팩 (3,300원, 한 번만 결제)
-· 프리미엄 필터 2종 — 빈티지, 카페 브라운
-· 날짜 스탬프 — 옛날 필름 카메라처럼 오렌지빛 날짜를 사진에 새겨요
-· 구도 가이드 — 3분할, 황금비, 대각선, 중앙 가이드로 구도를 잡아요
-구독이 아니라 한 번 사면 계속 써요.
-
-■ 이런 점이 좋아요
-· 광고 없이 사진에만 집중해요
-· 저장은 원본 해상도 고화질 JPEG 그대로예요
-· 사진은 기기 안에서만 처리되고 서버로 전송되지 않아요
-· 1:1, 4:5, 3:4, 9:16 비율은 물론, 9:16 스토리 · 즉석 프레임 · 4컷 스트립 프레임까지 한 번에
-
-여행, 카페, 데이트, 일상 기록까지.
-오늘을 필름으로 남기세요.</p>
-
-      <h4><span data-i18n="storeKeysLbl">검색 키워드</span> <button type="button" class="copy-btn" data-copy="copyKeys" data-i18n="copyBtn">복사</button></h4>
-      <p class="copy-box" id="copyKeys" data-i18n="copyKeys">감성 카메라, 필름 카메라, 필터 카메라, 날짜 스탬프, 올드폰, 웨딩 필터, 사진 보정, 인스타 감성, 그레인, 빛샘</p>
-
-      <h4 data-i18n="storeInfoLbl">등록 정보</h4>
-      <div class="meta-grid">
-        <div class="meta-item"><b data-i18n="metaCategoryLbl">카테고리</b><span data-i18n="metaCategoryVal">사진</span></div>
-        <div class="meta-item"><b data-i18n="metaPriceLbl">가격</b><span data-i18n="metaPriceVal">무료 다운로드 + 인앱결제 ₩3,300 (PRO 팩, 비소모성 1회 결제)</span></div>
-        <div class="meta-item"><b data-i18n="metaPkgLbl">패키지명 제안</b><span>com.jlabstudio.ondafilm</span></div>
-        <div class="meta-item"><b data-i18n="metaSkuLbl">인앱 상품 ID 제안</b><span>pro_pack_3300</span></div>
-        <div class="meta-item"><b data-i18n="metaPermLbl">권한</b><span data-i18n="metaPermVal">카메라, 사진 선택 (그 외 권한 없음)</span></div>
-        <div class="meta-item"><b data-i18n="metaPrivLbl">개인정보</b><span data-i18n="metaPrivVal">사진은 기기 안에서만 처리, 서버 전송 없음 · 광고 없음</span></div>
-      </div>
-
-      <h4 data-i18n="storeCheckLbl">피클 전달 체크리스트</h4>
-      <ul class="check-list">
-        <li data-i18n-html="check1">첫 출시는 무료로, 인앱결제 없이 내기. <small>결제 없이 잠금만 걸면 별점이 떨어지니, 첫 버전은 잠금 화면을 '곧 열려요' 안내로 바꾸거나 출시 기념으로 PRO를 열어둘지 정해서 넘기기.</small></li>
-        <li data-i18n-html="check2">반응이 오면 판매자 등록 후 구글 플레이 결제 연결. <small>상품 ID pro_pack_3300, 비소모성(한 번 사면 평생)으로 등록.</small></li>
-        <li data-i18n-html="check3">판매자 등록 때 개인 주소·전화번호가 스토어에 공개될 수 있는지 확인. <small>2027년 3월부터 공개될 수 있어, 그 전에 사업자 등록 여부 결정.</small></li>
-        <li data-i18n-html="check4">스크린샷 5장 준비. <small>① 필터 그리드 ② 올드폰 적용 전후 ③ 날짜 스탬프 ④ 구도 가이드 ⑤ PRO 팩 화면. 첫 장에 '무료 필터 9종' 문구 넣기.</small></li>
-        <li data-i18n-html="check5">개인정보처리방침 페이지 준비. <small>'사진은 기기 안에서만 처리되고 서버로 전송되지 않는다'는 문구 포함.</small></li>
-        <li data-i18n-html="check6">아이콘 512×512 PNG와 피처 그래픽 1024×500 준비. <small>위 아이콘 시안의 색과 구도를 그대로 쓰기.</small></li>
-      </ul>
-
-      <p class="store-privacy"><a href="./privacy-policy.html" data-i18n="privacyLink">개인정보처리방침</a></p>
-    </div>
-  </section>
+  <footer class="app-foot" id="appFoot">
+    <p class="foot-note" id="footNote" data-i18n="footNote">사진은 기기 안에서만 처리되고 서버로 전송되지 않아요 · 광고 없음</p>
+    <p class="app-privacy"><a href="./privacy-policy.html" data-i18n="privacyLink">개인정보처리방침</a></p>
+  </footer>
 </div>
 
 <div class="sheet-wrap" id="paywall" role="dialog" aria-modal="true" aria-label="PRO 팩 구매 안내" data-i18n-aria="paywallAria">
@@ -1418,6 +1351,7 @@ ONDA Film은 복잡한 보정 없이, 필터 하나로 그날의 분위기를 �
       presetSaved:"슬롯 {n}에 '{name}' 조합을 저장했어요.",
       presetApplied:"슬롯 {n} 조합({name}) 적용!",
       presetNotFound:"해당 필터를 찾을 수 없어요.",
+      slotEmptyHint:"비어 있는 슬롯이에요. 먼저 필터를 맞춘 뒤 '현재 조합 저장'을 눌러 보세요!",
       filtersTitle:"필터", filterCount:"무료 9종 · PRO 2종", filtersAria:"필터 선택", filterPro:"PRO 팩", filterFree:"무료",
       adjTitle:"효과 조절", adjAria:"효과 조절", lblIntensity:"필터 강도", lblGrain:"필름 그레인", lblLeak:"빛샘",
       stampTitle:"날짜 스탬프", stampAria:"날짜 스탬프", stampSwitchAria:"날짜 스탬프 켜기 끄기",
@@ -1428,26 +1362,9 @@ ONDA Film은 복잡한 보정 없이, 필터 하나로 그날의 분위기를 �
       ratioTitle:"비율 · 구도", ratioAria:"비율과 구도 가이드", ratioLbl:"사진 비율", ratioOrig:"원본", guideLbl:"구도 가이드",
       guideOff:"끄기", guideThirds:"3분할", guideGolden:"황금비", guideDiag:"대각선", guideCenter:"중앙",
       holdHint:"길게 누르면 원본",
-      storeAria:"앱 이름과 플레이스토어 등록 문구",
-      iconAria:"ONDA Film 앱 아이콘: 클래식 레트로 레인지파인더 카메라",
-      storeIconDesc:"아이콘 느낌: 브러시드 실버 탑플레이트와 다크 브라운 가죽 질감의 클래식 레인지파인더 카메라. 작은 크기에서도 정통 필름 카메라 감성이 한눈에 들어와요.",
-      storeNameLbl:"플레이스토어 앱 이름", storeShortLbl:"짧은 설명", storeLongLbl:"긴 설명", storeKeysLbl:"검색 키워드",
-      storeInfoLbl:"등록 정보", storeCheckLbl:"피클 전달 체크리스트", copyBtn:"복사",
-      copyName:"ONDA Film - 감성 필터 카메라",
-      copyShort:"필름 감성 필터 11종에 날짜 스탬프와 구도 가이드까지. 오늘을 필름으로 남기세요.",
-      copyLong:"오늘 찍은 사진을 필름 한 장으로 바꿔보세요.\nONDA Film은 복잡한 보정 없이, 필터 하나로 그날의 분위기를 남기는 감성 필터 카메라예요.\n\n■ 무료로 쓰는 필터 9종\n클래식 필름, 올드폰, 웨딩 글로우, 흑백, 노을빛, 청량 바다, 밤거리, 로즈 핑크, 크림 파스텔.\n사진을 올리거나 바로 찍어서, 강도와 필름 그레인, 빛샘을 취향대로 조절해 보세요.\n\n■ PRO 팩 (3,300원, 한 번만 결제)\n· 프리미엄 필터 2종 — 빈티지, 카페 브라운\n· 날짜 스탬프 — 옛날 필름 카메라처럼 오렌지빛 날짜를 사진에 새겨요\n· 구도 가이드 — 3분할, 황금비, 대각선, 중앙 가이드로 구도를 잡아요\n구독이 아니라 한 번 사면 계속 써요.\n\n■ 이런 점이 좋아요\n· 광고 없이 사진에만 집중해요\n· 저장은 원본 해상도 고화질 JPEG 그대로예요\n· 사진은 기기 안에서만 처리되고 서버로 전송되지 않아요\n· 1:1, 4:5, 3:4, 9:16 비율은 물론, 9:16 스토리 · 즉석 프레임 · 4컷 스트립 프레임까지 한 번에\n\n여행, 카페, 데이트, 일상 기록까지.\n오늘을 필름으로 남기세요.",
-      copyKeys:"감성 카메라, 필름 카메라, 필터 카메라, 날짜 스탬프, 올드폰, 웨딩 필터, 사진 보정, 인스타 감성, 그레인, 빛샘",
-      metaCategoryLbl:"카테고리", metaCategoryVal:"사진", metaPriceLbl:"가격",
-      metaPriceVal:"무료 다운로드 + 인앱결제 ₩3,300 (PRO 팩, 비소모성 1회 결제)",
-      metaPkgLbl:"패키지명 제안", metaSkuLbl:"인앱 상품 ID 제안",
-      metaPermLbl:"권한", metaPermVal:"카메라, 사진 선택 (그 외 권한 없음)",
-      metaPrivLbl:"개인정보", metaPrivVal:"사진은 기기 안에서만 처리, 서버 전송 없음 · 광고 없음",
-      check1:"첫 출시는 무료로, 인앱결제 없이 내기. <small>결제 없이 잠금만 걸면 별점이 떨어지니, 첫 버전은 잠금 화면을 '곧 열려요' 안내로 바꾸거나 출시 기념으로 PRO를 열어둘지 정해서 넘기기.</small>",
-      check2:"반응이 오면 판매자 등록 후 구글 플레이 결제 연결. <small>상품 ID pro_pack_3300, 비소모성(한 번 사면 평생)으로 등록.</small>",
-      check3:"판매자 등록 때 개인 주소·전화번호가 스토어에 공개될 수 있는지 확인. <small>2027년 3월부터 공개될 수 있어, 그 전에 사업자 등록 여부 결정.</small>",
-      check4:"스크린샷 5장 준비. <small>① 필터 그리드 ② 올드폰 적용 전후 ③ 날짜 스탬프 ④ 구도 가이드 ⑤ PRO 팩 화면. 첫 장에 '무료 필터 9종' 문구 넣기.</small>",
-      check5:"개인정보처리방침 페이지 준비. <small>'사진은 기기 안에서만 처리되고 서버로 전송되지 않는다'는 문구 포함.</small>",
-      check6:"아이콘 512×512 PNG와 피처 그래픽 1024×500 준비. <small>위 아이콘 시안의 색과 구도를 그대로 쓰기.</small>",
+      footNote:"사진은 기기 안에서만 처리되고 서버로 전송되지 않아요 · 광고 없음",
+      drawerHintOpen:"탭해서 카메라 · 필터 펼치기",
+      drawerHintClose:"탭해서 접기",
       privacyLink:"개인정보처리방침",
       paywallAria:"PRO 팩 구매 안내",
       pwPrice:"<b>₩3,300</b> · 한 번 결제하면 평생 써요. 구독이 아니에요.",
@@ -1470,8 +1387,8 @@ ONDA Film은 복잡한 보정 없이, 필터 하나로 그날의 분위기를 �
       toastUnlocked:"PRO 팩을 열었어요. 필터·스탬프·가이드를 다 써보세요.",
       toastRelocked:"다시 잠갔어요. 무료 필터 9종은 그대로 써요.",
       toastBuy:"실제 앱에서는 구글 플레이 결제로 연결돼요. 샘플에서는 아래 버튼으로 열어보세요.",
-      toastCopied:"복사했어요. 플레이 콘솔에 붙여넣으세요.",
-      toastCopyFail:"복사가 안 돼요. 길게 눌러 직접 복사해 주세요.",
+      toastStampLocked:"날짜 스탬프는 PRO 팩에서 열려요. PRO 팩을 열면 카메라 화면에도 날짜가 표시돼요.",
+      toastCamWait:"카메라 화면을 준비하는 중이에요. 잠깐 뒤 다시 눌러 주세요.",
       toastCutsMax:"4컷 사진은 최대 4장까지예요.", toastCutsLoaded:"4컷 사진 {n}장을 불러왔어요.",
       toastCutsCleared:"현재 사진으로 4칸을 채웠어요.", toastCutFail:"4컷 사진을 불러오지 못했어요.",
       toastContactMax:"밀착 인화지는 최대 12장까지예요.", toastContactLoaded:"밀착 인화지 사진 {n}장을 불러왔어요.",
@@ -1521,6 +1438,7 @@ ONDA Film은 복잡한 보정 없이, 필터 하나로 그날의 분위기를 �
       presetSaved:"Saved '{name}' to Slot {n}.",
       presetApplied:"Applied Slot {n} ({name})!",
       presetNotFound:"Filter not found.",
+      slotEmptyHint:"This slot is empty. Pick your filter first, then tap 'Save current combo' below!",
       filtersTitle:"Filters", filterCount:"9 free · 2 PRO", filtersAria:"Choose a filter", filterPro:"PRO Pack", filterFree:"Free",
       adjTitle:"Adjustments", adjAria:"Adjustments", lblIntensity:"Intensity", lblGrain:"Film grain", lblLeak:"Light leak",
       stampTitle:"Date stamp", stampAria:"Date stamp", stampSwitchAria:"Turn date stamp on or off",
@@ -1531,26 +1449,9 @@ ONDA Film은 복잡한 보정 없이, 필터 하나로 그날의 분위기를 �
       ratioTitle:"Ratio · Grid", ratioAria:"Aspect ratio and composition grid", ratioLbl:"Aspect ratio", ratioOrig:"Original", guideLbl:"Composition grid",
       guideOff:"Off", guideThirds:"Thirds", guideGolden:"Golden", guideDiag:"Diagonal", guideCenter:"Center",
       holdHint:"hold to compare",
-      storeAria:"App name and Play Store listing text",
-      iconAria:"ONDA Film app icon: classic retro rangefinder camera",
-      storeIconDesc:"Icon feel: one sunset lens circle on a black film ground. Sprocket holes on both sides say 'film camera' at a glance, and the lens catches the eye even at small sizes. Background #171310, lens gradient #FFC46B → #F06423.",
-      storeNameLbl:"Play Store app name", storeShortLbl:"Short description", storeLongLbl:"Full description", storeKeysLbl:"Search keywords",
-      storeInfoLbl:"Listing details", storeCheckLbl:"Handoff checklist", copyBtn:"Copy",
-      copyName:"ONDA Film - Analog Film Camera",
-      copyShort:"11 analog film filters with a date stamp and composition grids. Keep today on film.",
-      copyLong:"Turn today's photo into a frame of film.\nONDA Film is a moody film camera that keeps the feeling of the day with a single filter — no complicated editing needed.\n\n■ 9 filters free to use\nClassic Film, Old Phone, Wedding Glow, Mono, Sunset, Cool Sea, Night Street, Rose Pink, Cream Pastel.\nUpload a photo or shoot right away, then tune intensity, film grain, and light leak to taste.\n\n■ PRO Pack (₩3,300, one-time purchase)\n· 2 premium filters — Vintage, Cafe Brown\n· Date stamp — burns an orange film date onto the photo like an old film camera\n· Composition grid — thirds, golden, diagonal, and center guides to frame your shot\nNot a subscription — buy once and keep using it.\n\n■ Why you'll like it\n· No ads, just your photos\n· Saves as full-resolution, high-quality JPEG\n· Photos are processed only on your device and never sent to a server\n· 1:1, 4:5, 3:4 and 9:16 ratios, plus 9:16 Story, Instant Frame, and 4-cut strip frames for Instagram and Stories\n\nTrips, cafes, dates, everyday moments.\nKeep today on film.",
-      copyKeys:"film camera, analog filter, retro camera, date stamp, old phone, wedding filter, photo editor, grain, light leak, aesthetic",
-      metaCategoryLbl:"Category", metaCategoryVal:"Photography", metaPriceLbl:"Price",
-      metaPriceVal:"Free download + ₩3,300 in-app purchase (PRO Pack, non-consumable one-time)",
-      metaPkgLbl:"Package name (proposed)", metaSkuLbl:"In-app product ID (proposed)",
-      metaPermLbl:"Permissions", metaPermVal:"Camera, photo picker (no other permissions)",
-      metaPrivLbl:"Privacy", metaPrivVal:"Photos are processed only on device, never sent to a server · No ads",
-      check1:"Launch free first, without in-app billing. <small>Lock screens without payment hurt the rating — decide whether the first version turns locks into a 'coming soon' notice or unlocks PRO as a launch gift.</small>",
-      check2:"Once traction comes, register as a seller and connect Google Play billing. <small>Product ID pro_pack_3300, non-consumable (buy once, keep forever).</small>",
-      check3:"Check whether a seller's personal address and phone number can be shown on the store when registering. <small>They may become public from March 2027, so decide on a business registration before then.</small>",
-      check4:"Prepare 5 screenshots. <small>① Filter grid ② Old Phone before/after ③ Date stamp ④ Composition grid ⑤ PRO Pack screen. Put '9 free filters' on the first one.</small>",
-      check5:"Prepare a privacy policy page. <small>Include the line 'Photos are processed only on your device and never sent to a server'.</small>",
-      check6:"Prepare a 512×512 PNG icon and a 1024×500 feature graphic. <small>Use the colors and composition of the icon mock-up above as they are.</small>",
+      footNote:"Photos stay on your device — never sent to a server · No ads",
+      drawerHintOpen:"Tap to open camera · filters",
+      drawerHintClose:"Tap to collapse",
       privacyLink:"Privacy Policy",
       paywallAria:"PRO Pack purchase info",
       pwPrice:"<b>₩3,300</b> · Pay once, use forever. Not a subscription.",
@@ -1573,8 +1474,8 @@ ONDA Film은 복잡한 보정 없이, 필터 하나로 그날의 분위기를 �
       toastUnlocked:"PRO Pack unlocked. Try every filter, stamp, and grid.",
       toastRelocked:"Locked again. The 9 free filters still work.",
       toastBuy:"In the real app this opens Google Play billing. In the sample, use the button below to try it.",
-      toastCopied:"Copied. Paste it into Play Console.",
-      toastCopyFail:"Copy failed. Long-press to copy manually.",
+      toastStampLocked:"The date stamp unlocks in the PRO Pack — open it to show the date in the live viewfinder too.",
+      toastCamWait:"The camera view is still getting ready. Try again in a moment.",
       toastCutsMax:"Up to 4 photos for the 4-cut strip.", toastCutsLoaded:"Loaded {n} photo(s) for the strip.",
       toastCutsCleared:"Filled all 4 slots with the current photo.", toastCutFail:"Couldn't load a strip photo.",
       toastContactMax:"Up to 12 photos for the contact sheet.", toastContactLoaded:"Loaded {n} photo(s) for the contact sheet.",
@@ -1624,6 +1525,7 @@ ONDA Film은 복잡한 보정 없이, 필터 하나로 그날의 분위기를 �
       presetSaved:"スロット{n}に「{name}」を保存しました。",
       presetApplied:"スロット{n}（{name}）を適用しました！",
       presetNotFound:"そのフィルターは見つかりません。",
+      slotEmptyHint:"空のスロットです。先にフィルターを選んで、下の「今の組み合わせを保存」を押してみてください！",
       filtersTitle:"フィルター", filterCount:"無料9種・PRO 2種", filtersAria:"フィルターを選ぶ", filterPro:"PRO パック", filterFree:"無料",
       adjTitle:"効果調整", adjAria:"効果調整", lblIntensity:"フィルター強度", lblGrain:"フィルムグレイン", lblLeak:"光漏れ",
       stampTitle:"日付スタンプ", stampAria:"日付スタンプ", stampSwitchAria:"日付スタンプのオン・オフ",
@@ -1634,26 +1536,9 @@ ONDA Film은 복잡한 보정 없이, 필터 하나로 그날의 분위기를 �
       ratioTitle:"比率・グリッド", ratioAria:"比率と構図ガイド", ratioLbl:"写真の比率", ratioOrig:"オリジナル", guideLbl:"構図ガイド",
       guideOff:"オフ", guideThirds:"3分割", guideGolden:"黄金比", guideDiag:"対角線", guideCenter:"中央",
       holdHint:"長押しで元画像",
-      storeAria:"アプリ名とPlayストア登録文",
-      iconAria:"ONDA Filmアプリアイコン：クラシックレンジファインダーカメラ",
-      storeIconDesc:"アイコンの印象：ブラッシュドシルバーとダークブラウンレザーのクラシックレンジファインダーカメラ。小さいサイズでもフィルムカメラと一目で分かります。",
-      storeNameLbl:"Playストアのアプリ名", storeShortLbl:"短い説明", storeLongLbl:"詳しい説明", storeKeysLbl:"検索キーワード",
-      storeInfoLbl:"登録情報", storeCheckLbl:"引き継ぎチェックリスト", copyBtn:"コピー",
-      copyName:"ONDA Film - フィルムカメラ",
-      copyShort:"フィルム風フィルター11種に日付スタンプと構図ガイド。今日をフィルムに残そう。",
-      copyLong:"今日撮った写真を、フィルムの1コマに。\nONDA Filmは、面倒な補正なしでフィルターひとつでその日の雰囲気を残すフィルムカメラです。\n\n■ 無料で使えるフィルター9種\nクラシックフィルム、旧型ケータイ、ウェディンググロウ、モノクロ、夕焼け、青い海、夜の街、ローズピンク、クリームパステル。\n写真をアップロードするかその場で撮影して、強さ・フィルムグレイン・光漏れを好みに合わせて調整できます。\n\n■ PROパック（₩3,300・一度だけの購入）\n・プレミアムフィルター2種 — ヴィンテージ、カフェブラウン\n・日付スタンプ — 昔のフィルムカメラのようにオレンジの日付を写真に入れます\n・構図ガイド — 3分割・黄金比・対角線・中央のガイドで構えを決めます\nサブスクではなく、一度買えばずっと使えます。\n\n■ うれしいポイント\n・広告なしで写真に集中\n・元の解像度のまま高画質JPEGで保存\n・写真は端末内だけで処理され、サーバーには送信されません\n・1:1、4:5、3:4、9:16の比率と、9:16ストーリー・インスタント・4コマストリップのフレームでInstagramやストーリーズにぴったり\n\n旅行、カフェ、デート、日常の記録まで。\n今日をフィルムに残そう。",
-      copyKeys:"フィルムカメラ, レトロカメラ, フィルター, 日付スタンプ, 旧型ケータイ, ウェディング, 写真補正, グレイン, 光漏れ, エモい",
-      metaCategoryLbl:"カテゴリ", metaCategoryVal:"写真", metaPriceLbl:"価格",
-      metaPriceVal:"無料ダウンロード＋アプリ内課金 ₩3,300（PROパック、非消耗型の一回払い）",
-      metaPkgLbl:"パッケージ名（案）", metaSkuLbl:"アプリ内商品ID（案）",
-      metaPermLbl:"権限", metaPermVal:"カメラ・写真選択（その他の権限なし）",
-      metaPrivLbl:"プライバシー", metaPrivVal:"写真は端末内のみで処理、サーバー送信なし・広告なし",
-      check1:"最初のリリースは無料で、アプリ内課金なしで出す。<small>課金なしのロック画面は評価を下げるので、最初の版ではロックを「もうすぐ解放」の案内に変えるか、リリース記念でPROを解放するか決めて引き継ぐ。</small>",
-      check2:"反応が出たら販売者登録をしてGoogle Playの決済をつなぐ。<small>商品ID pro_pack_3300、非消耗型（一度買えばずっと）で登録。</small>",
-      check3:"販売者登録のとき、個人の住所・電話番号がストアに公開されうるか確認する。<small>2027年3月から公開される可能性があるので、その前に事業者登録の有無を決める。</small>",
-      check4:"スクリーンショット5枚を用意する。<small>①フィルターグリッド ②旧型ケータイのビフォーアフター ③日付スタンプ ④構図ガイド ⑤PROパック画面。最初の1枚に「無料フィルター9種」の文字を入れる。</small>",
-      check5:"プライバシーポリシーのページを用意する。<small>「写真は端末内だけで処理され、サーバーには送信されません」という文を含める。</small>",
-      check6:"アイコン512×512 PNGとフィーチャーグラフィック1024×500を用意する。<small>上のアイコン案の色と構図をそのまま使う。</small>",
+      footNote:"写真は端末内だけで処理され、サーバーには送信されません · 広告なし",
+      drawerHintOpen:"タップしてカメラ・フィルターを開く",
+      drawerHintClose:"タップして閉じる",
       privacyLink:"プライバシーポリシー",
       paywallAria:"PROパックの購入案内",
       pwPrice:"<b>₩3,300</b> · 一度の購入でずっと使えます。サブスクではありません。",
@@ -1676,8 +1561,8 @@ ONDA Film은 복잡한 보정 없이, 필터 하나로 그날의 분위기를 �
       toastUnlocked:"PROパックを解放しました。フィルター・スタンプ・ガイドを試してください。",
       toastRelocked:"再ロックしました。無料フィルター9種はそのまま使えます。",
       toastBuy:"アプリ版ではGoogle Play決済につながります。サンプルでは下のボタンで試せます。",
-      toastCopied:"コピーしました。Play Consoleに貼り付けてください。",
-      toastCopyFail:"コピーできませんでした。長押しで手動コピーしてください。",
+      toastStampLocked:"日付スタンプはPROパックで解放されます。PROパックを開くとライブ画面にも日付が表示されます。",
+      toastCamWait:"カメラの画面を準備中です。少し待ってからもう一度押してください。",
       toastCutsMax:"4コマ写真は最大4枚までです。", toastCutsLoaded:"4コマ用の写真を{n}枚読み込みました。",
       toastCutsCleared:"今の写真で4コマを埋めました。", toastCutFail:"4コマ用の写真を読み込めません。",
       toastContactMax:"ベタ焼きは最大12枚までです。", toastContactLoaded:"ベタ焼き用の写真を{n}枚読み込みました。",
@@ -1727,6 +1612,7 @@ ONDA Film은 복잡한 보정 없이, 필터 하나로 그날의 분위기를 �
       presetSaved:"已將「{name}」存到欄位 {n}。",
       presetApplied:"已套用欄位 {n}（{name}）！",
       presetNotFound:"找不到這個濾鏡。",
+      slotEmptyHint:"這個欄位是空的。先選好濾鏡，再按下面的「儲存目前組合」吧！",
       filtersTitle:"濾鏡", filterCount:"免費 9 款 · PRO 2 款", filtersAria:"選擇濾鏡", filterPro:"PRO 套組", filterFree:"免費",
       adjTitle:"效果調整", adjAria:"效果調整", lblIntensity:"濾鏡強度", lblGrain:"膠片顆粒", lblLeak:"漏光",
       stampTitle:"日期戳記", stampAria:"日期戳記", stampSwitchAria:"開啟或關閉日期戳記",
@@ -1737,26 +1623,9 @@ ONDA Film은 복잡한 보정 없이, 필터 하나로 그날의 분위기를 �
       ratioTitle:"比例 · 構圖", ratioAria:"照片比例與構圖格線", ratioLbl:"照片比例", ratioOrig:"原圖", guideLbl:"構圖格線",
       guideOff:"關閉", guideThirds:"三分法", guideGolden:"黃金比例", guideDiag:"對角線", guideCenter:"中央",
       holdHint:"長按看原圖",
-      storeAria:"應用程式名稱與 Play 商店上架文案",
-      iconAria:"ONDA Film 應用程式圖示：經典旁軸底片相機",
-      storeIconDesc:"圖示感覺：拉絲銀頂蓋與深棕色荔枝紋皮革的經典旁軸底片相機，尺寸再小也能一眼認出。",
-      storeNameLbl:"Play 商店應用程式名稱", storeShortLbl:"簡短說明", storeLongLbl:"完整說明", storeKeysLbl:"搜尋關鍵字",
-      storeInfoLbl:"上架資訊", storeCheckLbl:"交接檢查清單", copyBtn:"複製",
-      copyName:"ONDA Film - 膠片感濾鏡相機",
-      copyShort:"11 款膠片風格濾鏡，加上日期戳記與構圖格線。把今天留成底片。",
-      copyLong:"把今天拍的照片，變成一格底片。\nONDA Film 是一款膠片相機，不用複雜的修圖，一個濾鏡就能留住那天的氣氛。\n\n■ 9 款免費濾鏡\n經典底片、舊手機、婚禮柔光、黑白、夕陽、清涼海洋、夜晚街頭、玫瑰粉、奶油粉彩。\n上傳照片或直接拍攝，再依喜好調整強度、膠片顆粒與漏光。\n\n■ PRO 套組（₩3,300，一次付清）\n· 2 款進階濾鏡 — 復古、咖啡棕\n· 日期戳記 — 像舊底片相機一樣，把橘色日期印在照片上\n· 構圖格線 — 三分法、黃金比例、對角線、中央格線，幫你抓好構圖\n不是訂閱制，買一次就能一直用。\n\n■ 你會喜歡的地方\n· 沒有廣告，專注在照片\n· 以原始解析度、高畫質 JPEG 儲存\n· 照片只在裝置內處理，不會傳到伺服器\n· 1:1、4:5、3:4、9:16 比例，還有 9:16 限時動態、即影即有框與四格膠片邊框，IG 和限時動態都剛好\n\n旅行、咖啡廳、約會、日常記錄。\n把今天留成底片。",
-      copyKeys:"膠片相機, 底片濾鏡, 復古相機, 日期戳記, 舊手機, 婚禮濾鏡, 修圖, 顆粒, 漏光, 文青感",
-      metaCategoryLbl:"類別", metaCategoryVal:"攝影", metaPriceLbl:"價格",
-      metaPriceVal:"免費下載 + 應用程式內購買 ₩3,300（PRO 套組，非消耗型一次付清）",
-      metaPkgLbl:"套件名稱（建議）", metaSkuLbl:"應用程式內商品 ID（建議）",
-      metaPermLbl:"權限", metaPermVal:"相機、選擇照片（無其他權限）",
-      metaPrivLbl:"隱私", metaPrivVal:"照片只在裝置內處理，不傳送伺服器 · 無廣告",
-      check1:"第一次上架先免費、不接應用程式內購買。<small>沒有付款卻鎖住畫面會拉低評分，所以要決定第一版把鎖定改成「即將開放」提示，還是上市紀念直接開放 PRO，再交接。</small>",
-      check2:"有反應後再登記販售者並接上 Google Play 付款。<small>商品 ID pro_pack_3300，非消耗型（買一次終身使用）。</small>",
-      check3:"登記販售者時確認個人地址、電話是否會公開在商店。<small>2027 年 3 月起可能公開，在那之前決定是否做商業登記。</small>",
-      check4:"準備 5 張截圖。<small>① 濾鏡格 ② 舊手機前後對比 ③ 日期戳記 ④ 構圖格線 ⑤ PRO 套組畫面。第一張放上「9 款免費濾鏡」。</small>",
-      check5:"準備隱私權政策頁面。<small>加入「照片只在裝置內處理，不會傳到伺服器」這句話。</small>",
-      check6:"準備 512×512 PNG 圖示與 1024×500 特色圖。<small>直接使用上方圖示草案的顏色與構圖。</small>",
+      footNote:"照片只在裝置內處理，不會傳送到伺服器 · 無廣告",
+      drawerHintOpen:"輕點展開相機・濾鏡",
+      drawerHintClose:"輕點收合",
       privacyLink:"隱私權政策",
       paywallAria:"PRO 套組購買說明",
       pwPrice:"<b>₩3,300</b> · 一次付清，終身使用。不是訂閱制。",
@@ -1779,8 +1648,8 @@ ONDA Film은 복잡한 보정 없이, 필터 하나로 그날의 분위기를 �
       toastUnlocked:"已解鎖 PRO 套組，濾鏡、戳記、格線都可以用了。",
       toastRelocked:"已重新鎖定，9 款免費濾鏡照常使用。",
       toastBuy:"實際應用程式會連接 Google Play 付款；範例請用下方按鈕試用。",
-      toastCopied:"已複製，貼到 Play Console 就好。",
-      toastCopyFail:"無法複製，請長按手動複製。",
+      toastStampLocked:"日期戳記在 PRO 套組解鎖。開啟後即時取景畫面也會顯示日期。",
+      toastCamWait:"相機畫面還在準備中，請稍候再按一次。",
       toastCutsMax:"四格照片最多 4 張。", toastCutsLoaded:"已載入 {n} 張四格照片。",
       toastCutsCleared:"已用目前照片填滿四格。", toastCutFail:"無法載入四格照片。",
       toastContactMax:"印樣最多 12 張照片。", toastContactLoaded:"已載入 {n} 張印樣照片。",
@@ -1830,6 +1699,7 @@ ONDA Film은 복잡한 보정 없이, 필터 하나로 그날의 분위기를 �
       presetSaved:"Guardé «{name}» en la ranura {n}.",
       presetApplied:"¡Apliqué la ranura {n} ({name})!",
       presetNotFound:"No encontré ese filtro.",
+      slotEmptyHint:"Esta ranura está vacía. Elige tu filtro primero y pulsa «Guardar combinación actual» abajo.",
       filtersTitle:"Filtros", filterCount:"9 gratis · 2 PRO", filtersAria:"Elegir filtro", filterPro:"Pack PRO", filterFree:"Gratis",
       adjTitle:"Ajustes", adjAria:"Ajustes de efecto", lblIntensity:"Intensidad", lblGrain:"Grano de película", lblLeak:"Filtración de luz",
       stampTitle:"Sello de fecha", stampAria:"Sello de fecha", stampSwitchAria:"Activar o desactivar el sello de fecha",
@@ -1840,26 +1710,9 @@ ONDA Film은 복잡한 보정 없이, 필터 하나로 그날의 분위기를 �
       ratioTitle:"Proporción · Cuadrícula", ratioAria:"Proporción y cuadrícula de composición", ratioLbl:"Proporción", ratioOrig:"Original", guideLbl:"Cuadrícula de composición",
       guideOff:"Apagada", guideThirds:"Tercios", guideGolden:"Áurea", guideDiag:"Diagonal", guideCenter:"Centro",
       holdHint:"mantén para ver el original",
-      storeAria:"Nombre de la app y texto para Play Store",
-      iconAria:"Icono de ONDA Film: cámara telemétrica retro clásica",
-      storeIconDesc:"Sensación del icono: cámara telemétrica clásica con placa plateada cepillada y cuerpo de cuero marrón oscuro. Se reconoce al instante incluso en tamaño pequeño.",
-      storeNameLbl:"Nombre en Play Store", storeShortLbl:"Descripción corta", storeLongLbl:"Descripción completa", storeKeysLbl:"Palabras clave",
-      storeInfoLbl:"Datos de la ficha", storeCheckLbl:"Lista de traspaso", copyBtn:"Copiar",
-      copyName:"ONDA Film - Cámara con filtros analógicos",
-      copyShort:"11 filtros de película analógica con sello de fecha y cuadrículas de composición. Guarda hoy en película.",
-      copyLong:"Convierte la foto de hoy en un fotograma de película.\nONDA Film es una cámara con filtros de película que guarda el ambiente del día con un solo filtro, sin edición complicada.\n\n■ 9 filtros gratis\nPelícula Clásica, Teléfono Antiguo, Brillo de Boda, Blanco y Negro, Atardecer, Mar Fresco, Calle Nocturna, Rosa Pink, Pastel Crema.\nSube una foto o toma una al instante y ajusta la intensidad, el grano de película y la filtración de luz a tu gusto.\n\n■ Pack PRO (₩3,300, pago único)\n· 2 filtros premium — Vintage, Café Marrón\n· Sello de fecha — imprime la fecha naranja de película como una cámara antigua\n· Cuadrícula de composición — tercios, áurea, diagonal y centro para encuadrar\nNo es una suscripción: lo compras una vez y lo sigues usando.\n\n■ Por qué te va a gustar\n· Sin anuncios, solo tus fotos\n· Se guarda en JPEG de alta calidad a resolución original\n· Las fotos se procesan solo en tu dispositivo y nunca se envían a un servidor\n· Proporciones 1:1, 4:5, 3:4 y 9:16, además de marcos 9:16 Historia, Instantánea y tira de 4 fotos para Instagram e Historias\n\nViajes, cafés, citas, el día a día.\nGuarda hoy en película.",
-      copyKeys:"cámara de película, filtro analógico, cámara retro, sello de fecha, teléfono antiguo, filtro de boda, editor de fotos, grano, filtración de luz, aesthetic",
-      metaCategoryLbl:"Categoría", metaCategoryVal:"Fotografía", metaPriceLbl:"Precio",
-      metaPriceVal:"Descarga gratis + compra en la app de ₩3,300 (Pack PRO, pago único no consumible)",
-      metaPkgLbl:"Nombre del paquete (propuesta)", metaSkuLbl:"ID de producto en la app (propuesta)",
-      metaPermLbl:"Permisos", metaPermVal:"Cámara, selector de fotos (ningún otro permiso)",
-      metaPrivLbl:"Privacidad", metaPrivVal:"Las fotos se procesan solo en el dispositivo, nunca se envían a un servidor · Sin anuncios",
-      check1:"Lanzar primero gratis, sin compras dentro de la app. <small>Una pantalla bloqueada sin pago baja la valoración: decide si la primera versión cambia los bloqueos por un aviso de «próximamente» o desbloquea PRO como regalo de lanzamiento.</small>",
-      check2:"Cuando haya respuesta, registrar vendedor y conectar el pago de Google Play. <small>ID del producto pro_pack_3300, no consumible (se compra una vez y es para siempre).</small>",
-      check3:"Comprobar si la dirección y el teléfono personales del vendedor pueden aparecer en la tienda al registrarse. <small>Pueden hacerse públicos desde marzo de 2027, así que decide sobre el registro de empresa antes.</small>",
-      check4:"Preparar 5 capturas. <small>① Cuadrícula de filtros ② Antes/después de Teléfono Antiguo ③ Sello de fecha ④ Cuadrícula de composición ⑤ Pantalla del Pack PRO. Pon «9 filtros gratis» en la primera.</small>",
-      check5:"Preparar la página de política de privacidad. <small>Incluye la frase «Las fotos se procesan solo en tu dispositivo y nunca se envían a un servidor».</small>",
-      check6:"Preparar el icono PNG de 512×512 y el gráfico destacado de 1024×500. <small>Usa tal cual los colores y la composición del boceto de icono de arriba.</small>",
+      footNote:"Las fotos se procesan solo en tu dispositivo y nunca se envían a un servidor · Sin anuncios",
+      drawerHintOpen:"Toca para abrir cámara · filtros",
+      drawerHintClose:"Toca para cerrar",
       privacyLink:"Política de privacidad",
       paywallAria:"Información de compra del Pack PRO",
       pwPrice:"<b>₩3,300</b> · Paga una vez y úsalo para siempre. No es una suscripción.",
@@ -1882,8 +1735,8 @@ ONDA Film은 복잡한 보정 없이, 필터 하나로 그날의 분위기를 �
       toastUnlocked:"Pack PRO desbloqueado. Prueba todos los filtros, el sello y las cuadrículas.",
       toastRelocked:"Bloqueado otra vez. Los 9 filtros gratis siguen funcionando.",
       toastBuy:"En la app real esto abre el pago de Google Play. En el ejemplo usa el botón de abajo.",
-      toastCopied:"Copiado. Pégalo en Play Console.",
-      toastCopyFail:"No se pudo copiar. Mantén pulsado para copiar.",
+      toastStampLocked:"El sello de fecha se desbloquea en el Pack PRO: ábrelo para ver la fecha también en el visor en vivo.",
+      toastCamWait:"La vista de la cámara aún se está preparando. Inténtalo de nuevo en un momento.",
       toastCutsMax:"Máximo 4 fotos para la tira.", toastCutsLoaded:"Cargué {n} foto(s) para la tira.",
       toastCutsCleared:"Llené los 4 huecos con la foto actual.", toastCutFail:"No pude cargar una foto de la tira.",
       toastContactMax:"Máximo 12 fotos para la hoja de contacto.", toastContactLoaded:"Cargué {n} foto(s) para la hoja de contacto.",
@@ -2060,7 +1913,7 @@ ONDA Film은 복잡한 보정 없이, 필터 하나로 그날의 분위기를 �
       ctx.fillStyle=pat; ctx.fillRect(0,0,W,H);
       ctx.restore();
     }
-    if(state.stampOn && !opts.thumb && !opts.noStamp) drawStamp(ctx,W,H);
+    if(stampActive() && !opts.thumb && !opts.noStamp) drawStamp(ctx,W,H);
   }
 
   function stampParts(){
@@ -2086,7 +1939,11 @@ ONDA Film은 복잡한 보정 없이, 필터 하나로 그날의 분위기를 �
     if(a === 270) return -Math.PI/2;
     return 0;
   }
+  /* Single source of truth: the date stamp shows only when unlocked AND switched on. */
+  function stampActive(){ return !!(state.unlocked && state.stampOn); }
+
   function drawStamp(ctx,W,H){
+    if(!stampActive()) return;
     var orange=state.stampStyle==="orange";
     var text=orange?stampMonoText():stampDotsText();
     var note=diaryNote();
@@ -2097,30 +1954,40 @@ ONDA Film은 복잡한 보정 없이, 필터 하나로 그날의 분위기를 �
     var vW=swapped?H:W, vH=swapped?W:H;
     var shortSide=Math.min(W,H);
     var size=Math.max(15, shortSide*0.05);
-    var pad=shortSide*0.055;
+    var pad=shortSide*0.06;
     /* landscape photos always sit bottom-right, right-side up; portrait photos honour the chosen corner */
     var right=landscapePhoto ? true : state.stampPos.indexOf("r")>0;
     var bottom=landscapePhoto ? true : state.stampPos.indexOf("b")===0;
+    ctx.save();
+    ctx.font="700 "+size+"px 'IBM Plex Mono', monospace";
+    try{ ctx.letterSpacing=(size*0.12)+"px"; }catch(e){}
+    function textWidth(){
+      if(ctx.measureText){ try{ return ctx.measureText(text).width; }catch(e){} }
+      return text.length*size*0.66;   /* conservative estimate when measureText is unavailable */
+    }
+    /* shrink the whole line only if it would overflow the safe area (never clip characters) */
+    var maxTextW=vW-pad*2*1.25;
+    var guard=0;
+    while(size>12 && guard<26 && textWidth()>maxTextW){
+      size*=0.94; guard++;
+      ctx.font="700 "+size+"px 'IBM Plex Mono', monospace";
+      try{ ctx.letterSpacing=(size*0.12)+"px"; }catch(e){}
+    }
+    var tw=textWidth();
+    /* safe insets: keep glyphs, glow shadow and letter-spacing inside the canvas edges */
+    var safeX=Math.max(pad, size*0.95)+size*0.2;
+    var safeY=Math.max(pad*0.9, size*0.95);
+    var vx=right ? (vW-safeX) : safeX;
+    if(right && vx-tw<safeX*0.55) vx=Math.min(vW-safeX, tw+safeX*0.55);
+    if(!right && vx+tw>vW-safeX*0.55) vx=Math.max(safeX*0.55, vW-safeX*0.55-tw);
+    var vy=bottom ? (vH-safeY) : safeY;
     /* anchor in the viewer's frame (view space), then map back to canvas space */
-    var vx=right?vW-pad:pad, vy=bottom?vH-pad*.8:pad*.8;
     var dx=vx-vW/2, dy=vy-vH/2, rx=dx, ry=dy;
     if(rot===Math.PI/2){ rx=dy; ry=-dx; }
     else if(rot===-Math.PI/2){ rx=-dy; ry=dx; }
     else if(rot===Math.PI){ rx=-dx; ry=-dy; }
     var x=W/2+rx, y=H/2+ry;
-    ctx.save();
-    if(rot){ ctx.translate(x,y); ctx.rotate(rot); x=0; y=0; }
-    ctx.font="700 "+size+"px 'IBM Plex Mono', monospace";
-    try{ ctx.letterSpacing=(size*0.12)+"px"; }catch(e){}
-    /* keep the date + diary note on one clean line: shrink slightly only if it would overflow */
-    if(ctx.measureText){
-      var maxW=vW-pad*2, guard=0;
-      while(size>12 && guard<24 && ctx.measureText(text).width>maxW){
-        size*=0.94; guard++;
-        ctx.font="700 "+size+"px 'IBM Plex Mono', monospace";
-        try{ ctx.letterSpacing=(size*0.12)+"px"; }catch(e){}
-      }
-    }
+    if(rot){ ctx.translate(x,y); ctx.rotate(-rot); x=0; y=0; }  /* inverse of view->canvas so text stays upright for the grip */
     ctx.textAlign=right?"right":"left";
     ctx.textBaseline=bottom?"bottom":"top";
     if(orange){ ctx.shadowColor="rgba(255,120,20,.9)"; ctx.shadowBlur=size*.45; ctx.fillStyle="#ff8a1e"; }
@@ -2391,7 +2258,8 @@ ONDA Film은 복잡한 보정 없이, 필터 하나로 그날의 분위기를 �
       canvas.width=W; canvas.height=H;
       var ctx=canvas.getContext("2d");
       var ph=document.createElement("canvas");
-      renderPhoto(ph, {maxDim: isPreview?1100:1920, ratio: state.ratio});
+      /* the story photo itself is cropped to a true 9:16 (0.5625) so frame + photo ratio match */
+      renderPhoto(ph, {maxDim: isPreview?1100:1920, ratio: 9/16});
       drawStory(ctx, ph, W, H);
       return;
     }
@@ -2514,17 +2382,9 @@ ONDA Film은 복잡한 보정 없이, 필터 하나로 그날의 분위기를 �
       fn(b.dataset[attr]);
     });
   }
-  chipGroup("ratios","ratio",function(v){ state.ratio=(v==="orig"?null:parseFloat(v)); syncAspectBadge(); refresh(); });
+  chipGroup("ratios","ratio",function(v){ state.ratio=(v==="orig"?null:parseFloat(v)); syncFrameState(); refresh(); });
   chipGroup("stampStyles","style",function(v){ state.stampStyle=v; refresh(); });
-  chipGroup("stampPos","pos",function(v){ state.stampPos=v; placeOverlays(); refresh(); });
-  function placeOverlays(){
-    var inOrig = state.mode==="original";
-    var top=inOrig && state.stampOn && state.stampPos.charAt(0)==="t";
-    var bottom=inOrig && state.stampOn && state.stampPos.charAt(0)==="b";
-    $("stageTop").style.top=top?"56px":"12px";
-    $("stageBottom").style.bottom=bottom?"56px":"12px";
-    $("guide").style.display = inOrig ? "" : "none";
-  }
+  chipGroup("stampPos","pos",function(v){ state.stampPos=v; syncFrameState(); refresh(); });
   chipGroup("guides","guide",function(v){ state.guide=v; drawGuide(); });
 
   /* ---------- guide overlay ---------- */
@@ -2553,9 +2413,13 @@ ONDA Film은 복잡한 보정 없이, 필터 하나로 그날의 분위기를 �
   $("stampDate").value=today.getFullYear()+"-"+String(today.getMonth()+1).padStart(2,"0")+"-"+String(today.getDate()).padStart(2,"0");
   $("stampDate").addEventListener("change",refresh);
   $("stampToggle").addEventListener("change",function(e){
-    state.stampOn=e.target.checked;
-    $("stampBody").classList.toggle("stamp-off",!state.stampOn);
-    placeOverlays(); refresh();
+    if(!state.unlocked){
+      /* locked: the switch is disabled; keep every indicator truthful */
+      syncStampUI();
+      return;
+    }
+    state.stampOn=!!e.target.checked;
+    syncStampUI(); refresh();
   });
 
   /* ---------- compare ---------- */
@@ -2588,18 +2452,17 @@ ONDA Film은 복잡한 보정 없이, 필터 하나로 그날의 분위기를 �
     $("optPolaroid").classList.toggle("show", state.mode==="polaroid");
     $("optStrip").classList.toggle("show", state.mode==="strip");
     $("optContact").classList.toggle("show", state.mode==="contact");
-    syncAspectBadge();
-    placeOverlays();
+    syncFrameState();
     refresh();
   }
-  chipGroup("frameModes","mode",function(v){ state.mode=v; onModeChange(); });
+  chipGroup("frameModes","mode",function(v){ setMode(v); });
   var polDateBtn=$("polaroidDateBtn");
   polDateBtn.addEventListener("click",function(){
     state.polaroidDate=!state.polaroidDate;
     polDateBtn.setAttribute("aria-pressed", state.polaroidDate?"true":"false");
     refresh();
   });
-  chipGroup("stripLayout","layout",function(v){ state.stripLayout=v; refresh(); });
+  chipGroup("stripLayout","layout",function(v){ state.stripLayout=v; syncFrameState(); refresh(); });
   chipGroup("stripColor","color",function(v){ state.stripColor=v; refresh(); });
 
   /* ---------- Darkroom Contact Sheet: 6/12 frames + multi-photo pick ---------- */
@@ -2607,6 +2470,7 @@ ONDA Film은 복잡한 보정 없이, 필터 하나로 그날의 분위기를 �
     state.contactCount = (v==="12") ? 12 : 6;
     try{ localStorage.setItem("onda_contact_count", String(state.contactCount)); }catch(e){}
     updateContactStatus();
+    syncFrameState();
     refresh();
   });
   function closeContactShots(){
@@ -2774,12 +2638,17 @@ ONDA Film은 복잡한 보정 없이, 필터 하나로 그날의 분위기를 �
   }
 
   /* ---------- camera: live viewfinder + graceful device-camera capture fallback ---------- */
-  var stream=null, facing="environment", liveCamBlocked=false, shooting=false;
+  var stream=null, facing="environment", liveCamBlocked=false, shooting=false, camToken=0;
+  function stopStream(s){
+    if(!s) return;
+    try{ s.getTracks().forEach(function(tr){ try{ tr.stop(); }catch(e){} }); }catch(e){}
+  }
   function stopCam(){
+    camToken++;                 /* invalidate any getUserMedia promise still in flight */
     clearTimerCount();
     torchOn = false;
     try{ setTorch(false); }catch(e){}
-    if(stream){ try{ stream.getTracks().forEach(function(tr){ tr.stop(); }); }catch(e){} stream=null; }
+    if(stream){ stopStream(stream); stream=null; }
     var cv=$("camVideo"); if(cv){ try{ cv.pause(); }catch(e){} cv.srcObject=null; }
     var ce=$("cam"); if(ce){ ce.classList.remove("open"); ce.style.display="none"; }
     if(document.body && document.body.classList) document.body.classList.remove("cam-open");
@@ -2800,6 +2669,7 @@ ONDA Film은 복잡한 보정 없이, 필터 하나로 그날의 분위기를 �
     el.setAttribute("data-video-size", w + "x" + h);
   }
   function showCamStream(s){
+    if(stream && stream !== s){ stopStream(stream); }
     stream=s;
     var cv=$("camVideo"); cv.srcObject=s;
     try{ var p=cv.play(); if(p && p.catch) p.catch(function(){}); }catch(e){}
@@ -2814,45 +2684,69 @@ ONDA Film은 복잡한 보정 없이, 필터 하나로 그날의 분위기를 �
     if(camFlashOn) torchOn = setTorch(true);
     syncCamAspect();
     syncCamOverlay();
+    syncStampUI();
+  }
+  /* request a stream for the current facing; stale promises from older requests are stopped + ignored */
+  function requestCamStream(onFail){
+    var myToken = ++camToken;
+    function attach(s){
+      if(myToken !== camToken){ stopStream(s); return; }
+      showCamStream(s);
+    }
+    function fail(err){
+      if(myToken !== camToken) return;
+      if(onFail) onFail(err);
+    }
+    if(!canLiveCam()){ fail({name:"NotSupportedError"}); return; }
+    navigator.mediaDevices.getUserMedia({video:{facingMode:facing},audio:false}).then(attach).catch(function(err){
+      if(myToken !== camToken) return;
+      var name=(err && err.name)||"";
+      if(name==="OverconstrainedError"||name==="ConstraintNotSatisfiedError"||name==="NotFoundError"){
+        navigator.mediaDevices.getUserMedia({video:true,audio:false}).then(attach).catch(fail);
+      }else fail(err);
+    });
   }
   function startCam(){
     if(liveCamBlocked || !canLiveCam()){
       if(!canLiveCam()) toast(t("toastNoCam"));
       openCaptureFallback(); return;
     }
-    var fail=function(err){
+    clearTimerCount();
+    shooting = false;
+    if(stream){ stopStream(stream); stream=null; }
+    var cv0=$("camVideo"); if(cv0) cv0.srcObject=null;
+    requestCamStream(function(err){
       var name=(err && err.name)||"";
       liveCamBlocked=true;
       toast((name==="NotAllowedError"||name==="PermissionDeniedError"||name==="SecurityError") ? t("toastCamPerm") : t("toastNoCam"));
       openCaptureFallback();
-    };
-    navigator.mediaDevices.getUserMedia({video:{facingMode:facing},audio:false}).then(showCamStream).catch(function(err){
-      var name=(err && err.name)||"";
-      if(name==="OverconstrainedError"||name==="ConstraintNotSatisfiedError"||name==="NotFoundError"){
-        navigator.mediaDevices.getUserMedia({video:true,audio:false}).then(showCamStream).catch(fail);
-      }else fail(err);
+    });
+  }
+  function flipCam(){
+    if(!canLiveCam()){ toast(t("toastNoCam")); return; }
+    clearTimerCount();
+    facing=(facing==="environment")?"user":"environment";
+    if(stream){ stopStream(stream); stream=null; }
+    var cv=$("camVideo"); if(cv) cv.srcObject=null;
+    requestCamStream(function(){
+      /* keep the overlay open with the previous orientation unavailable */
+      toast(t("toastNoCam"));
     });
   }
   $("cameraBtn").addEventListener("click",startCam);
   $("camClose").addEventListener("click",stopCam);
-  $("camFlip").addEventListener("click",function(){
-    facing=(facing==="environment")?"user":"environment";
-    if(stream){ try{ stream.getTracks().forEach(function(tr){ tr.stop(); }); }catch(e){} stream=null; }
-    var cv=$("camVideo"); if(cv) cv.srcObject=null;
-    navigator.mediaDevices.getUserMedia({video:{facingMode:facing},audio:false}).then(showCamStream).catch(function(){
-      navigator.mediaDevices.getUserMedia({video:true,audio:false}).then(showCamStream).catch(function(){ toast(t("toastNoCam")); });
-    });
-  });
+  $("camFlip").addEventListener("click",flipCam);
   $("camShoot").addEventListener("click",function(){
     if(shooting || timerTick) return;
-    var v=$("camVideo"); if(!v.videoWidth) return;
+    var v=$("camVideo");
+    if(!v || !v.videoWidth){ toast(t("toastCamWait")); return; }
     if(state.timer > 0){ startTimer(state.timer); return; }
     fireShutter();
   });
   document.addEventListener("visibilitychange",function(){ if(document.hidden && stream) stopCam(); });
 
   /* ---------- live camera overlay: leather viewfinder, per-camera deck, grid / stamp / flash ---------- */
-  var camGridOn = true, camStampOn = true, camFlashOn = false, torchOn = false;
+  var camGridOn = true, camFlashOn = false, torchOn = false;
   function camTrack(){
     try{ if(stream && stream.getVideoTracks) return stream.getVideoTracks()[0] || null; }catch(e){}
     return null;
@@ -2919,14 +2813,10 @@ ONDA Film은 복잡한 보정 없이, 필터 하나로 그날의 분위기를 �
       var lk = $("camLeak"); if(lk){ try{ lk.style.opacity = String(Math.max(0, Math.min(1, (state.leak / 100) * 0.9))); }catch(e){} }
       var ap = $("camAspectPill");
       if(ap) ap.textContent = ($("aspectBadge") && $("aspectBadge").textContent) || "3:4";
-      var ar = 0.75;
-      if(state.mode === "story") ar = 0.5625;
-      else if(state.mode === "polaroid") ar = 1;
-      else if(state.mode === "contact") ar = 1.5;
-      else if(state.mode === "strip") ar = 0.75;
-      else if(state.ratio != null) ar = state.ratio;
+      var fd = framePreviewDims();
+      var ar = (fd[1] ? fd[0] / fd[1] : 0.75);
       if(isLandscapeView()) ar = 1.3333;
-      try{ el.style.setProperty("--cam-ar", String(ar)); }catch(e){}
+      try{ el.style.setProperty("--cam-ar", String(Math.round(ar * 10000) / 10000)); }catch(e){}
       syncCamDeck();
     }catch(e){}
   }
@@ -2938,9 +2828,10 @@ ONDA Film은 복잡한 보정 없이, 필터 하나로 그날의 분위기를 �
       if($("cam")) $("cam").classList.toggle("grid-off", !camGridOn);
     });
     if(stampBtn) stampBtn.addEventListener("click", function(){
-      camStampOn = !camStampOn;
-      stampBtn.setAttribute("aria-pressed", camStampOn ? "true" : "false");
-      if($("cam")) $("cam").classList.toggle("stamp-off", !camStampOn);
+      /* the live viewfinder stamp is the SAME single state as the stamp tab toggle */
+      if(!state.unlocked){ toast(t("toastStampLocked")); syncStampUI(); return; }
+      setStamp(!state.stampOn);
+      refresh();
     });
     if(deckBtn) deckBtn.addEventListener("click", function(){ stopCam(); });
     if(flashBtn) flashBtn.addEventListener("click", function(){
@@ -3035,9 +2926,22 @@ ONDA Film은 복잡한 보정 없이, 필터 하나로 그날의 분위기를 �
     drawPresets();
     toast(t("presetSaved",{n:slot+1,name:fName(f)}));
   }
+  function pulseEl(el){
+    if(!el || !el.classList) return;
+    el.classList.remove("pulse");
+    try{ void el.offsetWidth; }catch(e){}
+    el.classList.add("pulse");
+    setTimeout(function(){ try{ el.classList.remove("pulse"); }catch(e){} }, 640);
+  }
   function applyPreset(slot){
     var p=readPreset(slot);
-    if(!p){ savePreset(slot); return; }
+    if(!p){
+      /* empty slot: friendly hint toast + light pulse instead of silently saving */
+      toast(t("slotEmptyHint"));
+      pulseEl($("presetSlot"+(slot+1)));
+      pulseEl($("presetSaveBtn"));
+      return;
+    }
     var target=filterById(p.filterId);
     if(!target){ toast(t("presetNotFound")); return; }
     selectFilter(target);
@@ -3078,20 +2982,17 @@ ONDA Film은 복잡한 보정 없이, 필터 하나로 그날의 분위기를 �
     btn.setAttribute("aria-pressed",on?"true":"false");
     btn.textContent=on?t("previewUnlockOff"):t("previewUnlockOn");
     if(on){
-      state.stampOn=true; $("stampToggle").checked=true;
-      $("stampBody").classList.remove("stamp-off");
+      state.stampOn=true;
       state.guide="thirds"; setChips("guides","guide","thirds"); drawGuide();
-      placeOverlays();
       $("proPreview").hidden=true;
       toast(t("toastUnlocked"));
     }else{
-      state.stampOn=false; $("stampToggle").checked=false;
-      $("stampBody").classList.add("stamp-off");
+      state.stampOn=false;
       state.guide="off"; setChips("guides","guide","off"); drawGuide();
-      placeOverlays();
       if(isLockedFilter(state.filter)) selectFilter(FILTERS[1]);
       toast(t("toastRelocked"));
     }
+    syncFrameState();   /* toggle / aria-checked / lock card / preview stamp / cam HUD all follow */
     refresh();
   }
   $("openPaywallBtn").addEventListener("click",openPaywall);
@@ -3106,25 +3007,6 @@ ONDA Film은 복잡한 보정 없이, 필터 하나로 그날의 분위기를 �
   });
   $("buyBtn").addEventListener("click",function(){ toast(t("toastBuy")); });
   $("paywallPreviewBtn").addEventListener("click",function(){ closePaywall(); setUnlocked(true); });
-
-  /* ---------- copy store text ---------- */
-  Array.prototype.forEach.call(document.querySelectorAll("[data-copy]"),function(btn){
-    btn.addEventListener("click",function(){
-      var text=$(btn.dataset.copy).textContent.trim();
-      function done(){ toast(t("toastCopied")); }
-      if(navigator.clipboard && navigator.clipboard.writeText){
-        navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(); });
-      }else fallback();
-      function fallback(){
-        var ta=document.createElement("textarea");
-        ta.value=text; ta.style.position="fixed"; ta.style.opacity="0";
-        document.body.appendChild(ta); ta.select();
-        try{ document.execCommand("copy"); done(); }
-        catch(e){ toast(t("toastCopyFail")); }
-        ta.remove();
-      }
-    });
-  });
 
   /* ---------- camera shelf: 8 tactile camera bodies (2 rows x 4) ---------- */
   var CAMERAS = {
@@ -3342,10 +3224,9 @@ ONDA Film은 복잡한 보정 없이, 필터 하나로 그날의 분위기를 �
     syncFrameCounter();
   }
   function setStamp(on){
-    state.stampOn = !!on;
-    var tg = $("stampToggle"); if(tg) tg.checked = state.stampOn;
-    var sb = $("stampBody"); if(sb) sb.classList.toggle("stamp-off", !state.stampOn);
-    placeOverlays();
+    /* stamp can never be switched on while the PRO pack is locked */
+    state.stampOn = !!on && !!state.unlocked;
+    syncStampUI();
   }
   function syncCamUI(){
     if(!camShelfRow) return;
@@ -3370,7 +3251,7 @@ ONDA Film은 복잡한 보정 없이, 필터 하나로 그날의 분위기를 �
     state.grain = c.grain; setSlider("grain", c.grain);
     state.leak = c.leak; setSlider("leak", c.leak);
     if(state.mode !== c.mode) setMode(c.mode);
-    setStamp(c.stamp && state.unlocked);
+    setStamp(!!c.stamp);
     syncCamUI();
     try{ localStorage.setItem("onda_last_cam", id); }catch(e){}
     if(!silent) sfx("tick");
@@ -3428,20 +3309,83 @@ ONDA Film은 복잡한 보정 없이, 필터 하나로 그날의 분위기를 �
       }
     }catch(e){}
   }
-  function syncAspectBadge(){
-    var el = $("aspectBadge"); if(!el) return;
-    var label;
-    if(state.mode === "story") label = "9:16";
-    else if(state.mode === "polaroid") label = "1:1";
-    else if(state.mode === "strip") label = "3:4";
-    else if(state.mode === "contact") label = "3:2";
-    else if(state.ratio == null) label = t("ratioOrig");
-    else {
-      var r = parseFloat(state.ratio);
-      label = (r === 1 ? "1:1" : (r === 0.8 ? "4:5" : (r === 0.5625 ? "9:16" : "3:4")));
+  /* ---------- single source of truth: frame mode / ratio / aspect badge / stamp overlay ---------- */
+  function framePreviewDims(){
+    var m = state.mode;
+    if(m === "story") return [540, 960];
+    if(m === "polaroid"){ var W2 = 560; return [W2, Math.round(W2 * 1260 / 1080)]; }
+    if(m === "contact"){
+      var W4 = 600, cm = contactMetrics(state.contactCount === 12 ? 12 : 6, W4);
+      return [W4, cm.H];
     }
-    el.textContent = label;
+    if(m === "strip"){
+      var isStrip = state.stripLayout === "strip";
+      var W3 = isStrip ? 300 : 600;
+      var u = isStrip ? W3 / 480 : W3 / 1080;
+      return [W3, Math.round((isStrip ? 2451 : 1483) * u)];
+    }
+    var sw = state.srcW || 736, sh = state.srcH || 1312;
+    var crop = cropRect(sw, sh, state.ratio);
+    var scale = Math.min(1, 1100 / Math.max(crop.w, crop.h));
+    return [Math.max(2, Math.round(crop.w * scale)), Math.max(2, Math.round(crop.h * scale))];
+  }
+  function ratioLabelFor(w, h){
+    if(!w || !h) return "3:4";
+    var r = w / h;
+    var table = [[1, 1, "1:1", 0.02], [4, 5, "4:5", 0.02], [6, 7, "6:7", 0.012], [3, 4, "3:4", 0.035],
+                 [2, 3, "2:3", 0.025], [9, 16, "9:16", 0.02], [1, 5, "1:5", 0.015],
+                 [5, 3, "5:3", 0.035], [3, 2, "3:2", 0.045], [4, 3, "4:3", 0.035], [16, 9, "16:9", 0.04]];
+    var best = null, bestD = 1e9;
+    for(var i = 0; i < table.length; i++){
+      var target = table[i][0] / table[i][1], d = Math.abs(r - target);
+      if(d <= table[i][3] && d < bestD){ bestD = d; best = table[i][2]; }
+    }
+    if(best) return best;
+    return (Math.round(r * 100) / 100) + ":1";
+  }
+  function syncAspectBadge(){
+    var el = $("aspectBadge");
+    var d = framePreviewDims();
+    var ar = d[1] ? d[0] / d[1] : 0.75;
+    var label;
+    if(state.mode === "original" && state.ratio == null) label = t("ratioOrig");
+    else label = ratioLabelFor(d[0], d[1]);
+    if(el) el.textContent = label;
     var cp = $("camAspectPill"); if(cp) cp.textContent = label;
+    var stage = $("stage");
+    if(stage){
+      stage.setAttribute("data-frame", state.mode);
+      try{ stage.style.setProperty("--frame-ar", String(Math.round(ar * 10000) / 10000)); }catch(e){}
+    }
+    return ar;
+  }
+  function placeOverlays(){
+    var inOrig = state.mode === "original";
+    var top = inOrig && stampActive() && state.stampPos.charAt(0) === "t";
+    $("stageTop").style.top = top ? "54px" : "12px";
+    $("guide").style.display = inOrig ? "" : "none";
+  }
+  function syncStampUI(){
+    var on = stampActive();
+    var tg = $("stampToggle");
+    if(tg){
+      tg.checked = on;
+      tg.disabled = !state.unlocked;
+      tg.setAttribute("aria-checked", on ? "true" : "false");
+      if(tg.disabled) tg.setAttribute("disabled", "disabled"); else tg.removeAttribute("disabled");
+    }
+    var sb = $("stampBody"); if(sb) sb.classList.toggle("stamp-off", !on);
+    var sc = $("stampCard"); if(sc) sc.classList.toggle("locked", !state.unlocked);
+    var cam = $("cam"); if(cam) cam.classList.toggle("stamp-off", !on);
+    var cb = $("camStampBtn");
+    if(cb){ cb.setAttribute("aria-pressed", on ? "true" : "false"); cb.disabled = !state.unlocked; }
+    placeOverlays();
+  }
+  /* one entry point: frame mode / ratio / stamp / lock changes all flow through here */
+  function syncFrameState(){
+    syncAspectBadge();
+    syncStampUI();
+    syncCamOverlay();
   }
   /* ---------- drawer sheet: state + GPU spring snap (transform only, no layout thrash) ---------- */
   var drawerSnap = null;
@@ -3533,6 +3477,13 @@ ONDA Film은 복잡한 보정 없이, 필터 하나로 그날의 분위기를 �
       if(next && drawerEl.classList.contains("collapsed")) setDrawerCollapsed(false);
     }
     syncDrawerH();
+    if(next && drawerPanes){
+      /* bring the opened pane into view inside the scrollable sheet (camera shelf stays above it) */
+      try{
+        var paneEl = drawerPanes.querySelector('.pane[data-pane="' + next + '"]');
+        if(paneEl && paneEl.scrollIntoView) paneEl.scrollIntoView({behavior:"smooth", block:"nearest"});
+      }catch(e){}
+    }
   }
   if(drawerTabs) drawerTabs.addEventListener("click", function(e){
     var b = (e.target && e.target.closest) ? e.target.closest(".dtab") : null;
@@ -3739,6 +3690,15 @@ ONDA Film은 복잡한 보정 없이, 필터 하나로 그날의 분위기를 �
       setDrawerCollapsed(!(drawerEl && drawerEl.classList.contains("collapsed")));
     });
   }
+  if(drawerHead){
+    /* the whole handle row (pill + hint text + caret) is a tap target to toggle the sheet */
+    drawerHead.addEventListener("click", function(e){
+      var tg = e && e.target;
+      if(tg && tg.closest && tg.closest("#drawerHandle")) return;   /* handled by the button itself */
+      if(suppressHandleClick){ suppressHandleClick = false; return; }
+      setDrawerCollapsed(!(drawerEl && drawerEl.classList.contains("collapsed")));
+    });
+  }
   if(drawerEl){
     /* a click that lands somewhere else in the sheet never leaves the tap toggle swallowed */
     drawerEl.addEventListener("click", function(e){
@@ -3802,6 +3762,7 @@ ONDA Film은 복잡한 보정 없이, 필터 하나로 그날의 분위기를 �
     if(el){ el.classList.remove("show"); el.textContent = ""; }
   }
   function startTimer(sec){
+    if(timerTick) return;                 /* one countdown at a time */
     var left = sec;
     var el = $("camTimer");
     if(el){ el.textContent = String(left); el.classList.add("show"); }
@@ -3835,7 +3796,7 @@ ONDA Film은 복잡한 보정 없이, 필터 하나로 그날의 분위기를 �
     if(v.videoWidth > v.videoHeight && state.ratio != null){
       state.ratio = null;
       setChips("ratios","ratio","orig");
-      syncAspectBadge();
+      syncFrameState();
     }
     var c = document.createElement("canvas"); c.width = v.videoWidth; c.height = v.videoHeight;
     c.getContext("2d").drawImage(v, 0, 0, c.width, c.height);
@@ -3940,26 +3901,31 @@ ONDA Film은 복잡한 보정 없이, 필터 하나로 그날의 분위기를 �
   }
 
   /* ---------- language ---------- */
-  function syncText(){
+  function renderFilterNames(){
     Array.prototype.forEach.call(filtersEl.children,function(b){
       var f=filterById(b.dataset.id); if(!f) return;
       var locked=(f.id!=="orig" && !f.free);
       var nm=fName(f);
       b.setAttribute("aria-label", nm+(locked?" ("+t("filterPro")+")":(f.id==="orig"?"":" ("+t("filterFree")+")")));
-      b.querySelector(".fname").innerHTML=esc(nm)+(locked?' <span class="pro-tag">PRO</span>':"");
+      /* name text + PRO badge as separate flex items so the badge is never clipped on narrow screens */
+      b.querySelector(".fname").innerHTML='<span class="fname-txt">'+esc(nm)+'</span>'+(locked?'<span class="pro-tag">PRO</span>':"");
     });
+  }
+  /* ---------- language ---------- */
+  function syncText(){
+    renderFilterNames();
     $("filterCount").textContent=t("filterCount");
     $("curFilterName").textContent=fName(state.filter);
     $("curFilterDesc").textContent=fDesc(state.filter)+" · "+t("holdHint");
     $("proStatus").textContent=state.unlocked?t("proStatusUnlocked"):t("proStatusLocked");
     $("previewUnlockBtn").textContent=state.unlocked?t("previewUnlockOff"):t("previewUnlockOn");
     $("srcLabel").textContent=t(state.srcLabelKey||"srcSample");
-    syncAspectBadge();
     drawPresets();
     updateCutStatus();
     updateContactStatus();
     syncCamUI();
     renderTut();
+    syncFrameState();
   }
   function applyLang(l){
     if(!I18N[l]) l="ko";
@@ -4012,7 +3978,7 @@ ONDA Film은 복잡한 보정 없이, 필터 하나로 그날의 분위기를 �
       updateContactStatus();
     }catch(e){}
     syncCamUI();
-    syncAspectBadge();
+    syncFrameState();
     syncOrientation();
     syncDrawerH();
     initSplashAndTutorial();

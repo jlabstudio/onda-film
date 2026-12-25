@@ -1,13 +1,16 @@
-/* ONDA Film Service Worker — offline cache (ondafilm-v2)
+/* ONDA Film Service Worker — offline cache (ondafilm-v3)
+ * v3: 100% original physical mechanical foley — two-stage shutter sound per camera body, film-advance
+ *     ratchet wind (ONDA M1, GOLD 800), INST SQ film-eject motor whir, machined-metal dial tick, watch-tick
+ *     self-timer. Rendered into AudioBuffers at runtime: no oscillator beeps, no audio files.
  * v2: smooth GPU drawer drag + flick snap, leather live-camera viewfinder, flash/torch.
  * - Only handles same-origin GET requests (GitHub Pages).
  * - Cache-first with background refresh (stale-while-revalidate).
- * - Clean activation: skipWaiting + delete every older cache (ondafilm-v1 …) + clients.claim
- *   so returning Chrome users get the v2 app on the very next load.
+ * - Clean activation: skipWaiting + delete every older cache (ondafilm-v1, v2 …) + clients.claim
+ *   so returning Chrome users get the v3 app on the very next load.
  * - Offline: serves the cached app; page navigations fall back to ./index.html.
  * - Cross-origin font/CDN requests are left to the network (never cached).
  */
-const CACHE_NAME = "ondafilm-v2";
+const CACHE_NAME = "ondafilm-v3";
 const PRECACHE_URLS = [
   "./",
   "./index.html",

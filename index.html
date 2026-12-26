@@ -721,6 +721,40 @@
     .shutter{width:66px;height:66px;}
     .cam-close-sq{justify-self:center;width:46px;height:46px;border-radius:13px;}
   }
+
+  /* ================= v19 (Karina v18 re-review — 4 items) ================= */
+  /* v19 #1: .drawer-body is the ONE scroll area and owns the space between the handle and the pinned quickbar:
+     flex:1 1 auto + min-height:0 lets it shrink inside the drawer's max-height, so its content ends at the quickbar top
+     and never slips behind the quickbar / tab bar. scroll-padding keeps the last row clear of the quickbar when scrolled to end. */
+  .drawer-body{flex:1 1 auto;min-height:0;overflow-y:auto;scroll-padding-bottom:48px;}
+  /* v19 #1: with a pane open keep a full touch-row of slack under the last control (36px, was 24px) */
+  .drawer.has-pane .drawer-body{padding-bottom:calc(36px + env(safe-area-inset-bottom,0px));}
+  /* v19 #1: the privacy link keeps real breathing room off the very bottom edge */
+  #drawerLegal{padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));}
+  .drawer.collapsed #drawerLegal{padding-bottom:calc(8px + env(safe-area-inset-bottom,0px));}
+  /* v19 #1: the 460px+ wide-viewport drawer rule must come AFTER the base .drawer rule to win the cascade (drawer + app column match) */
+  @media (min-width:460px){ .drawer{max-width:min(560px, 46dvh);} }
+
+  /* v19 #2: Latin micro-labels (9.5–11px) get a little word-spacing so 'Save photo', 'Guardar foto', 'Prueba PRO',
+     'Tap to collapse' / 'Toca para cerrar' never read as one glued word */
+  html:not([lang="ko"]) .qbtn-lbl,html:not([lang="ko"]) .handle-hint,html:not([lang="ko"]) .pro-trial-badge,
+  html:not([lang="ko"]) .chrome-lbl,html:not([lang="ko"]) .dtab,html:not([lang="ko"]) .pchip,html:not([lang="ko"]) .cam-name,
+  html:not([lang="ko"]) .btn,html:not([lang="ko"]) .sub-label,html:not([lang="ko"]) .fname-txt,html:not([lang="ko"]) .pro-tag,
+  html:not([lang="ko"]) .note-hint,html:not([lang="ko"]) .mode-hint,html:not([lang="ko"]) .tut-body,html:not([lang="ko"]) .card h2{word-spacing:.12em;}
+  html[lang="en"] .qbtn-lbl,html[lang="es"] .qbtn-lbl,html[lang="en"] .handle-hint,html[lang="es"] .handle-hint,
+  html[lang="en"] .pro-trial-badge,html[lang="es"] .pro-trial-badge{word-spacing:.16em;}
+
+  /* v19 #3: the PRO lock banner sits in normal flow above the locked controls on an opaque plate — it never lies over the buttons */
+  .locked-zone{display:flex;flex-direction:column;gap:6px;}
+  .lock-cover{position:static;inset:auto;width:100%;min-height:42px;padding:7px 12px;border:1px solid rgba(240,160,90,.42);border-radius:12px;
+    background:linear-gradient(180deg,#3a2a18 0%,#2a1e13 100%);backdrop-filter:none;font-size:13px;font-weight:800;color:var(--amber2);z-index:1;
+    box-shadow:inset 0 1px 0 rgba(255,226,188,.14), 0 4px 12px rgba(0,0,0,.35);}
+  body:not(.unlocked) .locked-zone > .chips,body:not(.unlocked) .locked-zone > .stamp-body{opacity:.42;}
+
+  /* v19 #4: right after a share completes the save button pulses strongly for 4 seconds, then releases */
+  .qbtn-save.is-hint .qbtn-ico{animation:saveHintPulse .9s ease-in-out infinite;border:1px solid rgba(255,226,188,.85);}
+  .qbtn-save.is-hint .qbtn-lbl{color:var(--amber2);font-weight:800;}
+  @keyframes saveHintPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(255,196,120,.65), 0 8px 20px rgba(240,150,70,.45);}50%{transform:scale(1.14);box-shadow:0 0 0 6px rgba(255,196,120,.28), 0 10px 28px rgba(255,170,80,.8);}}
 </style>
 </head>
 <body>
@@ -1503,6 +1537,7 @@
       toastSaveFail:"저장에 실패했어요. 다시 시도해 주세요.", toastSaved:"고화질로 저장했어요 ({w}×{h})",
       toastShareFail:"공유 이미지를 만들지 못했어요.",
       toastShareFallback:"바로 공유 미지원 환경이라 고화질로 저장했어요.",
+      toastShareDone:"공유했어요! '사진 저장'을 누르면 기기에도 남아요.",
       shareTitle:"ONDA Film 사진",
       toastUnlocked:"PRO 팩을 열었어요. 필터·스탬프·가이드를 다 써보세요.",
       toastRelocked:"다시 잠갔어요. 무료 필터 9종은 그대로 써요.",
@@ -1599,6 +1634,7 @@
       toastSaveFail:"Save failed. Please try again.", toastSaved:"Saved in high quality ({w}×{h})",
       toastShareFail:"Couldn't create the share image.",
       toastShareFallback:"Direct sharing isn't supported here, so it was saved in high quality.",
+      toastShareDone:"Shared! Tap 'Save photo' to keep a copy on your device.",
       shareTitle:"ONDA Film photo",
       toastUnlocked:"PRO Pack unlocked. Try every filter, stamp, and grid.",
       toastRelocked:"Locked again. The 9 free filters still work.",
@@ -1695,6 +1731,7 @@
       toastSaveFail:"保存に失敗しました。もう一度お試しください。", toastSaved:"高画質で保存しました（{w}×{h}）",
       toastShareFail:"共有用の画像を作成できませんでした。",
       toastShareFallback:"直接共有に対応していないため、高画質で保存しました。",
+      toastShareDone:"共有しました！「写真を保存」で端末にも残せます。",
       shareTitle:"ONDA Film の写真",
       toastUnlocked:"PROパックを解放しました。フィルター・スタンプ・ガイドを試してください。",
       toastRelocked:"再ロックしました。無料フィルター9種はそのまま使えます。",
@@ -1791,6 +1828,7 @@
       toastSaveFail:"儲存失敗，請再試一次。", toastSaved:"已高畫質儲存（{w}×{h}）",
       toastShareFail:"無法製作分享圖片。",
       toastShareFallback:"這裡不支援直接分享，已改以高畫質儲存。",
+      toastShareDone:"已分享！按「儲存照片」也能存到裝置。",
       shareTitle:"ONDA Film 照片",
       toastUnlocked:"已解鎖 PRO 套組，濾鏡、戳記、格線都可以用了。",
       toastRelocked:"已重新鎖定，9 款免費濾鏡照常使用。",
@@ -1887,6 +1925,7 @@
       toastSaveFail:"No se pudo guardar. Inténtalo de nuevo.", toastSaved:"Guardada en alta calidad ({w}×{h})",
       toastShareFail:"No pude crear la imagen para compartir.",
       toastShareFallback:"Aquí no se puede compartir directo; se guardó en alta calidad.",
+      toastShareDone:"¡Compartido! Pulsa «Guardar foto» para guardarlo en tu dispositivo.",
       shareTitle:"Foto de ONDA Film",
       toastUnlocked:"Pack PRO desbloqueado. Prueba todos los filtros, el sello y las cuadrículas.",
       toastRelocked:"Bloqueado otra vez. Los 9 filtros gratis siguen funcionando.",
@@ -2562,8 +2601,10 @@
   }
   var rafPending=false, saveRestQuiet=false;
   /* v17 #11: the save button's amber emphasis stands down after a completed share/save and re-arms on the next edit */
-  function restSaveBtn(){ try{ var b=$("saveBtn"); if(b && b.classList) b.classList.add("is-rest"); }catch(e){} }
-  function armSaveBtn(){ try{ var b=$("saveBtn"); if(b && b.classList) b.classList.remove("is-rest"); }catch(e){} }
+  function restSaveBtn(){ try{ var b=$("saveBtn"); if(b && b.classList){ b.classList.remove("is-hint"); b.classList.add("is-rest"); } }catch(e){} }
+  /* v19 #4: after a share, pulse the save button strongly for 4 s so the next step ('사진 저장') is unmistakable */
+  function hintSaveBtn(){ try{ var b=$("saveBtn"); if(!b || !b.classList) return; b.classList.remove("is-rest"); b.classList.add("is-hint"); if(b.__hintT) clearTimeout(b.__hintT); b.__hintT=setTimeout(function(){ try{ b.classList.remove("is-hint"); b.classList.add("is-rest"); }catch(e){} }, 4000); }catch(e){} }
+  function armSaveBtn(){ try{ var b=$("saveBtn"); if(b && b.classList){ b.classList.remove("is-rest"); b.classList.remove("is-hint"); } }catch(e){} }
   function refresh(){
     if(rafPending) return;
     rafPending=true;
@@ -3195,9 +3236,9 @@
       if(file && navigator.canShare && navigator.canShare({files:[file]}) && navigator.share){
         try{
           var pr = navigator.share({files:[file],title:t("shareTitle")});
-          if(pr && pr.then){ pr.then(function(){ clearQuickTap(); restSaveBtn(); }, function(){ clearQuickTap(); restSaveBtn(); }); }
-          else { clearQuickTap(); restSaveBtn(); }
-        }catch(e){ clearQuickTap(); restSaveBtn(); }
+          if(pr && pr.then){ pr.then(function(){ clearQuickTap(); toast(t("toastShareDone")); hintSaveBtn(); }, function(){ clearQuickTap(); hintSaveBtn(); }); }
+          else { clearQuickTap(); toast(t("toastShareDone")); hintSaveBtn(); }
+        }catch(e){ clearQuickTap(); hintSaveBtn(); }
       }else{
         var a=document.createElement("a");
         a.href=URL.createObjectURL(blob); a.download=fname;
@@ -3205,7 +3246,7 @@
         setTimeout(function(){ URL.revokeObjectURL(a.href); },4000);
         toast(t("toastShareFallback"));
         clearQuickTap();
-        restSaveBtn();
+        hintSaveBtn();
       }
     },"image/jpeg",0.92);
   });

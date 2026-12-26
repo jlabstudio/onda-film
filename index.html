@@ -755,6 +755,54 @@
   .qbtn-save.is-hint .qbtn-ico{animation:saveHintPulse .9s ease-in-out infinite;border:1px solid rgba(255,226,188,.85);}
   .qbtn-save.is-hint .qbtn-lbl{color:var(--amber2);font-weight:800;}
   @keyframes saveHintPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(255,196,120,.65), 0 8px 20px rgba(240,150,70,.45);}50%{transform:scale(1.14);box-shadow:0 0 0 6px rgba(255,196,120,.28), 0 10px 28px rgba(255,170,80,.8);}}
+
+  /* ================= v20 (Karina fix — v19 re-review residual 4 + scroll hint) ================= */
+  /* v20 #1: top chrome labels (도움말/소리/랜덤 감성) sat half-clipped at the viewport top edge:
+     give the app real top air (incl. safe area) and the 9px labels a full line box */
+  .app{padding-top:calc(10px + env(safe-area-inset-top,0px));}
+  .topbar{padding-top:2px;}
+  .chrome-btn .chrome-lbl{line-height:1.35;padding-top:1px;}
+  /* v20 #2: the brand tagline no longer fights the chrome buttons for one line (EN 'Keep today on film'
+     ellipsized against Help) — it takes its own line under the brand name, aligned with it */
+  .brand{flex-wrap:wrap;row-gap:0;}
+  .brand-tag{flex:1 1 100%;padding-left:33px;line-height:1.25;overflow:visible;text-overflow:clip;}
+  /* v20 #3: Korean PRO body copy read glued around the price (구도 가이드는 / 3,300원 / 한 번) — open the word gaps */
+  html[lang="ko"] .pro-card p{word-spacing:.05em;}
+  /* v20 #5: scroll hint — while more panel content waits below, the drawer body's bottom edge fades out
+     so the cut at the quickbar boundary reads as 'scroll for more', not as clipped content */
+  .drawer-body.can-scroll-down{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 30px),transparent 100%);mask-image:linear-gradient(180deg,#000 calc(100% - 30px),transparent 100%);}
+
+  /* ================= v20 camera shelf — one fluid 4×2 rack (seq 384, 4 conditions) ================= */
+  /* v20 CAM#1: the whole rack scales as one fluid unit from the shelf's own width (container query cqw + clamp):
+     the same 4-column × 2-row layout at 360 / 390 / 412 / 430, while gaps, thumbnail, name and row label sizes
+     shrink and grow together — no width breakpoints and no fixed px overrides for the rack */
+  .shelf{container-type:inline-size;container-name:camshelf;}
+  .shelf-rows{gap:clamp(3px,1.2cqw,7px);}
+  .cam-grid{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:clamp(2px,1.1cqw,6px);row-gap:0;}
+  .cam-card{gap:clamp(2px,.8cqw,4px);padding:clamp(2px,.8cqw,5px) clamp(1px,.5cqw,3px) clamp(4px,1.4cqw,6px);border-radius:clamp(10px,3.6cqw,16px);}
+  .cam-art{max-width:clamp(44px,16.6cqw,70px);}
+  .cam-name{font-size:clamp(10.5px,2.8cqw,12.5px);}
+  .cam-card[aria-pressed="true"]::after{width:clamp(12px,4.8cqw,20px);}
+  .row-label{margin:clamp(1px,.5cqw,3px) clamp(1px,.5cqw,4px) clamp(1px,.35cqw,2px);}
+  .row-label span{font-size:clamp(8.5px,2.2cqw,10.5px);padding:1px clamp(5px,1.8cqw,8px);}
+  /* v20 CAM#2/#3: 8 bodies = exactly one 4×2 page (no horizontal scroll: overflow-x hidden). Only when a 9th body
+     exists does JS add .is-paged; then the rack turns into a snap-paged swipe deck of 4×2 pages (8 bodies per page) */
+  .shelf-view{width:100%;min-width:0;overflow-x:hidden;overflow-y:visible;}
+  .shelf-page{width:100%;min-width:0;}
+  .shelf.is-paged .shelf-view{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none;}
+  .shelf.is-paged .shelf-view::-webkit-scrollbar{display:none;}
+  .shelf.is-paged .shelf-page{flex:0 0 100%;min-width:100%;scroll-snap-align:start;scroll-snap-stop:always;}
+  /* v20 CAM#4: a collapsed drawer keeps the current camera's body icon + name as a tap-to-expand chip on the head
+     strip (absolute, zero extra height). Hidden while expanded — the shelf itself shows the selection there. */
+  .cam-mini-chip{display:none;}
+  .drawer.collapsed .cam-mini-chip{display:inline-flex;position:absolute;top:5px;left:12px;max-width:calc(50% - 70px);min-height:24px;align-items:center;gap:4px;
+    padding:2px 7px 2px 5px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:var(--text);
+    font-size:10px;font-weight:800;letter-spacing:.02em;white-space:nowrap;z-index:2;}
+  .drawer.collapsed .cam-mini-chip:active{transform:scale(.96);}
+  .cam-mini-art{display:flex;align-items:center;justify-content:center;flex:none;width:26px;height:19px;}
+  .cam-mini-art svg{display:block;width:100%;height:100%;border-radius:3px;}
+  .cam-mini-name{min-width:0;overflow:hidden;text-overflow:ellipsis;}
+  .cam-mini-caret{width:11px;height:11px;flex:none;stroke:var(--amber2);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;}
 </style>
 </head>
 <body>
@@ -829,12 +877,19 @@
         </span>
       </button>
     </div>
+    <button type="button" class="cam-mini-chip" id="camMiniChip" aria-label="ONDA M1 · 탭해서 펼치기">
+      <span class="cam-mini-art" id="camMiniArt" aria-hidden="true"></span>
+      <span class="cam-mini-name" id="camMiniName">ONDA M1</span>
+      <svg class="cam-mini-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>
+    </button>
     <div class="drawer-body" id="drawerBody">
       <section class="shelf" id="camShelf" aria-label="카메라 8대 진열대" data-i18n-aria="shelfAria">
         <div class="shelf-intro sr">
           <h2 class="shelf-title" data-i18n="shelfTitle">카메라 8대 진열대</h2>
           <p class="shelf-sub" data-i18n="shelfSub">바디를 고르면 필름과 뷰파인더가 바뀌어요</p>
         </div>
+        <div class="shelf-view" id="camShelfView">
+          <div class="shelf-page" id="camShelfPage1">
         <div class="shelf-rows" id="camShelfRow" role="group">
           <div class="row-label"><span data-i18n="rowFilm">필름·디카</span></div>
           <div class="cam-grid">
@@ -1058,6 +1113,8 @@
             </button>
           </div>
         </div>
+          </div>
+        </div>
       </section>
 
 
@@ -1087,7 +1144,7 @@
           </section>
           <section class="card pro-card" aria-label="PRO 팩 안내" data-i18n-aria="proCardAria">
             <h2>ONDA Film <span class="pro-tag" data-i18n="proPackTag">PRO 팩</span> <span id="proStatus">잠겨 있어요</span></h2>
-            <p data-i18n-html="proBody">기본 필터 <b>9종은 무료</b>예요. 프리미엄 필터 2종(빈티지·카페 브라운), 날짜 스탬프, 구도 <span class="nw">가이드는 <b>3,300원</b></span> 한 번 결제로 평생 열려요. 구독이 아니에요.</p>
+            <p data-i18n-html="proBody">기본 필터 <b>9종은 무료</b>예요. 프리미엄 필터 2종(빈티지·카페 브라운), 날짜 스탬프, 구도 가이드는 <b>3,300원</b> 한 번 결제로 평생 열려요. 구독이 아니에요.</p>
             <div class="pro-row">
               <button type="button" class="btn save" id="openPaywallBtn" data-i18n="openPaywallBtn">PRO 팩 보기 · ₩3,300</button>
               <button type="button" class="btn" id="previewUnlockBtn" aria-pressed="false">PRO 미리 써보기</button>
@@ -1487,7 +1544,7 @@
       contactStatusCurrent:"현재 사진으로 {n}칸을 채워요", contactStatusCount:"사진 {n}/12장 선택됨",
       polNoteLbl:"즉석 프레임 손글씨", polNotePh:"{d} · 한 줄 메모", polNoteAria:"즉석 프레임 손글씨 메모", polNoteHint:"즉석 프레임 아래 여백에 손글씨로 적혀요. 날짜 스탬프 메모와 따로 저장돼요.",
       proPackTag:"PRO 팩", proStatusLocked:"잠겨 있어요", proStatusUnlocked:"열려 있어요",
-      proBody:"기본 필터 <b>9종은 무료</b>예요. 프리미엄 필터 2종(빈티지·카페 브라운), 날짜 스탬프, 구도 <span class=\"nw\">가이드는 <b>3,300원</b></span> 한 번 결제로 평생 열려요. <span class=\"nw\">구독이 아니에요.</span>",
+      proBody:"기본 필터 <b>9종은 무료</b>예요. 프리미엄 필터 2종(빈티지·카페 브라운), 날짜 스탬프, 구도 가이드는 <b>3,300원</b> 한 번 결제로 평생 열려요. <span class=\"nw\">구독이 아니에요.</span>",
       openPaywallBtn:"PRO 팩 보기 · ₩3,300", previewUnlockOn:"PRO 미리 써보기", previewUnlockOff:"다시 잠그기", proTrialBadge:"PRO 체험 중",
       proCardAria:"PRO 팩 안내",
       presetsTitle:"내 프리셋", presetsSub:"자주 쓰는 조합 1초 적용", presetsAria:"내 스타일 프리셋",
@@ -3443,6 +3500,7 @@
     pastel: {ins:[82,94], gr:[16,30], lk:[12,28]}
   };
   var camShelfRow = $("camShelfRow");
+  var camShelfEl = $("camShelf"), camShelfView = $("camShelfView");
   /* ---------- camera sound design (v4): REAL CC0 1.0 microphone-recorded shutters, base64-inlined ----------
      Two real recordings are embedded as base64 MP3 right here (zero network fetches — they play offline in the
      PWA and inside the single-file mini-app):
@@ -3643,8 +3701,8 @@
     syncStampUI();
   }
   function syncCamUI(){
-    if(!camShelfRow) return;
-    Array.prototype.forEach.call(camShelfRow.querySelectorAll(".cam-card"), function(b){
+    if(!camShelfEl) return;
+    Array.prototype.forEach.call(camShelfEl.querySelectorAll(".cam-card"), function(b){
       var on = b.dataset.cam === state.cam;
       b.setAttribute("aria-pressed", on ? "true" : "false");
       var nm = b.querySelector(".cam-name"), tg = b.querySelector(".cam-tag");
@@ -3655,6 +3713,7 @@
     $("camPill").textContent = c.pill;
     syncFrameCounter();
     syncCamOverlay();
+    syncCamMiniChip();
   }
   function applyCamera(id, silent){
     var c = CAMERAS[id]; if(!c) return;
@@ -3705,12 +3764,77 @@
     refresh();
     toast(t("toastReset"));
   }
-  if(camShelfRow){
-    camShelfRow.addEventListener("click", function(e){
+  if(camShelfEl){
+    camShelfEl.addEventListener("click", function(e){
       var b = (e.target && e.target.closest) ? e.target.closest(".cam-card") : null;
       if(!b || !b.dataset.cam) return;
       applyCamera(b.dataset.cam);
     });
+  }
+  /* v20 CAM#4: the collapsed-drawer camera chip — tap it to expand straight back to the camera rack */
+  var camMiniChip = $("camMiniChip");
+  if(camMiniChip && camMiniChip.addEventListener){
+    camMiniChip.addEventListener("click", function(e){
+      if(e && e.stopPropagation) e.stopPropagation();
+      setDrawerCollapsed(false);
+      try{ if(drawerBody) drawerBody.scrollTop = 0; }catch(err){}
+    });
+  }
+  /* v20 CAM#4: keep the collapsed-drawer chip (body icon + camera name) in step with the selected camera */
+  function syncCamMiniChip(){
+    try{
+      var c = CAMERAS[state.cam] || CAMERAS.m1;
+      var nm = $("camMiniName"); if(nm) nm.textContent = c.name;
+      var chip = $("camMiniChip");
+      if(chip && chip.setAttribute) chip.setAttribute("aria-label", c.name + " · " + t("drawerHintOpen"));
+      var host = $("camMiniArt");
+      if(host){
+        var src = null;
+        try{ src = camShelfEl ? camShelfEl.querySelector('.cam-card[data-cam="' + state.cam + '"] .cam-art') : null; }catch(e){ src = null; }
+        var clone = null;
+        if(src && src.cloneNode){ try{ clone = src.cloneNode(true); }catch(e){ clone = null; } }
+        host.innerHTML = "";
+        if(clone){
+          try{ clone.setAttribute("class", "mini-svg"); clone.setAttribute("aria-hidden", "true"); clone.removeAttribute("id"); }catch(e){}
+          host.appendChild(clone);
+        }
+      }
+    }catch(e){}
+  }
+  /* v20 CAM#3: 8 bodies (4×2) = exactly ONE page → no horizontal scroll. Only when a 9th+ body exists does the rack
+     become a snap-paged swipe deck: pages of 4×2 = 8 bodies each, rebuilt from the DOM cards in order. */
+  var shelfPages = 1;
+  function setupShelfPaging(){
+    try{
+      if(!camShelfEl) return 1;
+      var all = camShelfEl.querySelectorAll(".cam-card");
+      var total = all.length;
+      var oldPages = camShelfView ? camShelfView.querySelectorAll(".shelf-page") : [];
+      for(var p = oldPages.length - 1; p >= 1; p--){ try{ oldPages[p].remove(); }catch(e){} }
+      if(total <= 8){ camShelfEl.classList.remove("is-paged"); shelfPages = 1; return 1; }
+      if(!camShelfView) return 1;
+      var pageCount = 1;
+      for(var start = 8; start < total; start += 8){
+        var page = document.createElement("div");
+        page.className = "shelf-page";
+        var rows = document.createElement("div");
+        rows.className = "shelf-rows";
+        var g1 = document.createElement("div"); g1.className = "cam-grid";
+        var g2 = document.createElement("div"); g2.className = "cam-grid";
+        rows.appendChild(g1); rows.appendChild(g2);
+        page.appendChild(rows);
+        var stop = Math.min(start + 8, total);
+        for(var k = start; k < stop; k++){
+          try{ if(all[k].remove) all[k].remove(); }catch(e){}
+          (k - start < 4 ? g1 : g2).appendChild(all[k]);
+        }
+        camShelfView.appendChild(page);
+        pageCount++;
+      }
+      camShelfEl.classList.add("is-paged");
+      shelfPages = pageCount;
+      return pageCount;
+    }catch(e){ return 1; }
   }
   $("sfxBtn").addEventListener("click", function(){
     state.sfx = !state.sfx;
@@ -3876,6 +4000,8 @@
         document.body.style.setProperty("--drawer-h", drawerEl.offsetHeight + "px");
       }
     }catch(e){}
+    /* v20 CAM#3: re-check the rack page count (a 9th+ camera body auto-switches the rack to swipe paging) */
+    setupShelfPaging();
   }
   /* ---------- single source of truth: frame mode / ratio / aspect badge / stamp overlay ---------- */
   function framePreviewDims(){
@@ -4240,6 +4366,8 @@
       if(t.closest && t.closest("#drawerHead")) return true;
       if(t.closest && t.closest("button,a,input,select,textarea,label,canvas,[role=tab],[role=button]")) return false;
       if(t.closest && t.closest("#drawerTabs,#drawerPanes,#quickBar")) return false;
+      /* v20 CAM#3: while 9+ bodies page horizontally, the rack's swipe belongs to the pager, not the drawer drag */
+      if(t.closest && t.closest("#camShelfView") && camShelfEl && camShelfEl.classList.contains("is-paged")) return false;
       if(drawerEl.getBoundingClientRect && e && typeof e.clientY === "number"){
         var rect = drawerEl.getBoundingClientRect();
         if(rect && rect.height){
@@ -4593,6 +4721,8 @@
   function applyLang(l){
     if(!I18N[l]) l="ko";
     lang=l;
+    /* v20 #4: clear any toast still showing in the previous language */
+    try{ var __toastEl=$("toast"); if(__toastEl){ __toastEl.classList.remove("show"); __toastEl.textContent=""; } clearTimeout(toastTimer); }catch(e){}
     try{ localStorage.setItem("onda_lang",l); }catch(e){}
     document.documentElement.lang=HTML_LANG[l]||l;
     document.title=t("docTitle");
@@ -4614,6 +4744,7 @@
     });
     syncText();
     refresh();
+    try{ syncCamMiniChip(); }catch(e){}
   }
   Array.prototype.forEach.call(document.querySelectorAll("#langPill button"),function(b){
     b.addEventListener("click",function(){ applyLang(b.getAttribute("data-lang")); });
@@ -4714,6 +4845,21 @@
   try{
     setTimeout(function(){ try{ syncDrawerH(); }catch(e){} }, 240);
     setTimeout(function(){ try{ syncDrawerH(); }catch(e){} }, 900);
+  }catch(e){}
+
+  /* v20 #5: keep the drawer-body bottom fade only while more content waits below */
+  try{
+    var __scrollHint=function(){
+      if(!drawerBody) return;
+      var more = drawerBody.scrollHeight - drawerBody.scrollTop - drawerBody.clientHeight > 6;
+      drawerBody.classList.toggle("can-scroll-down", !!more);
+    };
+    if(drawerBody){
+      drawerBody.addEventListener("scroll",__scrollHint,{passive:true});
+      if(typeof window.addEventListener === "function") window.addEventListener("resize",__scrollHint);
+      document.addEventListener("click",function(){ setTimeout(__scrollHint,60); setTimeout(__scrollHint,320); },true);
+      setTimeout(__scrollHint,300); setTimeout(__scrollHint,1000);
+    }
   }catch(e){}
 
     if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {

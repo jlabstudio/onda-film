@@ -803,6 +803,22 @@
   .cam-mini-art svg{display:block;width:100%;height:100%;border-radius:3px;}
   .cam-mini-name{min-width:0;overflow:hidden;text-overflow:ellipsis;}
   .cam-mini-caret{width:11px;height:11px;flex:none;stroke:var(--amber2);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;}
+
+  /* ================= v21 (Karina v20 re-review residual 4 items) ================= */
+  /* v21 #1: an open pane keeps a full touch-row of air above the pinned quickbar — 60px pane slack + 64px scroll padding
+     (tapping a detail tab also scrolls the opened pane to the top of the scroll area in setDrawerTab) */
+  .drawer-body{scroll-padding-bottom:64px;}
+  .drawer.has-pane .drawer-body{padding-bottom:calc(60px + env(safe-area-inset-bottom,0px));}
+  /* v21 #2: while a fixed frame locks the ratio, the chip that shows the real fixed ratio (6:7 / 1:5 / 5:3 / 3:2 …)
+     stays visibly pressed even though the ratio group is disabled */
+  #ratios.is-locked .pchip:disabled[aria-pressed="true"]{background:var(--text);color:#1c1712;border-color:transparent;font-weight:800;opacity:.9;}
+  /* v21 #3: the INST SQ instant frame (polaroid) keeps the composition guide (3분할 etc.) above the printed frame canvas,
+     under the top chrome (guide / corner marks z-index 4, top chrome 5) */
+  .stage[data-frame="polaroid"] .guide,.stage[data-frame="polaroid"] .vf-marks{z-index:4;}
+  .stage[data-frame="polaroid"] .stage-top{z-index:5;}
+  /* v21 #4: Latin quick-action labels (EN 'Upload photo' · 'Save photo', ES 'Guardar foto') wrap onto two centred lines
+     inside their 6-column quickbar cell instead of clipping at the cell edge */
+  html[lang="en"] .qbtn .qbtn-lbl,html[lang="es"] .qbtn .qbtn-lbl{white-space:normal;line-height:1.12;text-align:center;overflow-wrap:normal;}
 </style>
 </head>
 <body>
@@ -2742,6 +2758,7 @@
     if(state.mode !== "original"){
       var mn = t(state.mode === "story" ? "fmStory" : state.mode === "polaroid" ? "fmPolaroid" : state.mode === "strip" ? "fmStrip" : "fmContact");
       toast(t("ratioLockHint", { mode: mn, r: $("aspectBadge") ? $("aspectBadge").textContent : "" }));
+      syncRatioLock();   /* v21 #2: keep the pressed chip on the real fixed ratio if a click ever reaches a disabled chip */
       return;
     }
     state.ratio=(v==="orig"?null:parseFloat(v)); syncFrameState(); refresh();
@@ -3870,9 +3887,19 @@
       var pr = preview.getBoundingClientRect(), sr = stageEl.getBoundingClientRect();
       if(!(pr.width > 0) || !(pr.height > 0)) return;
       var x = pr.left - sr.left, y = pr.top - sr.top, w = pr.width, h = pr.height;
+      /* v21 #3: in the INST SQ instant frame (polaroid) the photo is printed in a square opening inside the cream border
+         (pad = round(W*0.066), photo side = W - 2*pad — same numbers as drawPolaroid), so the guide + corner marks hug
+         that square opening instead of the whole instant print. Other frames keep the full preview rect. */
+      var gw = w, gh = h;
+      if(state.mode === "polaroid"){
+        var cw = preview.width || w, ch = preview.height || h;
+        var padc = Math.round(cw * 0.066), sidec = Math.max(1, cw - padc * 2);
+        var sx = w / cw, sy = h / ch;
+        x += padc * sx; y += padc * sy; gw = sidec * sx; gh = sidec * sy;
+      }
       /* v16 QA#1/#3: the rounded corner, the corner brackets and their stroke scale with the on-screen photo size so a
          10% safe-margin stamp is never clipped by the canvas radius and brackets never stick out of a narrow 1×4 / 9:16 canvas */
-      var shortPx = Math.min(w, h);
+      var shortPx = Math.min(gw, gh);
       var rad = Math.max(2, Math.min(14, Math.round(shortPx * 0.05)));
       var arm = Math.max(3, Math.min(12, Math.round(shortPx * 0.10)));
       var bw = arm >= 10 ? 3 : (arm >= 7 ? 2 : 1.5);
@@ -3884,8 +3911,8 @@
         if(!el || !el.style) continue;
         el.style.left = (x + ins) + "px";
         el.style.top = (y + ins) + "px";
-        el.style.width = Math.max(0, w - ins * 2) + "px";
-        el.style.height = Math.max(0, h - ins * 2) + "px";
+        el.style.width = Math.max(0, gw - ins * 2) + "px";
+        el.style.height = Math.max(0, gh - ins * 2) + "px";
         el.style.right = "auto";
         el.style.bottom = "auto";
         el.style.borderRadius = Math.max(0, rad - ins) + "px";
@@ -3895,7 +3922,7 @@
           el.style.setProperty("--vf-br", br + "px");
         }
       }
-      preview.__photoRect = [Math.round(x), Math.round(y), Math.round(w), Math.round(h)];
+      preview.__photoRect = [Math.round(x), Math.round(y), Math.round(gw), Math.round(gh)];
       preview.__overlayScale = [rad, arm, bw];
     }catch(e){}
   }
@@ -4059,7 +4086,9 @@
     var g = $("guide"), m = $("vfMarks");
     /* v15: hide the guide in framed modes AND while 원본 보기 (compare) is on; it hugs the photo rect via placePhotoOverlays() */
     /* v16 QA#3: 가이드 끄기 also hides the guide box together with the corner brackets */
-    var showGuide = inOrig && !state.compare && state.guide !== "off";
+    /* v21 #3: the INST SQ instant frame (polaroid) keeps the composition guide visible above its printed frame;
+       가이드 끄기 (off) and 원본 보기 (compare) still hide the guide and its corner brackets there too */
+    var showGuide = (inOrig || state.mode === "polaroid") && !state.compare && state.guide !== "off";
     if(g){ g.style.display = showGuide ? "" : "none"; g.hidden = !showGuide; }
     /* v16 QA#3: the viewfinder corner brackets belong to the guide — hidden with 가이드 끄기, 원본 보기 and framed modes */
     var showMarks = showGuide && state.guide !== "off";
@@ -4093,10 +4122,50 @@
   function syncRatioLock(){
     var locked = state.mode !== "original";
     var wrap = $("ratios");
+    /* v21 #2: the label of the aspect the frame really prints (INST SQ = 6:7, story = 9:16, strip 1×4 = 1:5, contact = 5:3 / 3:2 …) */
+    var r = "";
+    if(locked){ var rd = framePreviewDims(); r = ratioLabelFor(rd[0], rd[1]); }
     if(wrap){
-      Array.prototype.forEach.call(wrap.querySelectorAll("button"), function(b){
+      /* v21 #2: the pressed chip must sit on the real fixed ratio, not on whatever was chosen before the frame locked.
+         Press the built-in chip whose label matches, or a small disabled chip appended for a fixed ratio the five
+         built-in chips do not cover (6:7 etc.). Back in 원본 the press returns to state.ratio. */
+      var btns = wrap.querySelectorAll("button");
+      var fc = wrap.querySelector("#ratioFixedChip");
+      var match = null;
+      if(locked && r){
+        for(var i = 0; i < btns.length; i++){
+          var cb = btns[i];
+          if(cb.id === "ratioFixedChip") continue;
+          if((cb.textContent || "").trim() === r){ match = cb; break; }
+        }
+      }
+      if(locked && r && !match){
+        if(!fc){
+          fc = document.createElement("button");
+          fc.setAttribute("type", "button");
+          fc.setAttribute("id", "ratioFixedChip");
+          fc.setAttribute("class", "pchip ratio-fixed");
+          fc.setAttribute("data-ratio", "fixed");
+          wrap.appendChild(fc);
+        }
+        fc.textContent = r;
+        fc.hidden = false;
+        fc.setAttribute("aria-pressed", "true");
+        btns = wrap.querySelectorAll("button");
+      } else if(fc){
+        fc.hidden = true;
+        fc.setAttribute("aria-pressed", "false");
+      }
+      Array.prototype.forEach.call(btns, function(b){
         if(locked){ b.setAttribute("disabled", "disabled"); b.setAttribute("aria-disabled", "true"); }
         else { b.removeAttribute("disabled"); b.removeAttribute("aria-disabled"); }
+        if(b.id === "ratioFixedChip") return;
+        if(locked){ b.setAttribute("aria-pressed", b === match ? "true" : "false"); }
+        else {
+          var v = b.getAttribute("data-ratio");
+          var want = (v === "orig") ? (state.ratio == null) : (state.ratio != null && Math.abs(parseFloat(v) - state.ratio) < 1e-9);
+          b.setAttribute("aria-pressed", want ? "true" : "false");
+        }
       });
       wrap.classList.toggle("is-locked", locked);
     }
@@ -4104,7 +4173,6 @@
     if(hint){
       if(locked){
         var modeName = t(state.mode === "story" ? "fmStory" : state.mode === "polaroid" ? "fmPolaroid" : state.mode === "strip" ? "fmStrip" : "fmContact");
-        var r = $("aspectBadge") ? $("aspectBadge").textContent : "";
         hint.textContent = t("ratioLockHint", { mode: modeName, r: r });
         hint.hidden = false;
       }else{ hint.hidden = true; hint.textContent = ""; }
@@ -4235,24 +4303,24 @@
       drawerEl.classList.toggle("has-pane", !!next);
       if(next && drawerEl.classList.contains("collapsed")) setDrawerCollapsed(false);
     }
-    /* v15: switching tabs keeps .drawer-body at scrollTop 0 so the camera shelf row 1 and the '스페셜' label are never
-       scrolled away / covered; the opened pane starts right under the shelf. The tab bar itself is pinned
-       outside the scroll area (.drawer > .drawer-tabs, flex:0 0 auto) so it is always visible. */
+    /* v15: switching tabs starts .drawer-body at scrollTop 0, then v21 #1 jumps straight to the opened pane below the shelf.
+       The tab bar itself is pinned outside the scroll area (.drawer > .drawer-tabs, flex:0 0 auto) so it is always visible. */
     if(drawerBody){ try{ drawerBody.scrollTop = 0; }catch(e){} }
-    /* v18 #2: when a fixed frame locks the ratio, entering the ratio tab brings the (now top-of-card) lock hint straight
-       into view instead of leaving it below the fold behind the tab bar */
-    if(next === "ratio" && state.mode !== "original"){
+    syncDrawerH();
+    /* v21 #1: tapping a detail tab (필터/조절/프레임/스탬프/비율) scrolls the opened pane to the top of the scroll area — like the
+       preset shortcut — so the panel is never left hidden under the camera shelf; with the pane top at the scroll-port top,
+       its last row also clears the pinned quickbar inside the 60px pane slack. Closing the pane (tap again) returns to the shelf top. */
+    if(next && drawerPanes && drawerBody){
       try{
-        var rh = $("ratioLockHint");
-        if(rh && drawerBody && typeof rh.getBoundingClientRect === "function" && typeof drawerBody.getBoundingClientRect === "function"){
-          var rb = rh.getBoundingClientRect(), db = drawerBody.getBoundingClientRect();
-          if(rb.height > 0 && db.height > 0 && (rb.top < db.top + 4 || rb.bottom > db.bottom - 8)){
-            drawerBody.scrollTop += Math.round(rb.top - db.top) - 8;
+        var paneEl = drawerPanes.querySelector(".pane.show");
+        if(paneEl && typeof paneEl.getBoundingClientRect === "function" && typeof drawerBody.getBoundingClientRect === "function"){
+          var pr21 = paneEl.getBoundingClientRect(), db21 = drawerBody.getBoundingClientRect();
+          if(pr21.height > 0 && db21.height > 0){
+            drawerBody.scrollTop += Math.round(pr21.top - db21.top) - 8;
           }
         }
       }catch(e){}
     }
-    syncDrawerH();
   }
   if(drawerTabs) drawerTabs.addEventListener("click", function(e){
     var b = (e.target && e.target.closest) ? e.target.closest(".dtab") : null;

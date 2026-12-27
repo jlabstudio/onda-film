@@ -507,7 +507,8 @@
   /* per-camera body tint, bezel rim, LED and shutter ring (8 bodies) */
   .cam[data-cam="m1"]{--cam-tint:rgba(255,166,88,.14); --cam-rim:#f0a05a; --cam-rim2:rgba(240,160,90,.55); --cam-led:#74e06a; --cam-shutter-ring:#f0a05a; --cam-shutter-glow:rgba(240,160,90,.55);}
   .cam[data-cam="ccd"]{--cam-tint:rgba(127,214,232,.13); --cam-rim:#8fe3f5; --cam-rim2:rgba(127,214,232,.55); --cam-led:#5fe3ff; --cam-shutter-ring:#a9d9e6; --cam-shutter-glow:rgba(127,214,232,.55);}
-  .cam[data-cam="gold"]{--cam-tint:rgba(242,193,78,.14); --cam-rim:#f2c14e; --cam-rim2:rgba(242,193,78,.55); --cam-led:#ffd766; --cam-shutter-ring:#d24a3a; --cam-shutter-glow:rgba(242,193,78,.5);}
+  /* v22: HONEY 800 — no yellow+red pairing: the shutter ring is warm cream on the honey body */
+  .cam[data-cam="gold"]{--cam-tint:rgba(236,196,104,.14); --cam-rim:#ecc468; --cam-rim2:rgba(236,196,104,.55); --cam-led:#ffe3a0; --cam-shutter-ring:#f3e2b8; --cam-shutter-glow:rgba(243,226,184,.5);}
   .cam[data-cam="night"]{--cam-tint:rgba(90,150,255,.17); --cam-rim:#7fb6ff; --cam-rim2:rgba(127,182,255,.55); --cam-led:#57e6ff; --cam-shutter-ring:#59c8ff; --cam-shutter-glow:rgba(90,170,255,.6);}
   .cam[data-cam="inst"]{--cam-tint:rgba(244,228,200,.10); --cam-rim:#f4e4c8; --cam-rim2:rgba(244,228,200,.5); --cam-led:#8ef08a; --cam-shutter-ring:#f4e4c8; --cam-shutter-glow:rgba(255,236,200,.5);}
   .cam[data-cam="booth"]{--cam-tint:rgba(232,115,127,.15); --cam-rim:#e8737f; --cam-rim2:rgba(232,115,127,.55); --cam-led:#ff7d8a; --cam-shutter-ring:#e8737f; --cam-shutter-glow:rgba(232,115,127,.55);}
@@ -809,10 +810,10 @@
      (tapping a detail tab also scrolls the opened pane to the top of the scroll area in setDrawerTab) */
   .drawer-body{scroll-padding-bottom:64px;}
   .drawer.has-pane .drawer-body{padding-bottom:calc(60px + env(safe-area-inset-bottom,0px));}
-  /* v21 #2: while a fixed frame locks the ratio, the chip that shows the real fixed ratio (6:7 / 1:5 / 5:3 / 3:2 …)
+  /* v21 #2: while a fixed frame locks the ratio, the chip that shows the real fixed ratio (7:8 / 1:5 / 5:3 / 3:2 …)
      stays visibly pressed even though the ratio group is disabled */
   #ratios.is-locked .pchip:disabled[aria-pressed="true"]{background:var(--text);color:#1c1712;border-color:transparent;font-weight:800;opacity:.9;}
-  /* v21 #3: the INST SQ instant frame (polaroid) keeps the composition guide (3분할 etc.) above the printed frame canvas,
+  /* v21 #3: the ONDA SQ instant frame (polaroid) keeps the composition guide (3분할 etc.) above the printed frame canvas,
      under the top chrome (guide / corner marks z-index 4, top chrome 5) */
   .stage[data-frame="polaroid"] .guide,.stage[data-frame="polaroid"] .vf-marks{z-index:4;}
   .stage[data-frame="polaroid"] .stage-top{z-index:5;}
@@ -967,7 +968,7 @@
             <button type="button" class="cam-card" data-cam="gold" aria-pressed="false">
               <svg class="cam-art" viewBox="0 0 120 84" aria-hidden="true">
                 <defs>
-                  <linearGradient id="shGoldBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8d152"/><stop offset=".5" stop-color="#e2ae2c"/><stop offset="1" stop-color="#a87716"/></linearGradient>
+                  <linearGradient id="shGoldBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f9e2a4"/><stop offset=".5" stop-color="#e3b95c"/><stop offset="1" stop-color="#a67a2c"/></linearGradient>
                   <radialGradient id="shGoldLens" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#fff3c4"/><stop offset=".38" stop-color="#b07a1a"/><stop offset="1" stop-color="#221203"/></radialGradient>
                 </defs>
                 <rect x="12" y="20" width="96" height="56" rx="9" fill="url(#shGoldBody)"/>
@@ -978,19 +979,19 @@
                 <rect x="78" y="27" width="20" height="13" rx="2.5" fill="#fdf3d0" stroke="rgba(120,80,10,.3)"/>
                 <rect x="80" y="29.5" width="16" height="3" rx="1.5" fill="#fffdf2"/>
                 <rect x="80" y="34.5" width="16" height="3" rx="1.5" fill="#d9c48c"/>
-                <rect x="52" y="12" width="17" height="10" rx="4" fill="#d83a2f"/>
-                <rect x="54.5" y="14.2" width="12" height="3" rx="1.5" fill="rgba(255,255,255,.45)"/>
+                <rect x="52" y="12" width="17" height="10" rx="4" fill="#6a4318"/>
+                <rect x="54.5" y="14.2" width="12" height="3" rx="1.5" fill="rgba(255,235,190,.45)"/>
                 <circle cx="48" cy="51" r="19" fill="#1d1506"/>
                 <circle cx="48" cy="51" r="15" fill="#6d4d12"/>
                 <circle cx="48" cy="51" r="11.5" fill="url(#shGoldLens)"/>
                 <circle cx="48" cy="51" r="5" fill="#1c1002"/>
                 <circle cx="44" cy="47" r="2.4" fill="rgba(255,255,255,.85)"/>
-                <rect x="24" y="55" width="15" height="4.5" rx="2.2" fill="#c9302c"/>
+                <rect x="24" y="55" width="15" height="4.5" rx="2.2" fill="#fbe9b8"/>
                 <rect x="84" y="45" width="16" height="9" rx="2" fill="#231806"/>
                 <text x="92" y="51.8" text-anchor="middle" font-size="6.2" font-weight="700" font-family="'IBM Plex Mono',monospace" fill="#ffcf5a">800</text>
-                <text x="92" y="34" text-anchor="middle" font-size="5.6" font-weight="700" font-family="'IBM Plex Mono',monospace" fill="rgba(70,45,5,.55)">GOLD</text>
+                <text x="88" y="35" text-anchor="middle" font-size="5" font-weight="700" font-family="'IBM Plex Mono',monospace" fill="rgba(70,45,5,.55)">HONEY</text>
               </svg>
-              <span class="cam-name">GOLD 800</span>
+              <span class="cam-name">HONEY 800</span>
               <span class="cam-tag" data-i18n="camGoldTag">머스터드 일회용 필름</span>
             </button>
             <button type="button" class="cam-card" data-cam="night" aria-pressed="false">
@@ -1031,11 +1032,12 @@
                 </defs>
                 <rect x="11" y="18" width="98" height="58" rx="11" fill="url(#shInstBody)" stroke="rgba(90,70,40,.28)"/>
                 <rect x="11" y="18" width="98" height="10" rx="10" fill="rgba(255,255,255,.6)"/>
-                <rect x="19" y="52" width="5" height="16" rx="1.5" fill="#e8483f"/>
-                <rect x="25" y="50" width="5" height="18" rx="1.5" fill="#f29a2e"/>
-                <rect x="31" y="48" width="5" height="20" rx="1.5" fill="#f6d24a"/>
-                <rect x="37" y="46" width="5" height="22" rx="1.5" fill="#4fae5a"/>
-                <rect x="43" y="44" width="5" height="24" rx="1.5" fill="#3d7fd6"/>
+                <!-- v22: ONDA orange wave motif (original; replaces the rainbow vertical stripes) -->
+                <g fill="none" stroke-linecap="round">
+                  <path d="M18 49 q5 -5 10 0 t10 0 t10 0" stroke="#ff8a1e" stroke-width="3.4"/>
+                  <path d="M18 57 q5 -5 10 0 t10 0 t10 0" stroke="#ffb45c" stroke-width="3.4"/>
+                  <path d="M18 65 q5 -5 10 0 t10 0 t10 0" stroke="#d9601a" stroke-width="3.4"/>
+                </g>
                 <rect x="21" y="26" width="19" height="13" rx="2.5" fill="#2b2418" stroke="rgba(255,255,255,.4)"/>
                 <rect x="23.5" y="28.5" width="7.5" height="3.5" rx="1" fill="rgba(255,235,190,.65)"/>
                 <rect x="84" y="24" width="17" height="10" rx="2.5" fill="#e6dcc6" stroke="rgba(90,70,40,.22)"/>
@@ -1047,9 +1049,9 @@
                 <circle cx="73" cy="54" r="12" fill="url(#shInstLens)"/>
                 <circle cx="73" cy="54" r="5" fill="#1b1208"/>
                 <circle cx="68.5" cy="49.5" r="2.6" fill="rgba(255,255,255,.82)"/>
-                <text x="52" y="40" text-anchor="middle" font-size="6" font-weight="700" font-family="'IBM Plex Mono',monospace" fill="rgba(90,70,40,.55)">SQ</text>
+                <text x="51" y="40" text-anchor="middle" font-size="5.2" font-weight="700" font-family="'IBM Plex Mono',monospace" fill="rgba(90,70,40,.55)">ONDA</text>
               </svg>
-              <span class="cam-name">INST SQ</span>
+              <span class="cam-name">ONDA SQ</span>
               <span class="cam-tag" data-i18n="camInstTag">즉석 프레임</span>
             </button>
             <button type="button" class="cam-card" data-cam="booth" aria-pressed="false">
@@ -1511,7 +1513,7 @@
       </svg>
     </div>
     <h3 class="tut-head" id="tutTitle">1. 카메라 고르기</h3>
-    <p class="tut-body" id="tutBody">진열대에서 M1 · CCD 04 · INST SQ · MONO 400 중 하나를 탭하세요.</p>
+    <p class="tut-body" id="tutBody">진열대에서 M1 · CCD 04 · ONDA SQ · MONO 400 중 하나를 탭하세요.</p>
     <div class="tut-actions">
       <button type="button" class="pchip" id="tutSkip">건너뛰기</button>
       <button type="button" class="btn save" id="tutNext">다음</button>
@@ -1545,7 +1547,7 @@
       timerAria:"셀프 타이머", timerOff:"끄기",
       resetAdj:"초기화",
       tutAria:"쉽게 따라 하는 3단계 사용법", tutHelpAria:"사용법 다시 보기", tutHelpLabel:"도움말", tutSkip:"건너뛰기", tutNext:"다음", tutStart:"시작하기",
-      tut1Title:"1. 카메라 고르기", tut1Body:"아래 진열대에서 ONDA M1 · CCD 04 · GOLD 800 · NIGHT 16 · INST SQ · BOOTH 4 · MONO 400 · PASTEL P 중 하나를 탭하세요. 필름 톤과 뷰파인더 분위기가 바로 바뀌어요.",
+      tut1Title:"1. 카메라 고르기", tut1Body:"아래 진열대에서 ONDA M1 · CCD 04 · HONEY 800 · NIGHT 16 · ONDA SQ · BOOTH 4 · MONO 400 · PASTEL P 중 하나를 탭하세요. 필름 톤과 뷰파인더 분위기가 바로 바뀌어요.",
       tut2Title:"2. 사진 찍기 / 올리기", tut2Body:"카메라 버튼으로 바로 찍거나, 사진 올리기로 갤러리에서 고르세요. 샘플 사진으로 먼저 해봐도 돼요.",
       tut3Title:"3. 프레임 고르고 저장·공유", tut3Body:"원본 · 9:16 스토리 · 즉석 프레임 · 4컷 스트립 중 프레임을 고르고, 사진 저장이나 바로 공유를 누르면 끝!",
       uploadBtn:"사진 올리기", cameraBtn:"카메라", saveBtn:"사진 저장", shareBtn:"인스타 · 카톡 바로 공유",
@@ -1642,7 +1644,7 @@
       timerAria:"Self-timer", timerOff:"OFF",
       resetAdj:"Reset",
       tutAria:"Quick 3-step guide", tutHelpAria:"Show the guide again", tutHelpLabel:"Help", tutSkip:"Skip", tutNext:"Next", tutStart:"Start",
-      tut1Title:"1. Pick a camera body", tut1Body:"Tap ONDA M1 · CCD 04 · GOLD 800 · NIGHT 16 · INST SQ · BOOTH 4 · MONO 400 · PASTEL P in the shelf below. The film tone and viewfinder feel switch instantly.",
+      tut1Title:"1. Pick a camera body", tut1Body:"Tap ONDA M1 · CCD 04 · HONEY 800 · NIGHT 16 · ONDA SQ · BOOTH 4 · MONO 400 · PASTEL P in the shelf below. The film tone and viewfinder feel switch instantly.",
       tut2Title:"2. Shoot or upload a photo", tut2Body:"Hit Camera to shoot right away, or Upload photo to pick from your gallery. The sample photo works too.",
       tut3Title:"3. Pick a frame, save & share", tut3Body:"Choose Original, 9:16 Story, Instant Frame, or 4-Cut Strip, then tap Save photo or Share.",
       uploadBtn:"Upload photo", cameraBtn:"Camera", saveBtn:"Save photo", shareBtn:"Share to Instagram · Messages",
@@ -1739,7 +1741,7 @@
       timerAria:"セルフタイマー", timerOff:"オフ",
       resetAdj:"リセット",
       tutAria:"かんたん3ステップガイド", tutHelpAria:"使い方をもう一度見る", tutHelpLabel:"ヘルプ", tutSkip:"スキップ", tutNext:"次へ", tutStart:"はじめる",
-      tut1Title:"1. カメラを選ぶ", tut1Body:"下の棚で ONDA M1・CCD 04・GOLD 800・NIGHT 16・INST SQ・BOOTH 4・MONO 400・PASTEL P のどれかをタップ。フィルムの色味とファインダーの雰囲気がすぐに変わります。",
+      tut1Title:"1. カメラを選ぶ", tut1Body:"下の棚で ONDA M1・CCD 04・HONEY 800・NIGHT 16・ONDA SQ・BOOTH 4・MONO 400・PASTEL P のどれかをタップ。フィルムの色味とファインダーの雰囲気がすぐに変わります。",
       tut2Title:"2. 撮る / 写真を選ぶ", tut2Body:"カメラボタンでその場で撮影、または写真をアップロードでギャラリーから選びます。サンプル写真で試してもOK。",
       tut3Title:"3. フレームを選んで保存・共有", tut3Body:"オリジナル・9:16ストーリー・インスタント・4コマから選んで、写真を保存か共有を押せば完成！",
       uploadBtn:"写真をアップロード", cameraBtn:"カメラ", saveBtn:"写真を保存", shareBtn:"Instagram・LINEに共有",
@@ -1836,7 +1838,7 @@
       timerAria:"自拍計時", timerOff:"關閉",
       resetAdj:"重設",
       tutAria:"3 步驟快速上手", tutHelpAria:"再看一次使用說明", tutHelpLabel:"說明", tutSkip:"跳過", tutNext:"下一步", tutStart:"開始",
-      tut1Title:"1. 選擇相機", tut1Body:"在下方展示架點選 ONDA M1、CCD 04、GOLD 800、NIGHT 16、INST SQ、BOOTH 4、MONO 400、PASTEL P 其中一台，底片色調與觀景窗氛圍立刻切換。",
+      tut1Title:"1. 選擇相機", tut1Body:"在下方展示架點選 ONDA M1、CCD 04、HONEY 800、NIGHT 16、ONDA SQ、BOOTH 4、MONO 400、PASTEL P 其中一台，底片色調與觀景窗氛圍立刻切換。",
       tut2Title:"2. 拍照或上傳照片", tut2Body:"按「相機」直接拍攝，或用「上傳照片」從相簿挑選。也可以先用範例照片試試看。",
       tut3Title:"3. 挑選邊框並儲存・分享", tut3Body:"選擇原圖、9:16 限時動態、即影即有框或四格膠片，再按「儲存照片」或「分享」就完成了！",
       uploadBtn:"上傳照片", cameraBtn:"相機", saveBtn:"儲存照片", shareBtn:"分享到 IG · LINE",
@@ -1933,7 +1935,7 @@
       timerAria:"Temporizador", timerOff:"OFF",
       resetAdj:"Restablecer",
       tutAria:"Guía rápida de 3 pasos", tutHelpAria:"Ver la guía otra vez", tutHelpLabel:"Ayuda", tutSkip:"Saltar", tutNext:"Siguiente", tutStart:"Empezar",
-      tut1Title:"1. Elige una cámara", tut1Body:"Toca ONDA M1, CCD 04, GOLD 800, NIGHT 16, INST SQ, BOOTH 4, MONO 400 o PASTEL P en el estante de abajo. El tono de película y el visor cambian al instante.",
+      tut1Title:"1. Elige una cámara", tut1Body:"Toca ONDA M1, CCD 04, HONEY 800, NIGHT 16, ONDA SQ, BOOTH 4, MONO 400 o PASTEL P en el estante de abajo. El tono de película y el visor cambian al instante.",
       tut2Title:"2. Haz una foto o sube una", tut2Body:"Pulsa Cámara para disparar al momento o Subir foto para elegir de tu galería. La foto de ejemplo también sirve.",
       tut3Title:"3. Elige marco, guarda y comparte", tut3Body:"Elige Original, 9:16 Historia, Instantánea o Tira de 4, y pulsa Guardar foto o Compartir.",
       uploadBtn:"Subir foto", cameraBtn:"Cámara", saveBtn:"Guardar foto", shareBtn:"Compartir a Instagram · Mensajes",
@@ -2120,8 +2122,15 @@
     var ratio = opts.ratio!==undefined?opts.ratio:state.ratio;
     var crop = cropRect(srcW, srcH, ratio);
     var maxDim = opts.maxDim||1100;
-    var scale = Math.min(1, maxDim/Math.max(crop.w,crop.h));
-    if(opts.thumb) scale = maxDim/Math.max(crop.w,crop.h);
+    var srcLong = Math.max(crop.w, crop.h);
+    var scale = Math.min(1, maxDim/srcLong);
+    if(opts.thumb) scale = maxDim/srcLong;
+    /* v22 save resolution: a saved photo is never smaller than the delivery minimum — long edge >= 1920px,
+       so a portrait 3:4 export is at least 1440x1920 (small sources are scaled up to that floor; larger
+       sources keep their own resolution up to maxDim) */
+    if(opts.minLong && srcLong*scale < opts.minLong){
+      scale = Math.min(opts.minLong/srcLong, maxDim/srcLong);
+    }
     var W=Math.max(2,Math.round(crop.w*scale)), H=Math.max(2,Math.round(crop.h*scale));
     canvas.width=W; canvas.height=H;
     var ctx=canvas.getContext("2d");
@@ -2383,7 +2392,10 @@
     vg.addColorStop(0,"rgba(120,90,50,0)"); vg.addColorStop(1,"rgba(90,64,34,.16)");
     ctx.fillStyle=vg; ctx.fillRect(0,0,W,H);
 
-    var pad=Math.round(W*0.066);
+    /* v22: cream border — sides/top 6.0% of W (was 6.6%); on the 8:7 print the bottom margin is ~20.3% of W
+       (was ~23.3%) so the instant print keeps its own proportions, apart from classic instant-film prints
+       (their bottom margin runs 27–37% of W) */
+    var pad=Math.round(W*0.06);
     var ps=W-pad*2;
     var py=pad;
     ctx.save();
@@ -2607,7 +2619,7 @@
   /* Draws the current photo + settings into `canvas` for the selected frame mode. */
   function compose(canvas, isPreview){
     var m = state.mode;
-    if(m==="original"){ renderPhoto(canvas, {maxDim: isPreview?1100:3200}); return; }
+    if(m==="original"){ renderPhoto(canvas, {maxDim: isPreview?1100:3200, minLong: isPreview?0:1920}); return; }
     if(m==="story"){
       var W = isPreview?540:1080, H = Math.round(W*16/9);
       canvas.width=W; canvas.height=H;
@@ -2620,7 +2632,8 @@
       return;
     }
     if(m==="polaroid"){
-      var W2 = isPreview?560:1620, H2 = Math.round(W2*1260/1080);
+      /* v22: instant frame outer ratio 8:7 (was 6:7) — export long edge 1920 => 1680x1920, preview 560x640 */
+      var W2 = isPreview?560:1680, H2 = Math.round(W2*8/7);
       canvas.width=W2; canvas.height=H2;
       var ctx2=canvas.getContext("2d");
       var ph2=document.createElement("canvas");
@@ -2631,7 +2644,7 @@
     }
     if(m==="contact"){
       var cCount = state.contactCount===12 ? 12 : 6;
-      var W4 = isPreview ? 600 : 1440;
+      var W4 = isPreview ? 600 : 1920;   /* v22: contact-sheet export long edge >= 1920 (was 1440) */
       var cm = contactMetrics(cCount, W4);
       canvas.width=W4; canvas.height=cm.H;
       var ctx4=canvas.getContext("2d");
@@ -3089,7 +3102,9 @@
       if(onFail) onFail(err);
     }
     if(!canLiveCam()){ fail({name:"NotSupportedError"}); return; }
-    navigator.mediaDevices.getUserMedia({video:{facingMode:facing},audio:false}).then(attach).catch(function(err){
+    /* v22: ask for the camera's highest resolution (ideal never over-constrains — the browser returns the closest
+       available size) so a live shot keeps the sensor/source detail instead of the 480x640 getUserMedia default */
+    navigator.mediaDevices.getUserMedia({video:{facingMode:facing,width:{ideal:4096},height:{ideal:4096}},audio:false}).then(attach).catch(function(err){
       if(myToken !== camToken) return;
       var name=(err && err.name)||"";
       if(name==="OverconstrainedError"||name==="ConstraintNotSatisfiedError"||name==="NotFoundError"){
@@ -3485,9 +3500,9 @@
   var CAMERAS = {
     m1:     {id:"m1",     name:"ONDA M1",  pill:"M1",       filterId:"film",    intensity:85, grain:45, leak:25, mode:"original", stamp:true },
     ccd:    {id:"ccd",    name:"CCD 04",   pill:"CCD·04",   filterId:"sea",     intensity:92, grain:12, leak:0,  mode:"original", stamp:false },
-    gold:   {id:"gold",   name:"GOLD 800", pill:"GOLD 800", filterId:"sunset",  intensity:88, grain:48, leak:38, mode:"original", stamp:false },
+    gold:   {id:"gold",   name:"HONEY 800", pill:"HONEY 800", filterId:"sunset",  intensity:88, grain:48, leak:38, mode:"original", stamp:false },
     night:  {id:"night",  name:"NIGHT 16", pill:"NIGHT 16", filterId:"night",   intensity:94, grain:32, leak:8,  mode:"original", stamp:false },
-    inst:   {id:"inst",   name:"INST SQ",  pill:"INST SQ",  filterId:"cream",   intensity:92, grain:18, leak:10, mode:"polaroid", stamp:false },
+    inst:   {id:"inst",   name:"ONDA SQ",  pill:"ONDA SQ",  filterId:"cream",   intensity:92, grain:18, leak:10, mode:"polaroid", stamp:false },
     booth:  {id:"booth",  name:"BOOTH 4",  pill:"BOOTH 4",  filterId:"wedding", intensity:90, grain:16, leak:12, mode:"strip",    stamp:false },
     mono:   {id:"mono",   name:"MONO 400", pill:"MONO 400", filterId:"mono",    intensity:96, grain:70, leak:0,  mode:"original", stamp:false },
     pastel: {id:"pastel", name:"PASTEL P", pill:"PASTEL P", filterId:"rose",    intensity:88, grain:24, leak:16, mode:"original", stamp:false }
@@ -3522,7 +3537,7 @@
      Two real recordings are embedded as base64 MP3 right here (zero network fetches — they play offline in the
      PWA and inside the single-file mini-app):
        SFX_BOOTH_B64  crisp bright analog SLR shutter  → 7 camera bodies (m1, ccd, gold, night, booth, mono, pastel)
-       SFX_INST_B64   real instant camera shutter + electric motor film eject → INST SQ (inst)
+       SFX_INST_B64   real instant camera shutter + electric motor film eject → ONDA SQ (inst)
      Both are decoded once per page via AudioContext.decodeAudioData and cached. If decodeAudioData is missing
      or rejects, playback falls back gracefully to new Audio("data:audio/mpeg;base64,...").
      The tiny dial detent (40 ms) and self-timer watch-tick (36 ms) remain quiet noise-burst micro clicks.
@@ -3741,7 +3756,7 @@
     state.grain = c.grain; setSlider("grain", c.grain);
     state.leak = c.leak; setSlider("leak", c.leak);
     if(state.mode !== c.mode) setMode(c.mode);
-    /* v18 #4: while the PRO trial is unlocked the date stamp is the user's setting — switching camera bodies (e.g. INST SQ
+    /* v18 #4: while the PRO trial is unlocked the date stamp is the user's setting — switching camera bodies (e.g. ONDA SQ
        → 즉석 frame) must not silently switch the PRO stamp off; only the locked state follows the body default */
     if(state.unlocked){ syncStampUI(); } else { setStamp(!!c.stamp); }
     syncCamUI();
@@ -3887,13 +3902,13 @@
       var pr = preview.getBoundingClientRect(), sr = stageEl.getBoundingClientRect();
       if(!(pr.width > 0) || !(pr.height > 0)) return;
       var x = pr.left - sr.left, y = pr.top - sr.top, w = pr.width, h = pr.height;
-      /* v21 #3: in the INST SQ instant frame (polaroid) the photo is printed in a square opening inside the cream border
-         (pad = round(W*0.066), photo side = W - 2*pad — same numbers as drawPolaroid), so the guide + corner marks hug
+      /* v21 #3: in the ONDA SQ instant frame (polaroid) the photo is printed in a square opening inside the cream border
+         (pad = round(W*0.06), photo side = W - 2*pad — same numbers as drawPolaroid v22), so the guide + corner marks hug
          that square opening instead of the whole instant print. Other frames keep the full preview rect. */
       var gw = w, gh = h;
       if(state.mode === "polaroid"){
         var cw = preview.width || w, ch = preview.height || h;
-        var padc = Math.round(cw * 0.066), sidec = Math.max(1, cw - padc * 2);
+        var padc = Math.round(cw * 0.06), sidec = Math.max(1, cw - padc * 2);
         var sx = w / cw, sy = h / ch;
         x += padc * sx; y += padc * sy; gw = sidec * sx; gh = sidec * sy;
       }
@@ -4034,7 +4049,7 @@
   function framePreviewDims(){
     var m = state.mode;
     if(m === "story") return [540, 960];
-    if(m === "polaroid"){ var W2 = 560; return [W2, Math.round(W2 * 1260 / 1080)]; }
+    if(m === "polaroid"){ var W2 = 560; return [W2, Math.round(W2 * 8 / 7)]; }
     if(m === "contact"){
       var W4 = 600, cm = contactMetrics(state.contactCount === 12 ? 12 : 6, W4);
       return [W4, cm.H];
@@ -4053,7 +4068,7 @@
   function ratioLabelFor(w, h){
     if(!w || !h) return "3:4";
     var r = w / h;
-    var table = [[1, 1, "1:1", 0.02], [4, 5, "4:5", 0.02], [6, 7, "6:7", 0.012], [3, 4, "3:4", 0.035],
+    var table = [[1, 1, "1:1", 0.02], [4, 5, "4:5", 0.02], [6, 7, "6:7", 0.012], [7, 8, "7:8", 0.012], [3, 4, "3:4", 0.035],
                  [2, 3, "2:3", 0.025], [9, 16, "9:16", 0.02], [1, 5, "1:5", 0.015],
                  [5, 3, "5:3", 0.035], [3, 2, "3:2", 0.045], [4, 3, "4:3", 0.035], [16, 9, "16:9", 0.04]];
     var best = null, bestD = 1e9;
@@ -4086,7 +4101,7 @@
     var g = $("guide"), m = $("vfMarks");
     /* v15: hide the guide in framed modes AND while 원본 보기 (compare) is on; it hugs the photo rect via placePhotoOverlays() */
     /* v16 QA#3: 가이드 끄기 also hides the guide box together with the corner brackets */
-    /* v21 #3: the INST SQ instant frame (polaroid) keeps the composition guide visible above its printed frame;
+    /* v21 #3: the ONDA SQ instant frame (polaroid) keeps the composition guide visible above its printed frame;
        가이드 끄기 (off) and 원본 보기 (compare) still hide the guide and its corner brackets there too */
     var showGuide = (inOrig || state.mode === "polaroid") && !state.compare && state.guide !== "off";
     if(g){ g.style.display = showGuide ? "" : "none"; g.hidden = !showGuide; }
@@ -4122,13 +4137,13 @@
   function syncRatioLock(){
     var locked = state.mode !== "original";
     var wrap = $("ratios");
-    /* v21 #2: the label of the aspect the frame really prints (INST SQ = 6:7, story = 9:16, strip 1×4 = 1:5, contact = 5:3 / 3:2 …) */
+    /* v21 #2: the label of the aspect the frame really prints (ONDA SQ = 7:8 (v22, was 6:7), story = 9:16, strip 1×4 = 1:5, contact = 5:3 / 3:2 …) */
     var r = "";
     if(locked){ var rd = framePreviewDims(); r = ratioLabelFor(rd[0], rd[1]); }
     if(wrap){
       /* v21 #2: the pressed chip must sit on the real fixed ratio, not on whatever was chosen before the frame locked.
          Press the built-in chip whose label matches, or a small disabled chip appended for a fixed ratio the five
-         built-in chips do not cover (6:7 etc.). Back in 원본 the press returns to state.ratio. */
+         built-in chips do not cover (7:8 etc.). Back in 원본 the press returns to state.ratio. */
       var btns = wrap.querySelectorAll("button");
       var fc = wrap.querySelector("#ratioFixedChip");
       var match = null;

@@ -820,6 +820,19 @@
   /* v21 #4: Latin quick-action labels (EN 'Upload photo' · 'Save photo', ES 'Guardar foto') wrap onto two centred lines
      inside their 6-column quickbar cell instead of clipping at the cell edge */
   html[lang="en"] .qbtn .qbtn-lbl,html[lang="es"] .qbtn .qbtn-lbl{white-space:normal;line-height:1.12;text-align:center;overflow-wrap:normal;}
+
+  /* ================= v23 (Karina seq 731 re-review residual 4 items) ================= */
+  /* v23 #1: Korean short labels keep a real word gap at 9–13px — 랜덤 감성 / 사진 저장 / PRO 체험 중 / 다시 잠그기 */
+  html[lang="ko"] .chrome-lbl,html[lang="ko"] .qbtn-lbl,html[lang="ko"] .pro-trial-badge,html[lang="ko"] .pro-row .btn{word-spacing:.2em;}
+  /* v23 #2: contact-sheet previews (6-cut / 12-cut) print "ONDA FILM 400" dead centre on the top film border —
+     park the ratio badge in the top-right corner for those frames so the edge marking is never covered;
+     when the PRO trial is on, its badge steps down one row instead of colliding with the ratio badge */
+  .stage[data-frame="contact"] .stage-top{justify-content:flex-end;}
+  .stage[data-frame="contact"] .pro-trial-badge{top:26px;}
+  /* v23 #3: the bottom edge fade shows only while the drawer-body is actually scrolling (the settle snap parks the edge
+     in a gap between controls, so at rest the last visible row stays crisp and undimmed above the quickbar) */
+  .drawer-body.can-scroll-down{-webkit-mask-image:none;mask-image:none;}
+  .drawer-body.is-scrolling{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 24px),transparent 100%);mask-image:linear-gradient(180deg,#000 calc(100% - 24px),transparent 100%);}
 </style>
 </head>
 <body>
@@ -4335,6 +4348,8 @@
           }
         }
       }catch(e){}
+      /* v23 #3: nudge the scroll so the port's bottom edge lands in a gap between controls (no half-cut row) */
+      settleDrawerEdge(84);
     }
   }
   if(drawerTabs) drawerTabs.addEventListener("click", function(e){
@@ -4930,15 +4945,102 @@
     setTimeout(function(){ try{ syncDrawerH(); }catch(e){} }, 900);
   }catch(e){}
 
-  /* v20 #5: keep the drawer-body bottom fade only while more content waits below */
+  /* v23 #3: the drawer-body's bottom edge is the quickbar top. A scroll that rests with a control cut in half looks like
+     the quickbar is covering the pane. settleDrawerEdge(maxDelta) nudges scrollTop (at most maxDelta px) to the nearest
+     resting point where the edge sits in a gap between controls and no control is cut — the last visible row sits whole
+     above the quickbar. Runs with a generous window when a detail tab opens (we choose the first resting view) and with
+     a small 24px window after a scroll gesture settles (a snap, never an undo of the user's scroll). */
+  function settleDrawerEdge(maxDelta){
+    try{
+      if(!drawerBody) return false;
+      var LIMIT = maxDelta || 24;
+      var db = drawerBody.getBoundingClientRect();
+      if(!db || !(db.height > 0)) return false;
+      var root = null;
+      if(drawerPanes && drawerPanes.classList.contains("has-pane")) root = drawerPanes.querySelector(".pane.show");
+      if(!root) root = $("camShelf");
+      if(!root || typeof root.querySelectorAll !== "function") return false;
+      var edge = db.bottom;
+      var SEL = "button,input,textarea,select,label,h2,p,.chips,.fbtn,.pchip,.card,.pro-row,.note-input,.slider-row,.sub-label,.opt-row,.row-label,.cam-card,.preset-slots,.save-note,.note-hint,.mode-hint";
+      var all = root.querySelectorAll(SEL), boxes = [], i, j, k;
+      for(i = 0; i < all.length; i++){
+        var r = all[i].getBoundingClientRect();
+        if(!(r.height > 0) || !(r.width > 0)) continue;
+        if(r.bottom < db.top - 40 || r.top > db.bottom + 300) continue;
+        boxes.push({el: all[i], top: r.top, bottom: r.bottom});
+      }
+      if(!boxes.length) return false;
+      /* leaf boxes only: a box that contains another control is a container (card, chips wrapper, …) */
+      var leaves = [];
+      for(i = 0; i < boxes.length; i++){
+        var parent = false;
+        for(j = 0; j < boxes.length; j++){
+          if(i !== j && boxes[i].el !== boxes[j].el && boxes[i].el.contains && boxes[i].el.contains(boxes[j].el)){ parent = true; break; }
+        }
+        if(!parent) leaves.push(boxes[i]);
+      }
+      var crossing = [];
+      for(i = 0; i < leaves.length; i++){
+        if(leaves[i].top < edge - 1 && leaves[i].bottom > edge + 1) crossing.push(leaves[i]);
+      }
+      if(!crossing.length) return false; /* the edge already sits in a gap between controls */
+      /* a candidate delta is clean only when, after shifting every control by it, no control still straddles the edge */
+      var isClean = function(delta){
+        for(k = 0; k < leaves.length; k++){
+          var tt = leaves[k].top - delta, bb = leaves[k].bottom - delta;
+          if(bb <= db.top + 1) continue;      /* scrolled out above the port */
+          if(tt >= edge - 1) continue;        /* at or below the edge (hidden below the quickbar) */
+          if(bb > edge + 1) return false;     /* still cut by the edge */
+        }
+        return true;
+      };
+      var maxScroll = Math.max(0, drawerBody.scrollHeight - drawerBody.clientHeight);
+      var cur = drawerBody.scrollTop, best = null, cands = [];
+      for(i = 0; i < crossing.length; i++){
+        var b = crossing[i];
+        /* A: bring the whole control above the edge (scroll down), keeping the gap under it inside the port */
+        var nextTop = 1e9;
+        for(j = 0; j < leaves.length; j++){
+          if(leaves[j].top >= b.bottom - 1 && leaves[j].top < nextTop) nextTop = leaves[j].top;
+        }
+        var gapAfter = Math.max(0, Math.min(12, nextTop - b.bottom));
+        cands.push((b.bottom - edge) + gapAfter);
+        /* B: push the cut control below the edge entirely (scroll up) */
+        cands.push(-(edge - b.top));
+      }
+      for(i = 0; i < cands.length; i++){
+        var d = cands[i];
+        if(Math.abs(d) > LIMIT) continue;
+        if(cur + d < -0.5 || cur + d > maxScroll + 0.5) continue;
+        if(!isClean(d)) continue;
+        if(best === null || Math.abs(d) < Math.abs(best)) best = d;
+      }
+      if(best === null) return false;
+      var target = Math.max(0, Math.min(maxScroll, Math.round((cur + best) * 10) / 10));
+      if(Math.abs(target - cur) >= 1){ drawerBody.scrollTop = target; return true; }
+    }catch(e){}
+    return false;
+  }
+
+  /* v20 #5 / v23 #3: the bottom fade is deeper while a scroll is moving and stays slim at rest; only while more content waits below */
   try{
     var __scrollHint=function(){
       if(!drawerBody) return;
       var more = drawerBody.scrollHeight - drawerBody.scrollTop - drawerBody.clientHeight > 6;
       drawerBody.classList.toggle("can-scroll-down", !!more);
     };
+    var __edgeTimer=0;
     if(drawerBody){
-      drawerBody.addEventListener("scroll",__scrollHint,{passive:true});
+      drawerBody.addEventListener("scroll",function(){
+        if(drawerBody.classList && drawerBody.classList.add) drawerBody.classList.add("is-scrolling");
+        if(__edgeTimer) clearTimeout(__edgeTimer);
+        __edgeTimer=setTimeout(function(){
+          __edgeTimer=0;
+          settleDrawerEdge(24);
+          if(drawerBody.classList && drawerBody.classList.remove) drawerBody.classList.remove("is-scrolling");
+          __scrollHint();
+        },140);
+      },{passive:true});
       if(typeof window.addEventListener === "function") window.addEventListener("resize",__scrollHint);
       document.addEventListener("click",function(){ setTimeout(__scrollHint,60); setTimeout(__scrollHint,320); },true);
       setTimeout(__scrollHint,300); setTimeout(__scrollHint,1000);

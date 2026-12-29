@@ -1,4 +1,4 @@
-/* ONDA Film Service Worker — offline cache (ondafilm-v23)
+/* ONDA Film Service Worker — offline cache (ondafilm-v24)
  * v7: Network-first for HTML/navigation (so updates appear IMMEDIATELY, never stuck on stale cache).
  *     Removes ignoreSearch:true so cache-busting query strings always fetch fresh.
  * - Only handles same-origin GET requests (GitHub Pages).
@@ -6,7 +6,10 @@
  * - Offline: serves the cached app when network fails.
  * - Cross-origin font/CDN requests are left to the network (never cached).
  */
-const CACHE_NAME = "ondafilm-v23";
+const CACHE_NAME = "ondafilm-v24";
+/* v24: the opening intro video (./assets/onda-intro.mp4, ~916KB) is deliberately NOT precached so the first install stays
+ * fast — the runtime fetch handler below downloads it on first play and keeps it in this cache for offline replays.
+ * The 18KB real shutter sound is precached so the shutter works offline from the very first capture. */
 const PRECACHE_URLS = [
   "./",
   "./index.html",
@@ -14,7 +17,8 @@ const PRECACHE_URLS = [
   "./manifest.json",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
-  "./icons/icon-maskable-512.png"
+  "./icons/icon-maskable-512.png",
+  "./assets/shutter-real.mp3"
 ];
 
 self.addEventListener("install", (event) => {
